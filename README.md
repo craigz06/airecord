@@ -9,6 +9,7 @@ Site: https://airecord.storyhold.net
 ## Files
 
 - `index.html` - the page
+- `tree.html` - the AI family tree and its sources
 - `assets/storyhold.css`, `assets/vendor/fonts/` - the Storyhold look, unchanged
 - `assets/feed.js` - draws the stories
 - `data/stories.json` - the stories (fields in [`data/README.md`](data/README.md))

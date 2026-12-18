@@ -78,6 +78,8 @@ Add the story's subject after the style line in each prompt.
 - 2026-12-18 — Primer drafted (Phase 0).
 - 2026-12-18 — Phase 1: first five stories approved by Craig and published, without images. Next: images from each story's image prompt, and a video hero.
 
+- 2026-12-18 — AI family tree approved and published (`tree.html`): selected models, each year with a source. A line means "released by the same company".
+
 ## Session routine (for any model)
 
 1. Read this primer and the story index.
