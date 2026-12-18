@@ -1,0 +1,35 @@
+{
+  "id": "gemini-2-5",
+  "name": "Gemini 2.5",
+  "nickname": "",
+  "birth": {
+    "date": "Mar 2025",
+    "place": ""
+  },
+  "death": {
+    "date": "",
+    "place": ""
+  },
+  "parents": [
+    "google-deepmind"
+  ],
+  "stepParents": [],
+  "siblings": [],
+  "stepSiblings": [],
+  "spouses": [],
+  "children": [],
+  "placesLived": [],
+  "residences": [],
+  "occupation": "",
+  "education": [],
+  "military": "",
+  "biography": "Released by Google DeepMind, Mar 2025. Source: https://blog.google/technology/google-deepmind/gemini-model-thinking-updates-march-2025/",
+  "portrait": "",
+  "hero_video": "",
+  "photos": [],
+  "place_videos": {},
+  "videos": [],
+  "stories": [],
+  "eras": [],
+  "updated": "2026-12-18"
+}

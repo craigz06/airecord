@@ -1,0 +1,35 @@
+{
+  "id": "gpt-3",
+  "name": "GPT-3",
+  "nickname": "",
+  "birth": {
+    "date": "May 2020",
+    "place": ""
+  },
+  "death": {
+    "date": "",
+    "place": ""
+  },
+  "parents": [
+    "openai"
+  ],
+  "stepParents": [],
+  "siblings": [],
+  "stepSiblings": [],
+  "spouses": [],
+  "children": [],
+  "placesLived": [],
+  "residences": [],
+  "occupation": "",
+  "education": [],
+  "military": "",
+  "biography": "Released by OpenAI, May 2020. Source: https://arxiv.org/abs/2005.14165",
+  "portrait": "",
+  "hero_video": "",
+  "photos": [],
+  "place_videos": {},
+  "videos": [],
+  "stories": [],
+  "eras": [],
+  "updated": "2026-12-18"
+}

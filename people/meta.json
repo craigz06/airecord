@@ -1,0 +1,42 @@
+{
+  "id": "meta",
+  "name": "Meta",
+  "nickname": "",
+  "birth": {
+    "date": "2013",
+    "place": "Menlo Park, California"
+  },
+  "death": {
+    "date": "",
+    "place": ""
+  },
+  "parents": [],
+  "stepParents": [],
+  "siblings": [],
+  "stepSiblings": [],
+  "spouses": [],
+  "children": [
+    "llama",
+    "llama-2",
+    "llama-3",
+    "llama-4"
+  ],
+  "placesLived": [
+    "Menlo Park, California",
+    "Richland Parish, Louisiana",
+    "New Albany, Ohio"
+  ],
+  "residences": [],
+  "occupation": "AI company",
+  "education": [],
+  "military": "",
+  "biography": "Meta, then Facebook, created its AI research lab, FAIR, about 2013 (Meta, five years later).\n\nPlaces operated from:\n- Menlo Park, California: Company headquarters. (Headquarters). Source: https://en.wikipedia.org/wiki/Meta_Platforms\n- Richland Parish, Louisiana: Large data center campus, called Hyperion. (Announced 2024 to 2025). Source: https://datacenters.atmeta.com/richland-parish-data-center/\n- New Albany, Ohio: AI cluster called Prometheus. (Announced Jul 2025). Source: https://techcrunch.com/2025/07/14/mark-zuckerberg-says-meta-is-building-a-5gw-ai-data-center",
+  "portrait": "",
+  "hero_video": "",
+  "photos": [],
+  "place_videos": {},
+  "videos": [],
+  "stories": [],
+  "eras": [],
+  "updated": "2026-12-18"
+}

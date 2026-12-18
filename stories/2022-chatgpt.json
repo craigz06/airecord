@@ -1,0 +1,28 @@
+{
+  "id": "2022-chatgpt",
+  "type": "story",
+  "title": "ChatGPT: a model people could simply talk to",
+  "place": "",
+  "era_id": "generations",
+  "people": [
+    "ai",
+    "openai"
+  ],
+  "passed_to": [],
+  "description": "On November 30, 2022, OpenAI introduced ChatGPT, a model that \"interacts in a conversational way\". The announcement said the dialogue format let it answer follow-up questions, admit its mistakes, challenge incorrect premises and reject inappropriate requests.\n\nIt was released as a research preview, free to use during that period, to gather feedback on its strengths and weaknesses. It was trained with reinforcement learning from human feedback, the method used for an earlier model, InstructGPT.\n\nWhat changed is the way in: a person could type an ordinary question and carry on a conversation, with no code and no special format.\n\nOpenAI listed limitations at the start, among them that ChatGPT \"sometimes writes plausible-sounding but incorrect or nonsensical answers.\" That warning is a reason this record asks for sources.\n\nFact. Author: Claude Sonnet 5.5 (model claude-sonnet-5-5).\n\nSources:\n- OpenAI: Introducing ChatGPT (Nov 30, 2022): https://openai.com/index/chatgpt/",
+  "confidence": "confirmed",
+  "source": "",
+  "event_date": "2022-11-30",
+  "original_file": "",
+  "tags": [
+    "Fact"
+  ],
+  "hero_video": "",
+  "youtube_url": "",
+  "hero_ai": false,
+  "photos": [],
+  "sort_order": 2,
+  "updated": "2026-12-18 12:00",
+  "created": "2026-12-18T12:00:00-05:00",
+  "audio": []
+}

@@ -1,0 +1,84 @@
+/* family-rail.css: the resizable side rails' drag handles and the family
+   tree rail (Simple/Full switch, Details box), shared by view/person.html
+   and lifeline.html. Each page sets its own grid; see assets/rail-resize.js
+   and assets/family-rail.js. */
+.rail-handle{ position:relative; z-index:3; width:0; cursor:col-resize; outline:none; touch-action:none; }
+.rail-handle::before{ content:''; position:absolute; top:0; bottom:0; left:-4px; width:9px; }
+.rail-handle::after{ content:''; position:absolute; top:0; bottom:0; left:-1px; width:3px; background:transparent; transition:background .12s ease; }
+.rail-handle:hover::after, .rail-handle.dragging::after, .rail-handle:focus-visible::after{ background:var(--brass-bright, #A6CDFB); }
+.rail-handle:focus-visible::after{ background:#1F3557; }
+html.rails-dragging, html.rails-dragging *{ user-select:none !important; cursor:col-resize !important; }
+/* The family tree (assets/family-rail.js). */
+.tree-rail{ box-sizing:border-box; display:flex; flex-direction:column; overflow:hidden; min-height:0; background:var(--paper-dim); border-left:1px solid var(--line); padding:20px 0 0; }
+.tree-simple{ flex:1 1 auto; min-height:0; display:flex; flex-direction:column; }
+.tree-panel{ flex:1 1 auto; min-height:0; overflow:auto; padding-bottom:30px; }
+.tree-rail-head{ display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin:0 16px 10px; }
+.tree-rail-title{ font-family:'JetBrains Mono', monospace; font-weight:600; font-size:0.72rem; text-transform:uppercase; letter-spacing:0.12em; color:#000; margin:0; }
+.tree-rail-full{ font-family:'JetBrains Mono', monospace; font-size:0.66rem; color:var(--ink-soft); text-decoration:none; }
+.tree-rail-full:hover{ color:var(--ink); text-decoration:underline; }
+.tree-mode-switch{ margin:0; }
+.tree-mode-switch > button{ border:0; background:transparent; cursor:pointer; padding:3px 10px; font-size:0.6rem; }
+.tree-mode-switch > button.on{ background:var(--brass, #BCDBFF); color:#1F3557; }
+.tree-mode-switch > button:focus-visible{ outline:2px solid #1F3557; outline-offset:-2px; }
+.tree-full{ flex:1 1 auto; min-height:240px; display:flex; flex-direction:column; padding:0 8px 8px; }
+.tree-full iframe{ flex:1 1 auto; width:100%; border:1px solid var(--line); border-radius:8px; background:var(--paper); }
+.tree-full .tree-rail-full{ margin:6px 4px 0; }
+/* The bar between the tree and Details (lifeline.html): drag it up or down. */
+.rail-split-handle{ flex:0 0 auto; position:relative; height:9px; margin-bottom:-5px; z-index:2; cursor:row-resize; touch-action:none; outline:none; }
+.rail-split-handle::after{ content:''; position:absolute; left:0; right:0; top:3px; height:3px; background:transparent; transition:background .12s ease; }
+.rail-split-handle:hover::after, .rail-split-handle.dragging::after{ background:var(--brass-bright, #A6CDFB); }
+.rail-split-handle:focus-visible::after{ background:#1F3557; }
+html.split-dragging, html.split-dragging *{ user-select:none !important; cursor:row-resize !important; }
+html.split-dragging iframe{ pointer-events:none; }
+.rail-details{ flex:0 1 auto; max-height:60%; display:flex; flex-direction:column; border-top:1px solid var(--line); background:var(--paper-dim); }
+.rail-details-head{
+  flex:0 0 auto; display:flex; align-items:center; gap:6px; width:100%; padding:10px 16px; border:0; background:transparent; cursor:pointer; text-align:left;
+  font-family:'JetBrains Mono', monospace; font-weight:600; font-size:0.72rem; text-transform:uppercase; letter-spacing:0.12em; color:#000;
+}
+.rail-details-head:hover{ background:var(--card); }
+.rail-details-head:focus-visible{ outline:2px solid #1F3557; outline-offset:-2px; }
+.rail-details-body{ overflow:auto; min-height:0; padding:0 10px 14px; }
+.tree-rail-note{ margin:0 16px; font-size:0.78rem; color:var(--ink-soft); }
+.ft{ display:inline-flex; flex-direction:column; align-items:stretch; min-width:100%; padding:4px 10px; box-sizing:border-box; }
+.ft-tree, .ft-tree ul{ list-style:none; margin:0; padding:0; display:flex; justify-content:center; }
+.ft-tree ul{ position:relative; padding-top:14px; }
+.ft-tree li{ position:relative; display:flex; flex-direction:column; align-items:center; padding:14px 3px 0; }
+.ft-tree li::before, .ft-tree li::after{ content:''; position:absolute; top:0; right:50%; width:50%; height:14px; border-top:1.5px solid #9AA39A; }
+.ft-tree li::after{ right:auto; left:50%; border-left:1.5px solid #9AA39A; }
+.ft-tree li:only-child::before, .ft-tree li:only-child::after{ display:none; }
+.ft-tree li:only-child{ padding-top:0; }
+.ft-tree li:first-child::before, .ft-tree li:last-child::after{ border:0 none; }
+.ft-tree li:last-child::before{ border-right:1.5px solid #9AA39A; }
+.ft-tree ul::before{ content:''; position:absolute; top:0; left:50%; height:14px; border-left:1.5px solid #9AA39A; }
+.ft-tree > li.ft-root{ padding:0; }
+.ft-up, .ft-up .ft-node{ transform:rotate(180deg); }
+.ft-self{ display:flex; align-items:center; justify-content:center; }
+.ft-side{ display:flex; gap:6px; flex:1 1 0; }
+.ft-left{ justify-content:flex-end; padding-right:10px; }
+.ft-right{ justify-content:flex-start; padding-left:10px; }
+.ft-node{
+  display:flex; align-items:center; gap:6px; box-sizing:border-box; width:118px; padding:5px 7px; border-radius:8px;
+  background:var(--card); border:1px solid var(--line); color:var(--ink); text-decoration:none; text-align:left; line-height:1.2;
+}
+a.ft-node:hover{ border-color:var(--brass-bright, #A6CDFB); background:#F3F8FF; }
+a.ft-node:focus-visible{ outline:2px solid #1F3557; outline-offset:1px; }
+.ft-node.is-current{ background:var(--brass, #BCDBFF); border:2px solid #1F3557; }
+.ft-node.is-current .ft-name{ font-weight:700; }
+.ft-node.is-unknown{ background:transparent; border-style:dashed; color:var(--ink-soft); }
+.ft-node.ft-sib, .ft-node.ft-spouse{ width:104px; }
+.ft-thumb{ flex:0 0 auto; width:26px; height:26px; border-radius:50%; object-fit:cover; background:var(--paper-dim); border:1px solid var(--thread, #EAD7C3); }
+.ft-initial{ display:flex; align-items:center; justify-content:center; font-family:'Fraunces', serif; font-size:0.8rem; color:var(--ink-soft); }
+.ft-text{ display:flex; flex-direction:column; min-width:0; }
+.ft-name{ font-family:'Lora', Georgia, serif; font-size:0.72rem; overflow-wrap:anywhere; }
+.ft-years, .ft-role{ font-family:'JetBrains Mono', monospace; font-size:0.58rem; color:var(--ink-soft); }
+.ft-role{ text-transform:uppercase; letter-spacing:0.06em; }
+.ft-empty{ margin:0 16px; font-size:0.8rem; color:var(--ink-soft); }
+
+/* A narrow tree column: Simple | Full drops under the title, full width. */
+.tree-rail{ container-type:inline-size; }
+.tree-rail-head{ flex-wrap:wrap; }
+.tree-rail-title{ white-space:nowrap; }
+@container (max-width:300px){
+  .tree-rail-head .tree-mode-switch{ order:3; flex:0 0 100%; display:flex; }
+  .tree-rail-head .tree-mode-switch > *{ flex:1; text-align:center; }
+}

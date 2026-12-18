@@ -1,0 +1,44 @@
+{
+  "id": "google-deepmind",
+  "name": "Google DeepMind",
+  "nickname": "",
+  "birth": {
+    "date": "2010",
+    "place": "London, England"
+  },
+  "death": {
+    "date": "",
+    "place": ""
+  },
+  "parents": [],
+  "stepParents": [],
+  "siblings": [],
+  "stepSiblings": [],
+  "spouses": [],
+  "children": [
+    "alphago",
+    "alphafold-2",
+    "gemini-1-0",
+    "gemini-2-5"
+  ],
+  "placesLived": [
+    "London, England",
+    "Google data centers"
+  ],
+  "residences": [],
+  "occupation": "AI company",
+  "education": [],
+  "military": "",
+  "biography": "DeepMind started in 2010 (DeepMind). Google acquired it in 2014, and it was later merged with Google Brain to form Google DeepMind (Wikipedia).\n\nPlaces operated from:\n- London, England: Headquarters, at Kings Cross. (Headquarters). Source: https://en.wikipedia.org/wiki/Google_DeepMind\n- Google data centers: Gemini was trained on Google's own TPU chips. The announcement does not name the sites. (Announced Dec 2023). Source: https://blog.google/technology/ai/google-gemini-ai/",
+  "portrait": "",
+  "hero_video": "",
+  "photos": [],
+  "place_videos": {},
+  "videos": [],
+  "stories": [
+    "2010-2021-labs",
+    "2017-transformer"
+  ],
+  "eras": [],
+  "updated": "2026-12-18"
+}

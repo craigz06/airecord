@@ -1,0 +1,1535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!-- Blank Storyhold settings (tools/make-blank.js, from blank-config.json) and its owner (written on first run). -->
+<script>window.__STORYHOLD_BLANK__ = {"appName":"Storyhold","folderName":"!AI Record","rail":{"aiContext":true,"eras":true,"family":true,"friends":true,"career":true,"interests":true,"placesLived":true,"quotes":true,"importTools":true,"pets":false,"aiResearch":false,"inventions":false,"aomMusicVideos":false,"walterReports":false,"politicalMusings":false},"starterEras":["Childhood","School Years","Early Career","Family Years","Later Years"]};</script>
+<script src="../storyhold-owner.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Storyhold — Era</title>
+<link rel="stylesheet" href="../assets/vendor/fonts/fonts.css">
+<script src="../assets/operators.js?v=8"></script>
+<script src="../assets/records.js?v=8"></script>
+<script src="../assets/vendor/vue.global.prod.js"></script>
+<script src="../assets/markdown.js"></script>
+<style>
+  :root{
+    --paper:#FBF6EF;
+    --paper-dim:#F6F7F6;
+    --card:#FFFFFF;
+    --ink:#1F2328;
+    --ink-soft:#57606A;
+    --walnut:#24292F;
+    --walnut-dark:#1F2328;
+    --brass:#BCDBFF;
+    --brass-bright:#A6CDFB;
+    --sage:#1A7F37;
+    --rust:#CF222E;
+    --thread:#EAD7C3;
+    --line:#DCE0D9;
+    --shadow: 0 1px 0 rgba(31,35,40,0.06), 0 8px 24px -12px rgba(31,35,40,0.35);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(1200px 600px at 15% -10%, #FBF6EF 0%, transparent 60%),
+      var(--paper);
+    color:var(--ink);
+    font-family:'Lora', Georgia, serif;
+    min-height:100vh;
+  }
+  ::selection{ background:var(--thread); color:var(--walnut-dark); }
+  a{ color:#1F3557; text-decoration:none; }
+  a:hover{ text-decoration:underline; }
+
+  .topbar{
+    display:flex; align-items:center; justify-content:space-between; gap:16px;
+    padding:18px 48px; border-bottom:1px solid var(--line);
+    background: linear-gradient(180deg, var(--card), var(--paper));
+  }
+  @media (max-width:640px){ .topbar{ padding:16px 18px; } }
+  .brand{ font-family:'Fraunces', serif; font-weight:600; font-style:italic; font-size:1.4rem; color:var(--walnut-dark); }
+  .brand a{ color:inherit; }
+  .brand-sub{ font-family:'JetBrains Mono', monospace; font-size:0.66rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--ink-soft); }
+
+  .main{ padding:44px 48px 80px; max-width:960px; margin:0 auto; }
+  @media (max-width: 640px){ .main{ padding:28px 18px 60px; } }
+
+  .hero-prompt{
+    font-family:'Fraunces', serif; font-style:italic; font-weight:500;
+    font-size:clamp(1.8rem, 3.4vw, 2.6rem); line-height:1.18; color:var(--walnut-dark); margin:0 0 6px;
+  }
+  .hero-sub{ font-size:0.95rem; color:var(--ink-soft); margin:0 0 30px; max-width:60ch; line-height:1.55; }
+  .empty-note{ font-size:0.9rem; color:var(--ink-soft); line-height:1.6; }
+
+  .back-link{ font-family:'JetBrains Mono', monospace; font-size:0.72rem; letter-spacing:0.05em; display:inline-block; margin-bottom:18px; }
+
+  .hero-video{
+    width:100%; max-height:520px; height:clamp(220px, 38vw, 420px); position:relative;
+    border-radius:12px; overflow:hidden; border:1px solid var(--line);
+    box-shadow:var(--shadow); margin-bottom:22px; background:#000;
+  }
+  .hero-video video, .hero-video img{ width:100%; height:100%; max-height:520px; display:block; object-fit:cover; }
+  .hero-change-btn{
+    position:absolute; bottom:12px; right:12px; z-index:1;
+    font-family:'JetBrains Mono', monospace; font-size:0.72rem; letter-spacing:0.03em;
+    border:1px solid rgba(255,255,255,0.35); border-radius:6px; padding:6px 12px;
+    background:rgba(31,35,40,0.6); color:var(--paper); cursor:pointer; backdrop-filter:blur(2px);
+  }
+  .hero-change-btn:hover{ background:rgba(31,35,40,0.82); }
+  .hero-photo-empty{
+    display:flex; align-items:center; justify-content:center; background:var(--paper-dim); border:1px dashed var(--line);
+  }
+  .hero-photo-empty .hero-change-btn{
+    position:static; background:var(--card); border:1px solid var(--brass); color:#1F3557;
+  }
+  .hero-photo-empty .hero-change-btn:hover{ background:#fff; }
+
+  .change-hero-preview{
+    display:flex; flex-direction:column; align-items:center; gap:10px; margin:14px 0;
+  }
+  .change-hero-preview img, .change-hero-preview video{
+    max-width:100%; max-height:320px; border-radius:8px; border:1px solid var(--line); box-shadow:var(--shadow);
+  }
+  .change-hero-preview .fname{ font-family:'JetBrains Mono', monospace; font-size:0.7rem; color:var(--ink-soft); }
+  .change-hero-error{ font-size:0.82rem; color:var(--rust); margin:8px 0 0; }
+  .modal-footer .btn-cancel{
+    font-size:0.78rem; padding:6px 14px; border-radius:6px; border:1px solid var(--line);
+    background:var(--card); color:var(--ink-soft); cursor:pointer; font-family:inherit; margin-right:auto;
+  }
+  .modal-footer .btn-cancel:hover{ background:#fff; }
+  .file-pick-btn{
+    position:relative; display:block; width:fit-content; margin-top:12px;
+    font-size:0.78rem; padding:5px 12px; border-radius:6px; border:1px solid var(--brass);
+    background:var(--card); color:#1F3557; cursor:pointer; font-family:inherit;
+  }
+  .file-pick-btn:hover{ background:#fff; }
+  .file-pick-btn input[type=file]{
+    position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer;
+  }
+
+  .ledger{
+    background:var(--card); border:1px solid var(--line); border-radius:10px;
+    box-shadow:var(--shadow); position:relative; padding:34px 36px 30px; margin-bottom:28px;
+  }
+  .ledger::before{
+    content:""; position:absolute; left:0; top:0; bottom:0; width:46px;
+    background-image: repeating-linear-gradient(180deg, transparent 0 26px, var(--thread) 26px 27px);
+    opacity:0.35; border-radius:10px 0 0 10px; pointer-events:none;
+  }
+  .ledger-head{ padding-left:34px; margin-bottom:20px; border-bottom:1px dashed var(--line); padding-bottom:18px; }
+  .ledger-id{ font-family:'JetBrains Mono', monospace; font-size:0.72rem; color:var(--ink-soft); letter-spacing:0.03em; }
+  .ledger-title{ font-family:'Fraunces', serif; font-weight:600; font-size:1.9rem; color:var(--walnut-dark); margin:2px 0 4px; }
+  .ledger-dates{ font-family:'JetBrains Mono', monospace; font-size:0.8rem; color:var(--ink-soft); }
+  .ledger-person{ font-size:0.85rem; color:var(--ink-soft); margin-top:2px; }
+
+  .content-inner{ padding-left:34px; }
+  .bio{ font-size:1rem; line-height:1.7; margin:0 0 8px; max-width:70ch; }
+  /* Story text is Markdown (assets/markdown.js, { breaks:true } so a
+     single newline is still a line break, as when it was plain text). */
+  .story-desc.story-md{ white-space:normal; }
+  .story-desc.story-md.clamped{ display:block; max-height:8.5em; overflow:hidden; }
+  .story-md > :first-child{ margin-top:0; }
+  .story-md > :last-child{ margin-bottom:0; }
+  .story-md h1,.story-md h2,.story-md h3,.story-md h4{ font-family:'Fraunces', serif; line-height:1.25; margin:1.2em 0 0.5em; }
+  .story-md h1{ font-size:1.4em; } .story-md h2{ font-size:1.25em; } .story-md h3,.story-md h4{ font-size:1.1em; }
+  .story-md p{ margin:0 0 1em; }
+  .story-md ul,.story-md ol{ margin:0 0 1em; padding-left:1.4em; } .story-md li{ margin-bottom:0.4em; }
+  .story-md hr{ border:none; border-top:1px solid var(--line); margin:1.6em 0; }
+  .story-md code{ font-family:'JetBrains Mono', monospace; font-size:0.88em; background:var(--paper-dim); padding:1px 4px; border-radius:3px; }
+  .story-md pre{ font-family:'JetBrains Mono', monospace; font-size:0.85em; background:var(--paper-dim); padding:12px 14px; border-radius:6px; overflow-x:auto; margin:0 0 1em; }
+  .story-md pre code{ background:none; padding:0; }
+
+  .section-label{
+    font-family:'Fraunces', serif; font-style:italic; font-weight:500; font-size:1.15rem;
+    color:var(--walnut); margin:26px 0 12px; padding-left:34px;
+  }
+
+  .fact{ padding-left:34px; margin-bottom:8px; }
+  .fact label{
+    display:block; font-family:'JetBrains Mono', monospace; font-size:0.66rem; letter-spacing:0.09em;
+    text-transform:uppercase; color:var(--ink-soft); margin-bottom:4px;
+  }
+  .fact ul{ margin:2px 0 0; padding-left:18px; }
+  .fact li{ margin-bottom:2px; }
+
+  .gallery{
+    padding-left:34px; display:grid; grid-template-columns:repeat(auto-fill, minmax(240px,1fr)); gap:14px;
+  }
+  .gallery figure{ margin:0; }
+  .gallery img{
+    width:100%; height:160px; object-fit:cover; border-radius:8px; border:1px solid var(--line);
+    box-shadow:var(--shadow); cursor:zoom-in; display:block; background:var(--paper-dim);
+    transition:transform .15s ease;
+  }
+  .gallery img:hover{ transform:translateY(-2px); }
+
+  .lightbox{
+    position:fixed; inset:0; background:rgba(31,35,40,0.85); display:flex; align-items:center; justify-content:center;
+    z-index:100; padding:40px; cursor:zoom-out;
+  }
+  .lightbox img{ max-width:calc(100% - 100px); max-height:100%; border-radius:8px; box-shadow:0 20px 60px rgba(0,0,0,0.5); cursor:default; }
+  .lightbox-close{
+    position:fixed; top:20px; right:24px; width:38px; height:38px; border-radius:50%;
+    border:1px solid rgba(251,246,234,0.5); background:rgba(31,35,40,0.6); color:var(--paper);
+    font-size:1.1rem; line-height:1; cursor:pointer; display:flex; align-items:center; justify-content:center;
+  }
+  .lightbox-close:hover{ background:rgba(31,35,40,0.9); }
+  .lightbox-nav{
+    position:fixed; top:50%; transform:translateY(-50%); z-index:101;
+    width:44px; height:44px; border-radius:50%; padding:0;
+    border:1px solid rgba(251,246,234,0.5); background:rgba(31,35,40,0.6); color:var(--paper);
+    font-size:1.7rem; line-height:1; cursor:pointer; display:flex; align-items:center; justify-content:center;
+  }
+  .lightbox-nav:hover{ background:rgba(31,35,40,0.9); }
+  .lightbox-prev{ left:20px; }
+  .lightbox-next{ right:20px; }
+
+  .connect-bar{ margin:0 0 18px 34px; font-size:0.82rem; display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  .btn-connect{ font-size:0.78rem; padding:5px 12px; border-radius:6px; border:1px solid var(--brass); background:var(--card); color:#1F3557; cursor:pointer; font-family:inherit; }
+  .btn-connect:hover{ background:#fff; }
+  .connected{ color:var(--ink-soft); }
+  .connect-error{ color:var(--rust); }
+
+  .gallery figure{ position:relative; display:flex; flex-direction:column; gap:6px; background:var(--card); border-radius:8px; padding:6px; border:1px solid var(--line); transition:opacity .12s ease, box-shadow .12s ease; }
+  .gallery figure.dragging{ opacity:0.35; }
+  .gallery figure.drag-over{ box-shadow:0 0 0 3px var(--brass); }
+  .photo-drag-handle{
+    position:absolute; top:10px; left:10px; z-index:1; width:22px; height:22px; line-height:20px;
+    border:none; border-radius:50%; background:rgba(31,35,40,0.55); color:var(--paper);
+    font-size:0.9rem; cursor:grab; text-align:center; padding:0; touch-action:none;
+  }
+  .photo-drag-handle:hover{ background:rgba(31,35,40,0.8); }
+  .gallery img{ border-radius:6px; }
+  .photo-meta{ display:flex; flex-direction:column; gap:4px; }
+  .photo-title{ font-weight:600; font-size:0.85rem; color:var(--ink); line-height:1.3; }
+  .photo-subline{ font-family:'JetBrains Mono',monospace; font-size:0.68rem; color:var(--ink-soft); }
+  .photo-people{ display:flex; flex-wrap:wrap; gap:4px; }
+  .photo-people-pill{ font-size:0.68rem; background:var(--card); border:1px solid var(--line); border-radius:10px; padding:2px 8px; color:#1F3557; text-decoration:none; }
+  .photo-people-pill:hover{ text-decoration:underline; }
+  .photo-description{ font-size:0.78rem; color:var(--ink); line-height:1.45; }
+  .photo-confidence{ align-self:flex-start; font-size:0.62rem; font-family:'JetBrains Mono',monospace; text-transform:uppercase; letter-spacing:0.03em; border-radius:4px; padding:2px 6px; }
+  .photo-confidence.confidence-confirmed{ color:#1A7F37; background:rgba(46,125,79,0.12); }
+  .photo-confidence.confidence-tentative{ color:#9A6700; background:rgba(165,104,12,0.12); }
+  .photo-confidence.confidence-none{ color:var(--ink-soft); background:var(--card); }
+  .note-toggle{ font-size:0.7rem; background:none; border:none; color:#1F3557; cursor:pointer; padding:2px 0; text-align:left; font-family:inherit; }
+  .note-toggle:hover{ text-decoration:underline; }
+  .notes-list{ display:flex; flex-direction:column; gap:4px; }
+  .note-item{ position:relative; background:var(--paper-dim); border-radius:6px; padding:5px 22px 5px 8px; font-size:0.78rem; }
+  .note-delete{
+    position:absolute; top:2px; right:4px; width:16px; height:16px; line-height:14px;
+    border:none; background:none; color:var(--ink-soft); font-size:0.85rem; cursor:pointer;
+    border-radius:50%; padding:0; text-align:center;
+  }
+  .note-delete:hover{ background:rgba(0,0,0,0.08); color:var(--ink); }
+  .note-text{ color:var(--ink); line-height:1.4; white-space:pre-wrap; }
+  .note-date{ font-family:'JetBrains Mono',monospace; font-size:0.62rem; color:var(--ink-soft); margin-top:2px; }
+  .note-box{ display:flex; flex-direction:column; gap:6px; background:var(--paper-dim); border-radius:6px; padding:8px; }
+  .note-box textarea{ width:100%; font-family:inherit; font-size:0.8rem; border:1px solid var(--line); border-radius:6px; padding:6px; resize:vertical; box-sizing:border-box; }
+  .add-person-box{ display:flex; flex-direction:column; gap:6px; background:var(--card); border-radius:6px; padding:8px; }
+  .add-person-box input[type=text]{ width:100%; font-family:inherit; font-size:0.8rem; border:1px solid var(--line); border-radius:6px; padding:6px; box-sizing:border-box; }
+  .note-actions{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  .btn-save{ font-size:0.78rem; padding:4px 10px; border-radius:6px; border:1px solid var(--brass); background:var(--brass); color:#1F3557; cursor:pointer; font-family:inherit; }
+  .btn-save:disabled{ opacity:0.5; cursor:default; }
+  .note-hint{ font-size:0.72rem; color:var(--ink-soft); }
+  .note-error{ font-size:0.72rem; color:var(--rust); }
+
+  .toast{
+    position:fixed; bottom:22px; right:22px; background:var(--walnut-dark); color:var(--paper);
+    padding:12px 18px; border-radius:8px; font-size:0.85rem; box-shadow:0 10px 30px -8px rgba(0,0,0,0.4);
+    max-width:340px; z-index:50;
+  }
+  .btn-add-photos{
+    font-size:0.78rem; padding:5px 12px; border-radius:6px; border:1px solid var(--brass);
+    background:var(--brass); color:#1F3557; cursor:pointer; font-family:inherit;
+  }
+  .btn-add-photos:hover{ background:var(--brass-bright); }
+
+  /* Add Photos modal — same explicit, button-activated pattern as
+     person.html and editor/era-editor.html: a paste listener only
+     attached while this modal is open, never an ambient window-level one. */
+  .modal-overlay{
+    position:fixed; inset:0; background:rgba(31,35,40,0.55); z-index:200;
+    display:flex; align-items:center; justify-content:center; padding:20px;
+  }
+  .modal-dialog{
+    background:var(--card); border-radius:12px; box-shadow:var(--shadow);
+    width:100%; max-width:560px; max-height:88vh; overflow-y:auto;
+    padding:24px 26px 22px; position:relative;
+  }
+  .modal-head{ display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; }
+  .modal-title{ font-family:'Fraunces', serif; font-style:italic; font-weight:600; font-size:1.3rem; color:var(--walnut-dark); }
+  .modal-close{
+    border:none; background:none; font-size:1.3rem; line-height:1; cursor:pointer; color:var(--ink-soft);
+    padding:2px 8px; border-radius:6px;
+  }
+  .modal-close:hover{ background:rgba(0,0,0,0.06); color:var(--ink); }
+  .add-photos-dropzone{
+    width:100%; min-height:220px; border-radius:12px; border:3px dashed var(--thread);
+    background:var(--paper-dim); display:flex; align-items:center; justify-content:center; flex-direction:column; gap:6px;
+    text-align:center; padding:24px; color:var(--ink-soft); font-size:1.05rem;
+    transition:border-color .15s ease, background .15s ease, color .15s ease;
+  }
+  .add-photos-dropzone.drag-over{ border-color:var(--brass); background:#fff; color:var(--walnut-dark); }
+  .add-photos-dropzone .dz-sub{ font-size:0.78rem; }
+  .add-photos-landed{ display:grid; grid-template-columns:repeat(auto-fill, minmax(88px,1fr)); gap:10px; margin-top:18px; }
+  .add-photos-landed-item{ display:flex; flex-direction:column; align-items:center; gap:4px; }
+  .add-photos-landed-item img{ width:100%; height:70px; object-fit:cover; border-radius:6px; border:1px solid var(--line); background:var(--paper-dim); }
+  .add-photos-landed-item .fname{ font-size:0.62rem; color:var(--ink-soft); text-align:center; word-break:break-all; }
+  .add-photos-landed-item.status-processing img{ opacity:0.5; }
+  .add-photos-landed-item.status-error .fname{ color:var(--rust); }
+  .modal-footer{ display:flex; justify-content:flex-end; margin-top:20px; }
+  /* Published site: editing needs Craig's local Storyhold folder, so no
+     editing control can save there. Same list on every page; .site-readonly
+     is set by the script in <head> when window.__ARCHIVE_DATA__ exists. */
+  .site-readonly :is(.btn-connect, .connect-bar, .connect-error, .connected, .note-hint,
+    .btn-add-photos, .btn-add-story, .hero-change-btn, .hero-video-remove, .hero-photo-empty,
+    .note-toggle, .note-box, .note-delete, .add-person-box, .btn-save, .btn-cancel,
+    .photo-delete, .photo-drag-handle, .story-delete, .story-delete-btn, .story-drag-handle, .story-drag-spacer,
+    .story-attach-btn, .story-attach-error, .story-attachment-delete, .story-photo-delete,
+    .add-era-link, .family-pill.add-placeholder, .family-mark-unknown){ display:none !important; }
+</style>
+<script>
+  // Published site (generate-archive.js bakes in window.__ARCHIVE_DATA__):
+  // flag it so the .site-readonly rule hides every editing control.
+  (function mark(){
+    if(window.__ARCHIVE_DATA__) document.documentElement.classList.add('site-readonly');
+    else if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mark, { once:true });
+  })();
+</script>
+<link rel="icon" href="../favicon.ico?v=3">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<script src="../assets/personal-bar.js"></script>
+<link rel="stylesheet" href="../assets/view-only.css">
+</head>
+<body>
+<div id="app">
+
+  <div class="topbar">
+    <div>
+      <div class="brand"><a href="../index.html"><img src="../assets/storyhold-logo-dark-small.jpg" alt="Storyhold" style="display:inline-block;vertical-align:middle;height:46px;width:auto;border-radius:7px"></a></div>
+      <div class="brand-sub">era page</div>
+    </div>
+  </div>
+
+  <main class="main" v-if="!eraId">
+    <h1 class="hero-prompt">No era specified.</h1>
+    <p class="hero-sub">Open this page with an era id in the URL, e.g. era.html?id=youth-1955-1964.</p>
+  </main>
+
+  <main class="main" v-else-if="loadError">
+    <h1 class="hero-prompt">Couldn't load this page.</h1>
+    <p class="hero-sub">{{ loadError }} Make sure you're running this through the local server (see README — "Running it locally"), not opened directly from disk.</p>
+  </main>
+
+  <main class="main" v-else-if="!era">
+    <p class="empty-note">Loading eras/{{ eraId }}.json…</p>
+  </main>
+
+  <main class="main" v-else>
+
+    <div class="hero-video" v-if="era.hero_video">
+      <video :src="'../videos/' + era.hero_video" :poster="posterFor(era)" controls preload="metadata"></video>
+      <button data-owner="-" class="hero-change-btn" @click="openChangeHeroModal">Change Hero</button>
+    </div>
+    <div class="hero-video" v-else-if="era.hero_photo">
+      <img :src="'../photos/' + era.hero_photo" :alt="era.title">
+      <button data-owner="-" class="hero-change-btn" @click="openChangeHeroModal">Change Hero</button>
+    </div>
+    <div class="hero-video" v-else-if="era.photos && era.photos.length">
+      <img :src="'../photos/' + era.photos[0]" :alt="era.title">
+      <button data-owner="-" class="hero-change-btn" @click="openChangeHeroModal">Change Hero</button>
+    </div>
+    <div class="hero-video hero-photo-empty" v-else>
+      <button data-owner="-" class="hero-change-btn" @click="openChangeHeroModal">+ Add Hero Photo/Video</button>
+    </div>
+
+    <div class="ledger">
+      <div class="ledger-head">
+        <div class="ledger-id">eras/{{ era.id }}.json</div>
+        <div class="ledger-title">{{ era.title || era.id }}</div>
+        <div class="ledger-dates" v-if="era.years">{{ era.years }}</div>
+        <div class="ledger-person" v-if="era.linked_person">Part of {{ linkedPersonName }}'s story</div>
+      </div>
+
+      <div class="content-inner">
+        <div class="bio story-md" v-if="era.story_excerpt" v-html="mdHtml(era.story_excerpt)"></div>
+      </div>
+    </div>
+
+    <div class="fact" v-if="era.places && era.places.length">
+      <label>Places lived</label>
+      <ul><li v-for="(p,i) in era.places" :key="i">{{ p }}</li></ul>
+    </div>
+
+    <div class="section-label">Photos</div>
+    <div class="connect-bar">
+      <span v-if="photosDirHandle" class="connected">✓ Connected to {{ dirHandle.name }} — photos & notes save to disk</span>
+      <button v-else class="btn-connect" @click="connectFolder">{{ connectLabel }}</button>
+      <span class="connect-error" v-if="connectError">{{ connectError }}</span>
+      <button data-owner="-" class="btn-add-photos" @click="openAddPhotosModal">+ Add Photos</button>
+    </div>
+    <div class="gallery" v-if="galleryPhotos.length">
+      <figure v-for="(filename, galIdx) in galleryPhotos" :key="filename" :data-gallery-index="galIdx"
+              :class="{dragging: dragIndex === galIdx, 'drag-over': dragOverIndex === galIdx}">
+        <button class="photo-drag-handle" title="Drag to reorder" @pointerdown="onPhotoDragStart($event, galIdx)">⠿</button>
+        <img :src="'../photos/' + filename" :alt="photoMeta[filename] && photoMeta[filename].title ? photoMeta[filename].title : era.title" @click="openLightbox(galleryPhotos, galIdx)">
+
+        <div class="photo-meta" v-if="hasPhotoMeta(filename)">
+          <div class="photo-title" v-if="photoMeta[filename].title">{{ photoMeta[filename].title }}</div>
+          <div class="photo-subline" v-if="photoMeta[filename].date || photoMeta[filename].place">
+            <span v-if="photoMeta[filename].date">{{ photoMeta[filename].date }}</span>
+            <span v-if="photoMeta[filename].date && photoMeta[filename].place"> · </span>
+            <span v-if="photoMeta[filename].place">{{ photoMeta[filename].place }}</span>
+          </div>
+          <div class="photo-people" v-if="photoPeopleDisplay(filename).length">
+            <a class="photo-people-pill" v-for="p in photoPeopleDisplay(filename)" :key="p.id" :href="personHref(p.id)">{{ p.name }}</a>
+          </div>
+          <div class="photo-description" v-if="photoMeta[filename].description">{{ photoMeta[filename].description }}</div>
+          <div class="photo-confidence" :class="'confidence-' + photoMeta[filename].confidence" v-if="photoMeta[filename].confidence">{{ confidenceLabel(photoMeta[filename].confidence) }}</div>
+        </div>
+
+        <button :data-owner="photoOwner[filename]" class="note-toggle" @click="toggleAddPerson(filename)">
+          {{ addPersonFor === filename ? 'Cancel' : '+ add person' }}
+        </button>
+        <div class="add-person-box" v-if="addPersonFor === filename">
+          <input type="text" v-model.trim="addPersonInput" :list="'dl-photo-people-' + galIdx" placeholder="Type a name…" @keydown.enter.prevent="addPersonToPhoto(filename)">
+          <datalist :id="'dl-photo-people-' + galIdx">
+            <option v-for="p in people" :key="p.id" :value="p.name"></option>
+          </datalist>
+          <div class="note-actions">
+            <button class="btn-save" @click="addPersonToPhoto(filename)" :disabled="addPersonSaving || !addPersonInput.trim()">{{ addPersonSaving ? 'Adding…' : 'Add' }}</button>
+            <span class="note-hint" v-if="!peopleDirHandle">Connect the folder above to save.</span>
+          </div>
+          <div class="note-error" v-if="addPersonError">{{ addPersonError }}</div>
+        </div>
+
+        <div class="notes-list" v-if="photoNotes[filename] && photoNotes[filename].length">
+          <div class="note-item" v-for="(n,ni) in photoNotes[filename]" :key="ni">
+            <button class="note-delete" title="Delete note" @click="deleteNote(filename, ni)">×</button>
+            <div class="note-text">{{ n.text }}</div>
+            <div class="note-date">{{ n.date_added }}</div>
+          </div>
+        </div>
+
+        <button :data-owner="photoOwner[filename]" class="note-toggle" @click="toggleNoteBox(filename)">
+          {{ openNoteFor === filename ? 'Cancel' : ((photoNotes[filename] && photoNotes[filename].length) ? '+ Add another note' : '+ Add note') }}
+        </button>
+
+        <div class="note-box" v-if="openNoteFor === filename">
+          <textarea v-model="noteDraft" placeholder="Add a note about this photo…" rows="2"></textarea>
+          <div class="note-actions">
+            <button class="btn-save" @click="saveNote(filename)" :disabled="saving || !noteDraft.trim()">{{ saving ? 'Saving…' : 'Save note' }}</button>
+            <span class="note-hint" v-if="!photosDirHandle">Connect the folder above to save.</span>
+          </div>
+          <div class="note-error" v-if="saveError">{{ saveError }}</div>
+        </div>
+      </figure>
+    </div>
+    <p class="empty-note" style="padding-left:34px;" v-else>
+      No photos yet for this era — use "+ Add Photos" above to add some.
+    </p>
+  </main>
+
+  <div class="lightbox" v-if="lightboxUrl" @click="closeLightbox">
+    <button class="lightbox-close" @click.stop="closeLightbox" aria-label="Close">×</button>
+    <button v-if="lightboxList.length > 1" class="lightbox-nav lightbox-prev" @click.stop="lightboxPrev" aria-label="Previous photo">‹</button>
+    <img :src="lightboxUrl" @click.stop>
+    <button v-if="lightboxList.length > 1" class="lightbox-nav lightbox-next" @click.stop="lightboxNext" aria-label="Next photo">›</button>
+  </div>
+
+  <div class="toast" v-if="toastMsg">{{ toastMsg }}</div>
+
+  <div class="modal-overlay" v-if="addPhotosOpen" @mousedown="onAddPhotosOverlayMouseDown" @click="onAddPhotosOverlayClick">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div class="modal-title">Add Photos</div>
+        <button class="modal-close" @click="closeAddPhotosModal" aria-label="Close">×</button>
+      </div>
+      <div class="connect-bar" v-if="!photosDirHandle" style="margin:0 0 14px;">
+        <button class="btn-connect" @click="connectFolder">{{ connectLabel }}</button>
+        <span class="connect-error" v-if="addPhotosConnectReason">{{ addPhotosConnectReason }}</span>
+      </div>
+      <div class="add-photos-dropzone" :class="{'drag-over': modalDragOver}"
+           @dragover.prevent="modalDragOver = true" @dragleave="modalDragOver = false" @drop.prevent="onModalDrop">
+        <div>Drag photos here, or paste with ⌘V</div>
+        <div class="dz-sub">Multiple photos at once are fine.</div>
+      </div>
+      <div class="add-photos-landed" v-if="addPhotosLanded.length">
+        <div class="add-photos-landed-item" :class="'status-' + item.status" v-for="item in addPhotosLanded" :key="item.key">
+          <img :src="item.status === 'done' ? ('../photos/' + item.filename) : item.previewUrl" :alt="item.filename || 'photo'">
+          <span class="fname">{{ item.status === 'error' ? item.errorMsg : (item.filename || 'Processing…') }}</span>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-save" @click="closeAddPhotosModal">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" v-if="changeHeroOpen" @mousedown="onChangeHeroOverlayMouseDown" @click="onChangeHeroOverlayClick">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div class="modal-title">Change Hero</div>
+        <button class="modal-close" @click="closeChangeHeroModal" aria-label="Close">×</button>
+      </div>
+      <div class="connect-bar" v-if="!photosDirHandle" style="margin:0 0 14px;">
+        <button class="btn-connect" @click="connectFolder">{{ connectLabel }}</button>
+        <span class="connect-error" v-if="changeHeroConnectReason">{{ changeHeroConnectReason }}</span>
+      </div>
+
+      <template v-if="!stagedHero">
+        <div class="add-photos-dropzone" :class="{'drag-over': changeHeroDragOver}"
+             @dragover.prevent="changeHeroDragOver = true" @dragleave="changeHeroDragOver = false" @drop.prevent="onChangeHeroDrop">
+          <div>Drag a photo or video here</div>
+          <div class="dz-sub">or click below to browse — image or video, either works.</div>
+        </div>
+        <label class="file-pick-btn">
+          Choose a file…
+          <input type="file" accept="image/*,video/*" @change="onChangeHeroFileInput">
+        </label>
+      </template>
+
+      <template v-else>
+        <div class="change-hero-preview">
+          <video v-if="stagedHero.kind === 'video'" :src="stagedHero.previewUrl" controls preload="metadata"></video>
+          <img v-else :src="stagedHero.previewUrl" alt="New hero preview">
+          <div class="fname">{{ stagedHero.name }}</div>
+        </div>
+      </template>
+
+      <div class="change-hero-error" v-if="changeHeroError">{{ changeHeroError }}</div>
+
+      <div class="modal-footer">
+        <button class="btn-cancel" @click="stagedHero ? clearStagedHero() : closeChangeHeroModal()">{{ stagedHero ? 'Choose a different file' : 'Cancel' }}</button>
+        <button class="btn-save" v-if="stagedHero" @click="confirmChangeHero" :disabled="changeHeroSaving">{{ changeHeroSaving ? 'Saving…' : 'Set as Hero' }}</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const { createApp, ref, reactive, computed, onMounted, onUnmounted } = Vue;
+
+createApp({
+  setup(){
+    // Archive mode: generate-archive.js injects window.__ARCHIVE_DATA__
+    // into a baked copy of this file, no fetch() needed. Absent on the
+    // live, server-fetched page — behavior there is unchanged.
+    const archiveData = window.__ARCHIVE_DATA__ || null;
+    const eraId = archiveData ? archiveData.era.id : new URLSearchParams(window.location.search).get('id');
+    function personHref(id){ return archiveData ? (id + '.html') : ('person.html?id=' + id); }
+    function videoPoster(filename){ return filename.replace(/\.[^.]+$/, '') + '.poster.jpg'; }
+    // Poster for a hero video: the item's first photo when it has one,
+    // otherwise the video's own first-frame poster (videos/<name>.poster.jpg).
+    // A video's placeholder is a frame from the video itself (Craig, Dec 13,
+    // 2026; was the item's first photo, which now shows as a thumbnail).
+    // The first photo only when there's no video to take a frame from.
+    function posterFor(item){
+      if(item && item.hero_video) return '../videos/' + videoPoster(item.hero_video);
+      const pics = (item && (item.photos || item.images)) || [];
+      return pics.length ? '../photos/' + pics[0] : '';
+    }
+
+    // Poster thumbnail, captured client-side the moment a hero video is
+    // saved -- same <video>+<canvas> approach as view/observations.html's
+    // captureClientPoster, so the placeholder still exists without waiting
+    // on generate-archive.js's Node/ffmpeg bake (the in-browser bake can
+    // only copy a poster that's already on disk). Same seek logic as the
+    // bake's generatePoster(): ~1s in, or 10% for anything shorter than 2s.
+    // Gives up after 15s so a video the browser can't decode (e.g. an HEVC
+    // .mov) never stalls the save that's waiting on it.
+    function captureClientPoster(videoFile){
+      return new Promise((resolve, reject) => {
+        const video = document.createElement('video');
+        video.muted = true;
+        video.playsInline = true;
+        video.preload = 'auto';
+        const url = URL.createObjectURL(videoFile);
+        video.src = url;
+        const timer = setTimeout(() => { cleanup(); reject(new Error('Timed out capturing a poster frame.')); }, 15000);
+        function cleanup(){ clearTimeout(timer); URL.revokeObjectURL(url); }
+        video.onloadedmetadata = () => {
+          const seek = 0.001; // the first frame (a tiny offset so the browser still fires 'seeked')
+          video.currentTime = Math.min(seek, video.duration || seek);
+        };
+        video.onseeked = () => {
+          try{
+            const canvas = document.createElement('canvas');
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+            canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);
+            canvas.toBlob(blob => {
+              cleanup();
+              if(blob) resolve(blob); else reject(new Error('Could not capture a poster frame.'));
+            }, 'image/jpeg', 0.85);
+          }catch(e){ cleanup(); reject(e); }
+        };
+        video.onerror = () => { cleanup(); reject(new Error('Could not load video for poster capture.')); };
+      });
+    }
+
+    const era = ref(null);
+    const linkedPerson = ref(null);
+    const loadError = ref('');
+    const toastMsg = ref('');
+
+    // Lightbox remembers which gallery array it was opened from
+    // (lightboxList) and a position within it (lightboxIndex), so the
+    // prev/next nav can step through that same order — including any
+    // sort_order-driven reordering, since galleryPhotos is already sorted.
+    const lightboxList = ref([]);
+    const lightboxIndex = ref(-1);
+    const lightboxUrl = computed(()=> (lightboxIndex.value >= 0 && lightboxList.value[lightboxIndex.value]) ? ('../photos/' + lightboxList.value[lightboxIndex.value]) : '');
+    function openLightbox(list, index){
+      lightboxList.value = list;
+      lightboxIndex.value = index;
+    }
+    function closeLightbox(){ lightboxIndex.value = -1; lightboxList.value = []; }
+    // Wraps around at the ends rather than disabling — simpler, and lets
+    // you keep stepping through a short gallery without going back to the grid.
+    function lightboxPrev(){
+      if(!lightboxList.value.length) return;
+      lightboxIndex.value = (lightboxIndex.value - 1 + lightboxList.value.length) % lightboxList.value.length;
+    }
+    function lightboxNext(){
+      if(!lightboxList.value.length) return;
+      lightboxIndex.value = (lightboxIndex.value + 1) % lightboxList.value.length;
+    }
+    function onKeydown(e){
+      if(e.key === 'Escape') closeLightbox();
+      else if(e.key === 'ArrowLeft' && lightboxUrl.value) lightboxPrev();
+      else if(e.key === 'ArrowRight' && lightboxUrl.value) lightboxNext();
+    }
+    onMounted(()=> window.addEventListener('keydown', onKeydown));
+    onUnmounted(()=> window.removeEventListener('keydown', onKeydown));
+
+    // --- photo notes: read via fetch() for everyone, write via File
+    // System Access API (same connect-folder/write pattern as cars.html
+    // and editor/person-editor.html) once a visitor connects the folder. ---
+    const photoNotes = reactive({});      // filename -> [{text, date_added}, ...]
+    const photoMeta = reactive({});       // filename -> {title, date, place, people, description, confidence} | null
+    const photoOwner = reactive({});      // filename -> who created its note file ('-' unknown); none yet: no entry
+    const peopleById = reactive({});
+    const people = reactive([]);          // full {id, name} roster, for the "+ add person" datalist
+    const dirHandle = ref(null);
+    const photosDirHandle = ref(null);
+    const peopleDirHandle = ref(null);
+    const erasDirHandle = ref(null);
+    const videosDirHandle = ref(null);
+    const connectError = ref('');
+    const openNoteFor = ref(null);
+    const noteDraft = ref('');
+    const saving = ref(false);
+    const saveError = ref('');
+    // A handle recovered from IndexedDB whose permission hasn't been
+    // (re-)confirmed yet — lets connectFolder() skip the folder-picker
+    // dialog and just ask for permission again on the same folder. Same
+    // persist-across-reloads pattern as person.html/editor/era-editor.html.
+    const pendingHandle = ref(null);
+    const connectLabel = computed(()=> pendingHandle.value ? 'Reconnect Storyhold folder' : 'Connect to Storyhold folder');
+
+    function photoBase(filename){ return filename.replace(/\.[^.]+$/, ''); }
+
+    function flashToast(msg){
+      toastMsg.value = msg;
+      setTimeout(()=>{ if(toastMsg.value === msg) toastMsg.value = ''; }, 2500);
+    }
+
+    async function loadPhotoNotes(images){
+      await Promise.all(images.map(async filename => {
+        try{
+          const res = await fetch('../photos/' + photoBase(filename) + '.json', { cache: 'no-store' });
+          const data = res.ok ? await res.json() : null;
+          photoNotes[filename] = (data && data.notes) || [];
+          if(data) photoOwner[filename] = data.created_by || '-';
+          photoMeta[filename] = data ? {
+            title: data.title || '', date: data.date || '', place: data.place || '',
+            people: data.people || [], description: data.description || '', confidence: data.confidence || '',
+            sort_order: (typeof data.sort_order === 'number') ? data.sort_order : null
+          } : null;
+        }catch(e){ photoNotes[filename] = []; photoMeta[filename] = null; }
+      }));
+      const photoPersonIds = new Set();
+      images.forEach(filename => {
+        const m = photoMeta[filename];
+        if(m && m.people) m.people.forEach(id => { if(!peopleById[id]) photoPersonIds.add(id); });
+      });
+      if(photoPersonIds.size){
+        await Promise.all([...photoPersonIds].map(async id => {
+          try{ peopleById[id] = await (await fetch('../people/' + id + '.json', {cache:'no-store'})).json(); }
+          catch(e){ console.warn('Could not load photo-tagged person', id); }
+        }));
+      }
+    }
+
+    function hasPhotoMeta(filename){
+      const m = photoMeta[filename];
+      return !!(m && (m.title || m.date || m.place || (m.people && m.people.length) || m.description || m.confidence));
+    }
+    function photoPeopleDisplay(filename){
+      const m = photoMeta[filename];
+      if(!m || !m.people) return [];
+      return m.people.map(id => ({ id, name: peopleById[id] ? peopleById[id].name : id }));
+    }
+    function confidenceLabel(level){
+      if(level === 'confirmed') return 'Confirmed';
+      if(level === 'tentative') return 'Tentative match';
+      if(level === 'none') return 'Unidentified';
+      return level;
+    }
+
+    function describeError(e){
+      return (e && e.name ? e.name : 'Error') + ': ' + (e && e.message ? e.message : String(e));
+    }
+
+    async function useHandle(handle){
+      handle = await window.StoryholdRecords.checkFolder(handle);
+      dirHandle.value = handle;
+      photosDirHandle.value = await handle.getDirectoryHandle('photos', {create:true});
+      peopleDirHandle.value = await handle.getDirectoryHandle('people', {create:true});
+      erasDirHandle.value = await handle.getDirectoryHandle('eras', {create:true});
+      videosDirHandle.value = await handle.getDirectoryHandle('videos', {create:true});
+      try{ await loadPeopleList(); }catch(e){ console.warn('Could not load people list', e); }
+    }
+
+    // Tracks a useHandle() call that's still in flight so ensureConnected()
+    // can await the *same* connect instead of racing it -- see the matching
+    // comment in view/person.html, which has the identical gap.
+    let connectPromise = null;
+    function trackConnect(promise){
+      connectPromise = promise;
+      // .finally() returns a *new* derived promise that inherits any
+      // rejection from `promise` -- if nothing handles that derived
+      // promise specifically, it surfaces as an unhandled rejection even
+      // though `promise` itself (returned below) is properly awaited/
+      // caught by the real caller. The no-op .catch() here silences only
+      // that derived promise; it doesn't touch `promise`'s own rejection.
+      promise.finally(() => { if(connectPromise === promise) connectPromise = null; }).catch(()=>{});
+      return promise;
+    }
+
+    // Full directory listing for the "+ add person" datalist/lookup — same
+    // {id, name} shape as person.html's loadPeopleList.
+    async function loadPeopleList(){
+      people.length = 0;
+      for await (const [name, handle] of peopleDirHandle.value.entries()){
+        if(handle.kind === 'file' && name.endsWith('.json') && name !== 'index.json'){
+          try{
+            const obj = JSON.parse(await (await handle.getFile()).text());
+            people.push({ id: obj.id || name.replace(/\.json$/,''), name: obj.name || obj.id });
+            peopleById[obj.id] = obj;
+          }catch(e){ /* skip unreadable file */ }
+        }
+      }
+    }
+
+    async function grantPermissionAndUse(handle){
+      const perm = await handle.requestPermission({ mode: 'readwrite' });
+      if(perm !== 'granted'){
+        const err = new Error('Browser returned permission state "' + perm + '" instead of "granted".');
+        err.name = 'PermissionNotGranted';
+        throw err;
+      }
+      await trackConnect(useHandle(handle));
+    }
+
+    async function connectFolder(){
+      try{
+        let handle = pendingHandle.value;
+        if(handle){
+          await grantPermissionAndUse(handle);
+        } else {
+          handle = await window.showDirectoryPicker({ mode: 'readwrite' });
+          handle = await window.StoryholdRecords.checkFolder(handle);
+          try{ await idbSaveHandle(handle); }catch(e){ console.warn('Could not remember folder for next time', e); }
+          await trackConnect(useHandle(handle));
+        }
+        pendingHandle.value = null;
+        connectError.value = '';
+        flashToast('Connected to ' + handle.name + '.');
+      }catch(e){
+        if(e.name !== 'AbortError'){ console.error(e); connectError.value = describeError(e); }
+      }
+    }
+
+    // Used right before any write (save note, add photo) so a click on the
+    // action itself supplies the user gesture needed to re-grant permission
+    // on a remembered folder — no separate "Reconnect" click required first.
+    async function ensureConnected(){
+      if(photosDirHandle.value && peopleDirHandle.value && erasDirHandle.value && videosDirHandle.value) return { ok:true };
+      // A gesture-bound permission request takes priority over waiting on
+      // an unrelated in-flight connect: requestPermission() needs THIS
+      // click/file-selection's transient user activation, and awaiting
+      // something else first can burn through that window before we ever
+      // reach it -- producing "SecurityError: User activation is
+      // required" even though this click is a perfectly valid gesture.
+      if(pendingHandle.value){
+        try{
+          await grantPermissionAndUse(pendingHandle.value);
+          pendingHandle.value = null;
+          connectError.value = '';
+          return { ok:true };
+        }catch(e){
+          console.error(e);
+          const reason = describeError(e);
+          connectError.value = reason;
+          return { ok:false, reason };
+        }
+      }
+      // No handle of our own waiting on permission -- a connect from
+      // tryAutoReconnect() or connectFolder() may still be in flight, so
+      // wait for it (swallowing any failure) instead of racing it, then
+      // re-check completeness.
+      if(connectPromise) await connectPromise.catch(()=>{});
+      if(photosDirHandle.value && peopleDirHandle.value && erasDirHandle.value && videosDirHandle.value) return { ok:true };
+      return { ok:false, reason: 'No folder connected yet — click "Connect to Storyhold folder" above.' };
+    }
+
+    // Directory handles are in-memory only and don't survive a page reload
+    // — persisting the handle in IndexedDB lets us silently reuse it (after
+    // a permission check) instead of making the visitor re-pick the folder
+    // every time. Same IDB store as every other view/editor page.
+    const IDB_NAME = 'forebears-fs', IDB_STORE = 'handles', IDB_KEY = 'root';
+    function idbOpen(){
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(IDB_NAME, 1);
+        req.onupgradeneeded = () => { req.result.createObjectStore(IDB_STORE); };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+    async function idbSaveHandle(handle){
+      const db = await idbOpen();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(IDB_STORE, 'readwrite');
+        tx.objectStore(IDB_STORE).put(handle, IDB_KEY);
+        tx.oncomplete = resolve;
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+    async function idbLoadHandle(){
+      const db = await idbOpen();
+      return new Promise((resolve, reject) => {
+        const req = db.transaction(IDB_STORE, 'readonly').objectStore(IDB_STORE).get(IDB_KEY);
+        req.onsuccess = () => resolve(req.result || null);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function tryAutoReconnect(){
+      try{
+        const handle = await idbLoadHandle();
+        if(!handle) return;
+        const perm = await handle.queryPermission({ mode: 'readwrite' });
+        if(perm === 'granted'){
+          await trackConnect(useHandle(handle));
+          flashToast('Reconnected to ' + handle.name + '.');
+        } else {
+          pendingHandle.value = handle;
+        }
+      }catch(e){ /* IndexedDB or File System Access unsupported here — ignore */ }
+    }
+    onMounted(tryAutoReconnect);
+
+    async function writeJsonToDir(dh, filename, json){
+      json = await window.StoryholdRecords.prepare(dh, filename, json);
+      const fh = await dh.getFileHandle(filename, {create:true});
+      const w = await fh.createWritable();
+      await w.write(json);
+      await w.close();
+      try{ await regenerateIndex(dh); }catch(e){ console.warn('Could not regenerate photos/index.json', e); }
+    }
+
+    async function regenerateIndex(dh){
+      const files = [];
+      for await (const [name, handle] of dh.entries()){
+        if(handle.kind === 'file' && name !== 'index.json') files.push(name);
+      }
+      files.sort();
+      const fh = await dh.getFileHandle('index.json', {create:true});
+      const w = await fh.createWritable();
+      await w.write(JSON.stringify({ files }, null, 2));
+      await w.close();
+    }
+
+    async function writeBlobToDir(dh, filename, blob){
+      const fh = await dh.getFileHandle(filename, {create:true});
+      const w = await fh.createWritable();
+      await w.write(blob);
+      await w.close();
+      try{ await regenerateIndex(dh); }catch(e){ console.warn('Could not regenerate index for', filename, e); }
+    }
+
+    // Same slug convention as editor/person-editor.html and person.html —
+    // used here for pasted-photo filenames.
+    function slugify(name){
+      return (name||'').toLowerCase().trim()
+        .replace(/[^a-z0-9\s-]/g,'')
+        .replace(/\s+/g,'-')
+        .replace(/-+/g,'-') || 'unnamed';
+    }
+
+    const PASTE_EXT_FROM_MIME = { 'image/png':'png', 'image/jpeg':'jpg', 'image/jpg':'jpg', 'image/webp':'webp', 'image/gif':'gif', 'image/heic':'heic' };
+    const PASTE_LONG_EDGE_MAX = 2000;
+    const PASTE_QUALITY = 0.85;
+
+    async function compressImageBlob(blob, maxLongEdge, quality){
+      const bitmap = await createImageBitmap(blob, { imageOrientation: 'from-image' });
+      let { width, height } = bitmap;
+      const longEdge = Math.max(width, height);
+      if(longEdge > maxLongEdge){
+        const scale = maxLongEdge / longEdge;
+        width = Math.max(1, Math.round(width * scale));
+        height = Math.max(1, Math.round(height * scale));
+      }
+      const canvas = document.createElement('canvas');
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(bitmap, 0, 0, width, height);
+      bitmap.close();
+      return new Promise((resolve, reject) => {
+        canvas.toBlob(out => { out ? resolve(out) : reject(new Error('Canvas could not export image')); }, 'image/jpeg', quality);
+      });
+    }
+
+    async function uniquePhotoFilename(base, ext){
+      const id = await window.StoryholdRecords.newIdAsync(base, async c => {
+        try{ await photosDirHandle.value.getFileHandle(c + '.' + ext, {create:false}); return true; }
+        catch(e){ if(e.name === 'NotFoundError') return false; throw e; }
+      });
+      return id + '.' + ext;
+    }
+
+    let pasteChain = Promise.resolve();
+
+    // Writes one incoming blob to disk, creates its metadata JSON, links it
+    // reciprocally onto the linked person (if any), and persists it into
+    // this era's own eras/<id>.json photos[] — this page has no separate
+    // "Save" step, so every add is written immediately, same as
+    // saveNote()/deleteNote() above.
+    async function savePhotoBlob(blob, ext){
+      const conn = await ensureConnected();
+      if(!conn.ok) return { ok:false, reason: conn.reason };
+
+      let outBlob = blob;
+      let outExt = ext;
+      try{
+        outBlob = await compressImageBlob(blob, PASTE_LONG_EDGE_MAX, PASTE_QUALITY);
+        outExt = 'jpg';
+      }catch(e){
+        console.warn('Could not compress pasted image, saving original', e);
+      }
+
+      try{
+        const personId = (era.value && era.value.linked_person) || '';
+        const base = slugify(personId || era.value.id || 'era');
+        const filename = await uniquePhotoFilename(base, outExt);
+        const photoId = photoBase(filename);
+
+        await writeBlobToDir(photosDirHandle.value, filename, outBlob);
+
+        const record = {
+          id: photoId, file: filename, notes: [],
+          people: personId ? [personId] : [], title:'', date:'', place:'', description:'', confidence:'',
+          original_file: filename, sort_order: null
+        };
+        await writeJsonToDir(photosDirHandle.value, photoId + '.json', JSON.stringify(record, null, 2));
+
+        // Persist into the era's own record — this page has no explicit
+        // "Save era" step, so the write happens right here, never-clobber
+        // style (read whatever's on disk, only touch photos[]/updated).
+        let eraRecord;
+        try{
+          const fh = await erasDirHandle.value.getFileHandle(era.value.id + '.json', {create:false});
+          eraRecord = JSON.parse(await (await fh.getFile()).text());
+        }catch(e){
+          if(e.name !== 'NotFoundError') throw e;
+          eraRecord = JSON.parse(JSON.stringify(era.value));
+        }
+        if(!Array.isArray(eraRecord.photos)) eraRecord.photos = [];
+        if(!eraRecord.photos.includes(filename)) eraRecord.photos.push(filename);
+        eraRecord.updated = new Date().toISOString().slice(0, 16).replace('T', ' ');
+        await writeJsonToDir(erasDirHandle.value, era.value.id + '.json', JSON.stringify(eraRecord, null, 2));
+        era.value.photos = eraRecord.photos;
+
+        // Reciprocal: this photo now belongs to the linked person too, same
+        // as pasting directly on their person page. Skipped gracefully if
+        // this era has no linked person yet.
+        if(personId){
+          let personRecord;
+          try{
+            const fh = await peopleDirHandle.value.getFileHandle(personId + '.json', {create:false});
+            personRecord = JSON.parse(await (await fh.getFile()).text());
+          }catch(e){
+            if(e.name !== 'NotFoundError') throw e;
+            personRecord = { id: personId, name: (linkedPerson.value && linkedPerson.value.name) || personId, photos: [] };
+          }
+          if(!Array.isArray(personRecord.photos)) personRecord.photos = [];
+          if(!personRecord.photos.includes(filename)) personRecord.photos.push(filename);
+          personRecord.updated = new Date().toISOString().slice(0, 10);
+          await writeJsonToDir(peopleDirHandle.value, personId + '.json', JSON.stringify(personRecord, null, 2));
+        }
+
+        photoNotes[filename] = [];
+        photoMeta[filename] = { title:'', date:'', place:'', people: personId ? [personId] : [], description:'', confidence:'' };
+
+        return { ok:true, filename };
+      }catch(err){
+        console.error(err);
+        return { ok:false, reason: describeError(err) };
+      }
+    }
+
+    // Change Hero: same stage-then-confirm pattern as the analogous feature
+    // on person.html — nothing touches disk until confirmChangeHero() runs,
+    // so cancelling at any point leaves the era record and files untouched.
+    const changeHeroOpen = ref(false);
+    const changeHeroDragOver = ref(false);
+    const changeHeroConnectReason = ref('');
+    const changeHeroError = ref('');
+    const changeHeroSaving = ref(false);
+    const stagedHero = ref(null); // {kind:'image'|'video', blob, ext, name, previewUrl}
+
+    function openChangeHeroModal(){
+      changeHeroOpen.value = true;
+      changeHeroError.value = '';
+      changeHeroConnectReason.value = '';
+      ensureConnected().then(conn => { if(!conn.ok) changeHeroConnectReason.value = conn.reason; });
+    }
+    function clearStagedHero(){
+      if(stagedHero.value && stagedHero.value.previewUrl) URL.revokeObjectURL(stagedHero.value.previewUrl);
+      stagedHero.value = null;
+      changeHeroError.value = '';
+    }
+    function closeChangeHeroModal(){
+      changeHeroOpen.value = false;
+      changeHeroDragOver.value = false;
+      clearStagedHero();
+    }
+    // "Click outside to close" needs the mousedown to ALSO have started
+    // on the overlay itself (not a descendant) -- a plain @click.self
+    // also fires when a click's mousedown/mouseup land on different
+    // elements, e.g. dragging to select text inside the modal and
+    // releasing past its edge, which silently closes it mid-edit.
+    let changeHeroOverlayMouseDownOnSelf = false;
+    function onChangeHeroOverlayMouseDown(e){ changeHeroOverlayMouseDownOnSelf = (e.target === e.currentTarget); }
+    function onChangeHeroOverlayClick(e){
+      if(changeHeroOverlayMouseDownOnSelf && e.target === e.currentTarget) closeChangeHeroModal();
+      changeHeroOverlayMouseDownOnSelf = false;
+    }
+
+    async function stageHeroFile(file){
+      if(!file) return;
+      changeHeroError.value = '';
+      if(file.type.startsWith('image/')){
+        try{
+          const blob = await compressImageBlob(file, PASTE_LONG_EDGE_MAX, PASTE_QUALITY);
+          stagedHero.value = { kind:'image', blob, ext:'jpg', name: file.name, previewUrl: URL.createObjectURL(blob) };
+        }catch(e){
+          console.warn('Could not compress hero image, staging original', e);
+          const ext = (file.name.split('.').pop() || 'jpg').toLowerCase();
+          stagedHero.value = { kind:'image', blob:file, ext, name: file.name, previewUrl: URL.createObjectURL(file) };
+        }
+      } else if(file.type.startsWith('video/')){
+        const ext = (file.name.split('.').pop() || 'mp4').toLowerCase();
+        stagedHero.value = { kind:'video', blob:file, ext, name: file.name, previewUrl: URL.createObjectURL(file) };
+      } else {
+        changeHeroError.value = 'Please choose an image or video file.';
+      }
+    }
+    function onChangeHeroDrop(e){
+      changeHeroDragOver.value = false;
+      stageHeroFile(e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]);
+    }
+    function onChangeHeroFileInput(e){
+      stageHeroFile(e.target.files && e.target.files[0]);
+      e.target.value = '';
+    }
+
+    async function confirmChangeHero(){
+      if(!stagedHero.value) return;
+      const conn = await ensureConnected();
+      if(!conn.ok){ changeHeroError.value = conn.reason; return; }
+
+      changeHeroSaving.value = true;
+      changeHeroError.value = '';
+      try{
+        const staged = stagedHero.value;
+        // Never-clobber: read whatever's on disk right now, same
+        // convention savePhotoBlob() above uses.
+        let eraRecord;
+        try{
+          const fh = await erasDirHandle.value.getFileHandle(era.value.id + '.json', {create:false});
+          eraRecord = JSON.parse(await (await fh.getFile()).text());
+        }catch(e){
+          if(e.name !== 'NotFoundError') throw e;
+          eraRecord = JSON.parse(JSON.stringify(era.value));
+        }
+        if(!Array.isArray(eraRecord.photos)) eraRecord.photos = [];
+        if(!Array.isArray(eraRecord.videos)) eraRecord.videos = [];
+
+        // Demote whatever's currently the explicit hero — never delete,
+        // just make sure it's still reachable from the record's own data.
+        // (A hero shown only via the photos[0] fallback needs no demotion:
+        // it's already in era.photos, which the gallery never excludes.)
+        const oldHeroVideo = eraRecord.hero_video || '';
+        const oldHeroPhoto = eraRecord.hero_photo || '';
+        if(oldHeroVideo && !eraRecord.videos.includes(oldHeroVideo)){
+          eraRecord.videos.push(oldHeroVideo);
+        }
+        if(oldHeroPhoto && !eraRecord.photos.includes(oldHeroPhoto)){
+          eraRecord.photos.push(oldHeroPhoto);
+        }
+
+        if(staged.kind === 'video'){
+          const base = slugify(era.value.id) + '-hero';
+          let filename = await window.StoryholdRecords.newFileName(videosDirHandle.value, base, staged.ext);
+          await writeBlobToDir(videosDirHandle.value, filename, staged.blob);
+          try{
+            const posterBlob = await captureClientPoster(staged.blob);
+            await writeBlobToDir(videosDirHandle.value, videoPoster(filename), posterBlob);
+          }catch(posterErr){
+            // Not fatal -- the video itself is already saved.
+            console.warn('Could not generate poster for', filename, posterErr);
+          }
+          eraRecord.hero_video = filename;
+          eraRecord.hero_photo = '';
+        } else {
+          const personId = (era.value && era.value.linked_person) || '';
+          const filename = await uniquePhotoFilename(slugify(era.value.id), staged.ext);
+          const photoId = photoBase(filename);
+          await writeBlobToDir(photosDirHandle.value, filename, staged.blob);
+          const photoRecord = {
+            id: photoId, file: filename, notes: [],
+            people: personId ? [personId] : [], title:'', date:'', place:'', description:'', confidence:'',
+            original_file: filename, sort_order: null
+          };
+          await writeJsonToDir(photosDirHandle.value, photoId + '.json', JSON.stringify(photoRecord, null, 2));
+          photoNotes[filename] = [];
+          photoMeta[filename] = { title:'', date:'', place:'', people: personId ? [personId] : [], description:'', confidence:'' };
+
+          eraRecord.hero_video = '';
+          eraRecord.hero_photo = filename;
+        }
+
+        eraRecord.updated = new Date().toISOString().slice(0, 16).replace('T', ' ');
+        await writeJsonToDir(erasDirHandle.value, era.value.id + '.json', JSON.stringify(eraRecord, null, 2));
+
+        era.value.hero_video = eraRecord.hero_video;
+        era.value.hero_photo = eraRecord.hero_photo;
+        era.value.photos = eraRecord.photos;
+        era.value.videos = eraRecord.videos;
+
+        flashToast('Hero updated.');
+        closeChangeHeroModal();
+      }catch(e){
+        console.error(e);
+        changeHeroError.value = describeError(e);
+      }finally{
+        changeHeroSaving.value = false;
+      }
+    }
+
+    // ---- Add Photos modal: an explicit, button-activated dialog — its
+    // paste listener is only attached while the modal is open, never an
+    // ambient window-level one, matching person.html/era-editor.html. ----
+    const addPhotosOpen = ref(false);
+    const addPhotosLanded = reactive([]); // [{key, previewUrl, filename, status, errorMsg}]
+    const addPhotosConnectReason = ref('');
+    const modalDragOver = ref(false);
+    let addPhotosPasteListener = null;
+
+    function openAddPhotosModal(){
+      addPhotosLanded.forEach(item => { if(item.previewUrl) URL.revokeObjectURL(item.previewUrl); });
+      addPhotosLanded.length = 0;
+      addPhotosConnectReason.value = '';
+      modalDragOver.value = false;
+      addPhotosOpen.value = true;
+      addPhotosPasteListener = onModalPaste;
+      window.addEventListener('paste', addPhotosPasteListener);
+      ensureConnected().then(conn => { if(!conn.ok) addPhotosConnectReason.value = conn.reason; });
+    }
+    function closeAddPhotosModal(){
+      addPhotosOpen.value = false;
+      if(addPhotosPasteListener){ window.removeEventListener('paste', addPhotosPasteListener); addPhotosPasteListener = null; }
+    }
+    // "Click outside to close" needs the mousedown to ALSO have started
+    // on the overlay itself (not a descendant) -- a plain @click.self
+    // also fires when a click's mousedown/mouseup land on different
+    // elements, e.g. dragging to select text inside the modal and
+    // releasing past its edge, which silently closes it mid-edit.
+    let addPhotosOverlayMouseDownOnSelf = false;
+    function onAddPhotosOverlayMouseDown(e){ addPhotosOverlayMouseDownOnSelf = (e.target === e.currentTarget); }
+    function onAddPhotosOverlayClick(e){
+      if(addPhotosOverlayMouseDownOnSelf && e.target === e.currentTarget) closeAddPhotosModal();
+      addPhotosOverlayMouseDownOnSelf = false;
+    }
+    onUnmounted(()=>{ if(addPhotosPasteListener) window.removeEventListener('paste', addPhotosPasteListener); });
+
+    function onModalPaste(e){
+      const items = e.clipboardData && e.clipboardData.items;
+      if(!items) return;
+      const files = [];
+      for(const item of items){
+        if(item.kind === 'file' && item.type && item.type.startsWith('image/')){
+          files.push({ blob: item.getAsFile(), ext: PASTE_EXT_FROM_MIME[item.type] || 'png' });
+        }
+      }
+      if(!files.length) return;
+      e.preventDefault();
+      files.forEach(f => queueAddPhoto(f.blob, f.ext));
+    }
+
+    function onModalDrop(e){
+      modalDragOver.value = false;
+      const dtFiles = e.dataTransfer && e.dataTransfer.files;
+      if(!dtFiles || !dtFiles.length) return;
+      for(const file of dtFiles){
+        if(!file.type || !file.type.startsWith('image/')) continue;
+        const ext = PASTE_EXT_FROM_MIME[file.type] || (file.name.split('.').pop() || 'png').toLowerCase();
+        queueAddPhoto(file, ext);
+      }
+    }
+
+    function queueAddPhoto(blob, ext){
+      const entry = reactive({ key: Math.random().toString(36).slice(2), previewUrl: URL.createObjectURL(blob), filename: '', status: 'processing', errorMsg: '' });
+      addPhotosLanded.push(entry);
+      pasteChain = pasteChain
+        .then(()=> savePhotoBlob(blob, ext))
+        .then(res => {
+          if(res.ok){
+            entry.filename = res.filename;
+            entry.status = 'done';
+            if(entry.previewUrl) URL.revokeObjectURL(entry.previewUrl);
+          } else {
+            entry.status = 'error';
+            entry.errorMsg = res.reason;
+            addPhotosConnectReason.value = res.reason;
+          }
+        })
+        .catch(err => {
+          console.error('Unexpected add-photo error', err);
+          entry.status = 'error';
+          entry.errorMsg = describeError(err);
+        });
+      return pasteChain;
+    }
+
+    function toggleNoteBox(filename){
+      openNoteFor.value = (openNoteFor.value === filename) ? null : filename;
+      noteDraft.value = '';
+      saveError.value = '';
+    }
+
+    async function saveNote(filename){
+      const text = noteDraft.value.trim();
+      if(!text) return;
+      const conn = await ensureConnected();
+      if(!conn.ok){ saveError.value = conn.reason; return; }
+
+      saving.value = true;
+      saveError.value = '';
+      const base = photoBase(filename);
+      try{
+        // Read whatever's already on disk for this photo (if anything) so
+        // an existing note list survives, per the same never-clobber rule
+        // the editor follows.
+        let existing = null;
+        try{
+          const fh = await photosDirHandle.value.getFileHandle(base + '.json', {create:false});
+          existing = JSON.parse(await (await fh.getFile()).text());
+        }catch(e){
+          if(e.name !== 'NotFoundError') throw e;
+        }
+
+        const record = existing || { id: base, file: filename };
+        if(!Array.isArray(record.notes)) record.notes = [];
+        record.notes.push({ text, date_added: new Date().toISOString().slice(0, 10) });
+
+        await writeJsonToDir(photosDirHandle.value, base + '.json', JSON.stringify(record, null, 2));
+
+        photoNotes[filename] = record.notes;
+        noteDraft.value = '';
+        openNoteFor.value = null;
+        flashToast('Note saved.');
+      }catch(e){
+        console.error(e);
+        saveError.value = 'Could not save note: ' + e.message;
+      }finally{
+        saving.value = false;
+      }
+    }
+
+    async function deleteNote(filename, noteIndex){
+      const conn = await ensureConnected();
+      if(!conn.ok){ saveError.value = conn.reason; return; }
+      const base = photoBase(filename);
+      try{
+        const fh = await photosDirHandle.value.getFileHandle(base + '.json', {create:false});
+        const record = JSON.parse(await (await fh.getFile()).text());
+        if(!Array.isArray(record.notes)) record.notes = [];
+        record.notes.splice(noteIndex, 1);
+        await writeJsonToDir(photosDirHandle.value, base + '.json', JSON.stringify(record, null, 2));
+        photoNotes[filename] = record.notes;
+        flashToast('Note deleted.');
+      }catch(e){
+        console.error(e);
+        saveError.value = 'Could not delete note: ' + e.message;
+      }
+    }
+
+    // "+ add person" on an era photo — same find-or-create-stub pattern as
+    // person.html's addPersonToPhoto, adapted since this page has no single
+    // "personId" context (an era can have zero or one linked_person).
+    const addPersonFor = ref(null);
+    const addPersonInput = ref('');
+    const addPersonSaving = ref(false);
+    const addPersonError = ref('');
+
+    function toggleAddPerson(filename){
+      addPersonFor.value = (addPersonFor.value === filename) ? null : filename;
+      addPersonInput.value = '';
+      addPersonError.value = '';
+    }
+
+    function uniquePersonId(base){
+      const taken = new Set(people.map(p=>p.id));
+      return window.StoryholdRecords.newId(base, id => taken.has(id));
+    }
+
+    function blankPerson(id, name){
+      return {
+        id, name, nickname:'',
+        birth:{date:'', place:''}, death:{date:'', place:''},
+        parents:[], spouses:[], children:[],
+        placesLived:[], occupation:'', education:[], military:'',
+        biography:'', photos:[], videos:[], stories:[],
+        updated:''
+      };
+    }
+
+    function findOrStubByName(name){
+      name = name.trim();
+      if(!name) return null;
+      const existing = people.find(p => p.name.toLowerCase() === name.toLowerCase());
+      if(existing) return existing.id;
+      const stubId = uniquePersonId(slugify(name));
+      people.push({ id: stubId, name, __stub: true });
+      if(!peopleById[stubId]) peopleById[stubId] = blankPerson(stubId, name);
+      return stubId;
+    }
+
+    async function addPersonToPhoto(filename){
+      const val = addPersonInput.value.trim();
+      if(!val) return;
+      const conn = await ensureConnected();
+      if(!conn.ok){ addPersonError.value = conn.reason; return; }
+
+      addPersonSaving.value = true;
+      addPersonError.value = '';
+      const base = photoBase(filename);
+      try{
+        const newId = findOrStubByName(val);
+        if(!newId) return;
+
+        let photoRecord;
+        try{
+          const fh = await photosDirHandle.value.getFileHandle(base + '.json', {create:false});
+          photoRecord = JSON.parse(await (await fh.getFile()).text());
+        }catch(e){
+          if(e.name !== 'NotFoundError') throw e;
+          const linkedId = era.value && era.value.linked_person;
+          photoRecord = { id: base, file: filename, notes: [], people: linkedId ? [linkedId] : [] };
+        }
+        if(!Array.isArray(photoRecord.people)) photoRecord.people = [];
+        if(!photoRecord.people.includes(newId)){
+          photoRecord.people.push(newId);
+          await writeJsonToDir(photosDirHandle.value, base + '.json', JSON.stringify(photoRecord, null, 2));
+        }
+
+        // Reciprocal: read the person's existing file, or fall back to the
+        // stub record findOrStubByName just built if they're brand new.
+        let personRecord;
+        try{
+          const fh = await peopleDirHandle.value.getFileHandle(newId + '.json', {create:false});
+          personRecord = JSON.parse(await (await fh.getFile()).text());
+        }catch(e){
+          if(e.name !== 'NotFoundError') throw e;
+          personRecord = JSON.parse(JSON.stringify(peopleById[newId]));
+        }
+        if(!Array.isArray(personRecord.photos)) personRecord.photos = [];
+        if(!personRecord.photos.includes(filename)){
+          personRecord.photos.push(filename);
+          personRecord.updated = new Date().toISOString().slice(0, 10);
+          await writeJsonToDir(peopleDirHandle.value, newId + '.json', JSON.stringify(personRecord, null, 2));
+        }
+
+        if(!photoMeta[filename]) photoMeta[filename] = { title:'', date:'', place:'', people:[], description:'', confidence:'', sort_order: null };
+        if(!photoMeta[filename].people.includes(newId)) photoMeta[filename].people.push(newId);
+        peopleById[newId] = personRecord;
+
+        addPersonInput.value = '';
+        addPersonFor.value = null;
+        flashToast((personRecord.name || newId) + ' added to this photo.');
+      }catch(e){
+        console.error(e);
+        addPersonError.value = describeError(e);
+      }finally{
+        addPersonSaving.value = false;
+      }
+    }
+
+    // sort_order-aware ordering: if any photo in this list has been
+    // manually reordered (has a numeric sort_order), sort by that value —
+    // any photo without one (never dragged) sorts to the end. Same
+    // mechanism as person.html's main Photos gallery.
+    function sortByOrder(filenames){
+      const anyOrdered = filenames.some(f => photoMeta[f] && typeof photoMeta[f].sort_order === 'number');
+      if(!anyOrdered) return filenames;
+      return filenames
+        .map((f, i) => ({ f, i, order: (photoMeta[f] && typeof photoMeta[f].sort_order === 'number') ? photoMeta[f].sort_order : Infinity }))
+        .sort((a, b) => (a.order - b.order) || (a.i - b.i))
+        .map(x => x.f);
+    }
+    const galleryPhotos = computed(()=> (era.value && era.value.photos) ? sortByOrder(era.value.photos) : []);
+
+    // ---- Drag-to-reorder: pointer-based, same approach as person.html's
+    // main Photos gallery. Only the small ⠿ handle initiates a drag. ----
+    const dragIndex = ref(null);
+    const dragOverIndex = ref(null);
+
+    function onPhotoDragStart(e, idx){
+      if(e.button !== undefined && e.button !== 0) return;
+      dragIndex.value = idx;
+      const handle = e.currentTarget;
+      handle.setPointerCapture(e.pointerId);
+
+      const onMove = (moveEvt) => {
+        const el = document.elementFromPoint(moveEvt.clientX, moveEvt.clientY);
+        const figure = el ? el.closest('figure[data-gallery-index]') : null;
+        dragOverIndex.value = figure ? parseInt(figure.dataset.galleryIndex, 10) : null;
+      };
+      const onUp = async () => {
+        document.removeEventListener('pointermove', onMove);
+        document.removeEventListener('pointerup', onUp);
+        const srcIndex = dragIndex.value;
+        const destIndex = dragOverIndex.value;
+        dragIndex.value = null;
+        dragOverIndex.value = null;
+        if(destIndex === null || destIndex === srcIndex) return;
+        await reorderGalleryPhotos(srcIndex, destIndex);
+      };
+      document.addEventListener('pointermove', onMove);
+      document.addEventListener('pointerup', onUp);
+    }
+
+    async function reorderGalleryPhotos(srcIndex, destIndex){
+      const list = galleryPhotos.value.slice();
+      const [moved] = list.splice(srcIndex, 1);
+      list.splice(destIndex, 0, moved);
+      era.value.photos = list;
+
+      const conn = await ensureConnected();
+      if(!conn.ok){ flashToast('Could not save photo order: ' + conn.reason); return; }
+
+      try{
+        // Persist the new order into the era's own file too (not just the
+        // per-photo sort_order sidecars) — generate-archive.js's static
+        // build reads photos[] directly and doesn't consult sort_order, so
+        // this is what makes reordering actually stick there too.
+        let eraRecord;
+        try{
+          const fh = await erasDirHandle.value.getFileHandle(era.value.id + '.json', {create:false});
+          eraRecord = JSON.parse(await (await fh.getFile()).text());
+        }catch(e){
+          if(e.name !== 'NotFoundError') throw e;
+          eraRecord = JSON.parse(JSON.stringify(era.value));
+        }
+        eraRecord.photos = list;
+        await writeJsonToDir(erasDirHandle.value, era.value.id + '.json', JSON.stringify(eraRecord, null, 2));
+
+        for(let i = 0; i < list.length; i++){
+          const filename = list[i];
+          const base = photoBase(filename);
+          let record;
+          try{
+            const fh = await photosDirHandle.value.getFileHandle(base + '.json', {create:false});
+            record = JSON.parse(await (await fh.getFile()).text());
+          }catch(e){
+            if(e.name !== 'NotFoundError') throw e;
+            record = { id: base, file: filename, notes: [] };
+          }
+          if(record.sort_order === i) continue;
+          record.sort_order = i;
+          await writeJsonToDir(photosDirHandle.value, base + '.json', JSON.stringify(record, null, 2));
+          if(!photoMeta[filename]) photoMeta[filename] = { title:'', date:'', place:'', people:[], description:'', confidence:'', sort_order: i };
+          else photoMeta[filename].sort_order = i;
+        }
+        flashToast('Photo order saved.');
+      }catch(e){
+        console.error(e);
+        flashToast('Could not save photo order: ' + describeError(e));
+      }
+    }
+
+    const linkedPersonName = computed(()=> linkedPerson.value ? linkedPerson.value.name : (era.value ? era.value.linked_person : ''));
+
+    async function fetchJson(path){
+      const res = await fetch(path, { cache: 'no-store' });
+      if(!res.ok) throw new Error(res.status + ' ' + path);
+      return res.json();
+    }
+
+    async function load(){
+      if(archiveData){
+        era.value = archiveData.era;
+        linkedPerson.value = archiveData.linkedPerson || null;
+        if(archiveData.photoNotes){
+          Object.assign(photoNotes, archiveData.photoNotes);
+        } else if(era.value.photos && era.value.photos.length){
+          loadPhotoNotes(era.value.photos);
+        }
+        return;
+      }
+      try{
+        era.value = await fetchJson('../eras/' + eraId + '.json');
+      }catch(e){
+        loadError.value = 'Could not load eras/' + eraId + '.json.';
+        return;
+      }
+      if(era.value.linked_person){
+        try{ linkedPerson.value = await fetchJson('../people/' + era.value.linked_person + '.json'); }
+        catch(e){ console.warn('Could not load linked person', era.value.linked_person); }
+      }
+      if(era.value.photos && era.value.photos.length){
+        loadPhotoNotes(era.value.photos);
+      }
+    }
+
+    load();
+
+    // Era story text is Markdown, same renderer as the Storyhold feed.
+    const mdHtml = text => window.ForebearsMarkdown.renderMarkdown(text || '', { breaks:true });
+    return {
+      posterFor,
+      mdHtml,
+      eraId, era, loadError, linkedPersonName, personHref, videoPoster, galleryPhotos,
+      lightboxUrl, lightboxList, toastMsg, openLightbox, closeLightbox, lightboxPrev, lightboxNext,
+      photoOwner, photoNotes, photoMeta, hasPhotoMeta, photoPeopleDisplay, confidenceLabel, dirHandle, photosDirHandle, peopleDirHandle, connectError, connectFolder, connectLabel, pendingHandle,
+      openNoteFor, noteDraft, saving, saveError, toggleNoteBox, saveNote, deleteNote,
+      people, addPersonFor, addPersonInput, addPersonSaving, addPersonError, toggleAddPerson, addPersonToPhoto,
+      addPhotosOpen, addPhotosLanded, addPhotosConnectReason, modalDragOver, openAddPhotosModal, closeAddPhotosModal, onAddPhotosOverlayMouseDown, onAddPhotosOverlayClick, onModalDrop,
+      dragIndex, dragOverIndex, onPhotoDragStart,
+      changeHeroOpen, changeHeroDragOver, changeHeroConnectReason, changeHeroError, changeHeroSaving, stagedHero, openChangeHeroModal, closeChangeHeroModal, onChangeHeroOverlayMouseDown, onChangeHeroOverlayClick, clearStagedHero, onChangeHeroDrop, onChangeHeroFileInput, confirmChangeHero
+    };
+  }
+}).mount('#app');
+</script>
+<script src="../assets/toolbar.js?v=7" defer></script>
+<div class="ai-note">Stories are written by AI models (named on each story) for Craig C. Cline / Cline-Ward LLC. Not affiliated with or endorsed by any AI company.</div>
+</body>
+</html>

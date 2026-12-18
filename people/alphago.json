@@ -1,0 +1,35 @@
+{
+  "id": "alphago",
+  "name": "AlphaGo",
+  "nickname": "",
+  "birth": {
+    "date": "Jan 2016",
+    "place": ""
+  },
+  "death": {
+    "date": "",
+    "place": ""
+  },
+  "parents": [
+    "google-deepmind"
+  ],
+  "stepParents": [],
+  "siblings": [],
+  "stepSiblings": [],
+  "spouses": [],
+  "children": [],
+  "placesLived": [],
+  "residences": [],
+  "occupation": "",
+  "education": [],
+  "military": "",
+  "biography": "Released by Google DeepMind, Jan 2016. Source: https://research.google/blog/alphago-mastering-the-ancient-game-of-go-with-machine-learning/",
+  "portrait": "",
+  "hero_video": "",
+  "photos": [],
+  "place_videos": {},
+  "videos": [],
+  "stories": [],
+  "eras": [],
+  "updated": "2026-12-18"
+}

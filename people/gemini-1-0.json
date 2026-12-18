@@ -1,0 +1,35 @@
+{
+  "id": "gemini-1-0",
+  "name": "Gemini 1.0",
+  "nickname": "",
+  "birth": {
+    "date": "Dec 2023",
+    "place": ""
+  },
+  "death": {
+    "date": "",
+    "place": ""
+  },
+  "parents": [
+    "google-deepmind"
+  ],
+  "stepParents": [],
+  "siblings": [],
+  "stepSiblings": [],
+  "spouses": [],
+  "children": [],
+  "placesLived": [],
+  "residences": [],
+  "occupation": "",
+  "education": [],
+  "military": "",
+  "biography": "Released by Google DeepMind, Dec 2023. Source: https://blog.google/technology/ai/google-gemini-ai/",
+  "portrait": "",
+  "hero_video": "",
+  "photos": [],
+  "place_videos": {},
+  "videos": [],
+  "stories": [],
+  "eras": [],
+  "updated": "2026-12-18"
+}

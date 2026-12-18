@@ -1,0 +1,11 @@
+{
+  "id": "new-york",
+  "name": "New York",
+  "residents": [
+    "anthropic",
+    "ai"
+  ],
+  "photos": [],
+  "created": "2026-12-18",
+  "updated": "2026-12-18"
+}

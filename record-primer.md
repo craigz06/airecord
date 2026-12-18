@@ -82,6 +82,8 @@ Add the story's subject after the style line in each prompt.
 
 - 2026-12-18 — Five company pages approved and published. Still to do: read the sources for Meta (Ohio) and Mistral (both data centers), which blocked automated checking.
 
+- 2026-12-18 — Site rebuilt as a real Storyhold ("AI" as the person), approved by Craig. Source of truth: the `!AI Record` Storyhold folder; `publish.py` builds the site (see README). The companies are five separate creations with shared roots, not parents of AI.
+
 ## Session routine (for any model)
 
 1. Read this primer and the story index.

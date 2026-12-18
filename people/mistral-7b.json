@@ -1,0 +1,35 @@
+{
+  "id": "mistral-7b",
+  "name": "Mistral 7B",
+  "nickname": "",
+  "birth": {
+    "date": "Sep 2023",
+    "place": ""
+  },
+  "death": {
+    "date": "",
+    "place": ""
+  },
+  "parents": [
+    "mistral"
+  ],
+  "stepParents": [],
+  "siblings": [],
+  "stepSiblings": [],
+  "spouses": [],
+  "children": [],
+  "placesLived": [],
+  "residences": [],
+  "occupation": "",
+  "education": [],
+  "military": "",
+  "biography": "Released by Mistral, Sep 2023. Source: https://mistral.ai/news/announcing-mistral-7b",
+  "portrait": "",
+  "hero_video": "",
+  "photos": [],
+  "place_videos": {},
+  "videos": [],
+  "stories": [],
+  "eras": [],
+  "updated": "2026-12-18"
+}

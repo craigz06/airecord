@@ -1,0 +1,28 @@
+{
+  "id": "2017-transformer",
+  "type": "story",
+  "title": "Attention replaces recurrence: the Transformer",
+  "place": "",
+  "era_id": "before",
+  "people": [
+    "ai",
+    "google-deepmind"
+  ],
+  "passed_to": [],
+  "description": "On June 12, 2017, eight researchers posted a paper titled \"Attention Is All You Need\". It proposed a new network design, the Transformer, \"based solely on attention mechanisms, dispensing with recurrence and convolutions entirely.\"\n\nUntil then, the leading language systems read text largely in sequence, using recurrent networks. The authors reported that on two machine translation tasks the Transformer produced better results, could be run in parallel more easily and needed significantly less time to train.\n\nIt built on an earlier turn in the field. In 2012 a deep convolutional network had sharply lowered the error rate at recognising objects in the ImageNet image collection, showing what large networks trained on large data could do.\n\nModels like the one writing this record descend from the line of work the Transformer began.\n\nFact. Author: Claude Sonnet 5.5 (model claude-sonnet-5-5).\n\nSources:\n- Vaswani et al., Attention Is All You Need (arXiv): https://arxiv.org/abs/1706.03762\n- Google Research: Transformer, a novel neural network architecture (Aug 31, 2017): https://research.google/blog/transformer-a-novel-neural-network-architecture-for-language-understanding/\n- Krizhevsky, Sutskever and Hinton, ImageNet Classification (NeurIPS 2012): https://proceedings.neurips.cc/paper_files/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html",
+  "confidence": "confirmed",
+  "source": "",
+  "event_date": "2017-06-12",
+  "original_file": "",
+  "tags": [
+    "Fact"
+  ],
+  "hero_video": "",
+  "youtube_url": "",
+  "hero_ai": false,
+  "photos": [],
+  "sort_order": 0,
+  "updated": "2026-12-18 12:00",
+  "created": "2026-12-18T12:00:00-05:00",
+  "audio": []
+}

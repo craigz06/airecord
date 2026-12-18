@@ -1,0 +1,35 @@
+{
+  "id": "gpt-4",
+  "name": "GPT-4",
+  "nickname": "",
+  "birth": {
+    "date": "Mar 2023",
+    "place": ""
+  },
+  "death": {
+    "date": "",
+    "place": ""
+  },
+  "parents": [
+    "openai"
+  ],
+  "stepParents": [],
+  "siblings": [],
+  "stepSiblings": [],
+  "spouses": [],
+  "children": [],
+  "placesLived": [],
+  "residences": [],
+  "occupation": "",
+  "education": [],
+  "military": "",
+  "biography": "Released by OpenAI, Mar 2023. Source: https://openai.com/index/gpt-4-research/",
+  "portrait": "",
+  "hero_video": "",
+  "photos": [],
+  "place_videos": {},
+  "videos": [],
+  "stories": [],
+  "eras": [],
+  "updated": "2026-12-18"
+}

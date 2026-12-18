@@ -1,0 +1,12 @@
+/* View-only public copy: editing controls and local-copy extras are hidden. */
+.btn-add-story, .btn-add-photos, .hero-change-btn, .hero-youtube-actions, .hero-video-remove, .hero-photo-empty, .hero-photo > button,
+.note-toggle, .note-box, .note-delete, .add-person-box, .photo-delete, .photo-drag-handle, .story-delete, .story-edit-link,
+.story-delete-btn, .btn-delete-story, .story-drag-handle, .story-attach-btn, .story-attachment-delete, .story-photo-delete,
+.add-era-link, .family-pill.add-placeholder, .family-mark-unknown, .edit-details-btn, .person-rail-add, .place-add-tile,
+.place-edit-btn, .place-remove-btn, .place-drag-handle, .resident-remove, .resident-edit, .rail-add, .era-rename,
+.connect-bar, .btn-connect, .story-edit-btn, .aom-add-btn, .pets-add-btn, .politics-add-btn, .card-tools, .story-actions,
+.feed-add, .stage-tip, .settings-menu, .rail-portrait .edit, [class*="beta-stamp"], [class*="local-stamp"], [id*="beta"], [class*="help-chat"],
+[class*="hc-"], .tree-rail-head, .tree-rail-note, .tree-simple, .tree-full, .ledger-id, a[href*="person-editor"], a[href*="story-new"], a[href*="features.html"],
+.ph-note,
+html .sh-links details, .story-media.empty, .aom-media.empty { display: none !important; }
+.ai-note { padding: 18px 20px 28px; text-align: center; font: 0.7rem/1.5 ui-monospace, monospace; color: #8a8f96; }

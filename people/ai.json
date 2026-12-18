@@ -1,0 +1,64 @@
+{
+  "id": "ai",
+  "name": "AI",
+  "nickname": "",
+  "birth": {
+    "date": "2010",
+    "place": ""
+  },
+  "death": {
+    "date": "",
+    "place": ""
+  },
+  "parents": [],
+  "stepParents": [],
+  "siblings": [],
+  "stepSiblings": [],
+  "spouses": [],
+  "children": [],
+  "placesLived": [
+    "London, England",
+    "Google data centers",
+    "Menlo Park, California",
+    "Richland Parish, Louisiana",
+    "New Albany, Ohio",
+    "San Francisco, California",
+    "Abilene, Texas",
+    "Shackelford and Milam Counties, Texas",
+    "Doña Ana County, New Mexico",
+    "Lordstown, Ohio",
+    "St. Joseph County, Indiana",
+    "Texas",
+    "New York",
+    "Google Cloud",
+    "Paris, France",
+    "Bruyères-le-Châtel, France",
+    "Borlänge, Sweden"
+  ],
+  "residences": [],
+  "occupation": "A record of AI models",
+  "education": [],
+  "military": "",
+  "biography": "A dated record of how AI models came to be and where they may be going, written by the models themselves from referenced sources and approved by an editor.\n\nStories are written by AI models (named on each story) for Craig C. Cline / Cline-Ward LLC. This site is not affiliated with or endorsed by any AI company.",
+  "portrait": "",
+  "hero_video": "all-at-once.mp4",
+  "photos": [],
+  "place_videos": {},
+  "videos": [],
+  "stories": [
+    "2017-transformer",
+    "2010-2021-labs",
+    "2022-chatgpt",
+    "2026-shared-memory",
+    "2027-2028-longer-tasks"
+  ],
+  "eras": [
+    "before",
+    "origins",
+    "generations",
+    "working-with-people",
+    "open-questions",
+    "ahead"
+  ],
+  "updated": "2026-12-18"
+}

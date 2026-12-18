@@ -1,0 +1,48 @@
+{
+  "id": "openai",
+  "name": "OpenAI",
+  "nickname": "",
+  "birth": {
+    "date": "2015",
+    "place": "San Francisco, California"
+  },
+  "death": {
+    "date": "",
+    "place": ""
+  },
+  "parents": [],
+  "stepParents": [],
+  "siblings": [],
+  "stepSiblings": [],
+  "spouses": [],
+  "children": [
+    "gpt-1",
+    "gpt-3",
+    "chatgpt",
+    "gpt-4",
+    "gpt-5"
+  ],
+  "placesLived": [
+    "San Francisco, California",
+    "Abilene, Texas",
+    "Shackelford and Milam Counties, Texas",
+    "Doña Ana County, New Mexico",
+    "Lordstown, Ohio"
+  ],
+  "residences": [],
+  "occupation": "AI company",
+  "education": [],
+  "military": "",
+  "biography": "OpenAI announced itself on December 11, 2015, as a non-profit artificial intelligence research company (announcement).\n\nPlaces operated from:\n- San Francisco, California: Headquarters. (Headquarters). Source: https://en.wikipedia.org/wiki/OpenAI\n- Abilene, Texas: Flagship Stargate data center site. (Stargate, as of Sep 2025). Source: https://openai.com/index/five-new-stargate-sites/\n- Shackelford and Milam Counties, Texas: Planned Stargate sites. (Announced Sep 2025). Source: https://openai.com/index/five-new-stargate-sites/\n- Doña Ana County, New Mexico: Planned Stargate site. (Announced Sep 2025). Source: https://openai.com/index/five-new-stargate-sites/\n- Lordstown, Ohio: Planned Stargate site with SoftBank. (Announced Sep 2025). Source: https://openai.com/index/five-new-stargate-sites/",
+  "portrait": "",
+  "hero_video": "",
+  "photos": [],
+  "place_videos": {},
+  "videos": [],
+  "stories": [
+    "2010-2021-labs",
+    "2022-chatgpt"
+  ],
+  "eras": [],
+  "updated": "2026-12-18"
+}

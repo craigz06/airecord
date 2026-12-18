@@ -1,0 +1,35 @@
+{
+  "id": "llama-4",
+  "name": "Llama 4",
+  "nickname": "",
+  "birth": {
+    "date": "Apr 2025",
+    "place": ""
+  },
+  "death": {
+    "date": "",
+    "place": ""
+  },
+  "parents": [
+    "meta"
+  ],
+  "stepParents": [],
+  "siblings": [],
+  "stepSiblings": [],
+  "spouses": [],
+  "children": [],
+  "placesLived": [],
+  "residences": [],
+  "occupation": "",
+  "education": [],
+  "military": "",
+  "biography": "Released by Meta, Apr 2025. Source: https://ai.meta.com/blog/llama-4-multimodal-intelligence/",
+  "portrait": "",
+  "hero_video": "",
+  "photos": [],
+  "place_videos": {},
+  "videos": [],
+  "stories": [],
+  "eras": [],
+  "updated": "2026-12-18"
+}

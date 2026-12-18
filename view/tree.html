@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!-- Blank Storyhold settings (tools/make-blank.js, from blank-config.json) and its owner (written on first run). -->
+<script>window.__STORYHOLD_BLANK__ = {"appName":"Storyhold","folderName":"!AI Record","rail":{"aiContext":true,"eras":true,"family":true,"friends":true,"career":true,"interests":true,"placesLived":true,"quotes":true,"importTools":true,"pets":false,"aiResearch":false,"inventions":false,"aomMusicVideos":false,"walterReports":false,"politicalMusings":false},"starterEras":["Childhood","School Years","Early Career","Family Years","Later Years"]};</script>
+<script src="../storyhold-owner.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Storyhold — Family Tree</title>
+<link rel="stylesheet" href="../assets/vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../assets/vendor/family-chart/family-chart.css">
+<script src="../assets/vendor/vue.global.prod.js"></script>
+<script src="../assets/vendor/d3.min.js"></script>
+<script src="../assets/vendor/family-chart/family-chart.min.js"></script>
+<script src="../assets/tree-adapter.js?v=3"></script>
+<script src="../assets/tree-extend.js"></script>
+<style>
+  /* Tokens copied from view/person.html's :root. */
+  :root{
+    --paper:#FBF6EF;
+    --paper-dim:#F6F7F6;
+    --card:#FFFFFF;
+    --ink:#1F2328;
+    --ink-soft:#57606A;
+    --walnut:#24292F;
+    --walnut-dark:#1F2328;
+    --brass:#BCDBFF;
+    --brass-bright:#A6CDFB;
+    --rust:#CF222E;
+    --thread:#EAD7C3;
+    --line:#DCE0D9;
+    --shadow: 0 1px 0 rgba(31,35,40,0.06), 0 8px 24px -12px rgba(31,35,40,0.35);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(1200px 600px at 15% -10%, #FBF6EF 0%, transparent 60%),
+      var(--paper);
+    color:var(--ink);
+    font-family:'Lora', Georgia, serif;
+    min-height:100vh;
+  }
+  a{ color:#1F3557; text-decoration:none; }
+  a:hover{ text-decoration:underline; }
+
+  .topbar{
+    display:flex; align-items:center; justify-content:space-between; gap:16px;
+    padding:18px 48px; border-bottom:1px solid var(--line);
+    background: linear-gradient(180deg, var(--card), var(--paper));
+  }
+  @media (max-width:640px){ .topbar{ padding:16px 18px; } }
+  .brand{ font-family:'Fraunces', serif; font-weight:600; font-style:italic; font-size:1.4rem; color:var(--walnut-dark); }
+  .brand a{ color:inherit; }
+  .brand-sub{ font-family:'JetBrains Mono', monospace; font-size:0.66rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--ink-soft); }
+  .btn{ font-size:0.78rem; padding:5px 12px; border-radius:6px; border:1px solid var(--brass); background:var(--card); color:#1F3557; cursor:pointer; font-family:inherit; }
+  .btn:hover{ background:#fff; }
+
+  .page{ padding:28px 48px 40px; max-width:1400px; margin:0 auto; }
+  @media (max-width:640px){ .page{ padding:20px 14px 28px; } }
+  .hero-prompt{
+    font-family:'Fraunces', serif; font-style:italic; font-weight:500;
+    font-size:clamp(1.6rem, 3vw, 2.3rem); line-height:1.18; color:var(--walnut-dark); margin:0 0 6px;
+  }
+  .hero-sub{ font-size:0.9rem; color:var(--ink-soft); margin:0 0 16px; line-height:1.55; max-width:78ch; }
+
+  .toolbar{ display:flex; flex-wrap:wrap; align-items:center; gap:18px; margin-bottom:12px; font-size:0.82rem; color:var(--ink-soft); }
+  .stepper{ display:inline-flex; align-items:center; gap:6px; }
+  .stepper .label{ font-family:'JetBrains Mono', monospace; font-size:0.66rem; letter-spacing:0.1em; text-transform:uppercase; }
+  .stepper .val{ font-family:'JetBrains Mono', monospace; min-width:1.4em; text-align:center; color:var(--walnut-dark); }
+  .step-btn{
+    width:26px; height:26px; border-radius:50%; border:1px solid var(--line); background:#fff; color:var(--walnut-dark);
+    font-family:'JetBrains Mono', monospace; font-size:0.9rem; line-height:1; cursor:pointer; padding:0;
+  }
+  .step-btn:hover:not(:disabled){ border-color:var(--brass); color:#1F3557; }
+  .step-btn:disabled{ opacity:.35; cursor:default; }
+
+  .notice{ background:var(--card); border:1px solid var(--line); border-radius:12px; box-shadow:var(--shadow); padding:22px 26px; max-width:640px; }
+  .notice h2{ font-family:'Fraunces', serif; font-style:italic; font-weight:500; margin:0 0 8px; color:var(--walnut-dark); }
+  .notice p{ margin:0 0 12px; line-height:1.55; font-size:0.92rem; color:var(--ink-soft); }
+  /* List | Tree switch -- same markup and look on lifeline.html and view/person.html. */
+  .view-switch{ display:flex; width:max-content; margin:0 0 14px; border:1px solid var(--line); border-radius:999px; overflow:hidden; background:var(--card); }
+  .view-switch > *{ padding:5px 16px; font-family:'JetBrains Mono', monospace; font-size:0.7rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--ink-soft); text-decoration:none; }
+  .view-switch a:hover{ color:#1F3557; text-decoration:none; }
+  .view-switch .on{ background:var(--brass); color:#1F3557; }
+  .data-notes{ margin-top:14px; font-size:0.78rem; color:var(--ink-soft); }
+  .data-notes summary{ cursor:pointer; font-family:'JetBrains Mono', monospace; font-size:0.66rem; letter-spacing:0.08em; text-transform:uppercase; color:#1F3557; }
+  .data-notes ul{ margin:6px 0 0; padding-left:18px; line-height:1.5; }
+  .data-notes code{ font-family:'JetBrains Mono', monospace; font-size:0.72rem; }
+
+  /* ---- family-chart theming -------------------------------------------
+     Only the library's own CSS variables plus overrides at its own
+     selector specificity (.f3 div.card-...); the pill markup comes from
+     setCardInnerHtmlCreator(). Pill values match person.html's
+     .family-pill / .family-pill .tag rules. */
+  .f3{
+    /* One neutral card fill for everyone -- gender is deliberately not shown here. */
+    --genderless-color:#fff;
+    --female-color:#fff;
+    --male-color:#fff;
+    --background-color:transparent;
+    --text-color:var(--walnut-dark);
+    font-family:'Lora', Georgia, serif;
+  }
+  /* The frame carries the border/background; inside it, a fixed gutter on the left
+     holds the generation labels and the chart fills the rest. Cards are clipped at the
+     gutter edge, so a label can never sit under a card. */
+  .tree-frame{
+    display:flex; height:calc(100vh - 250px); min-height:420px;
+    border:1px solid var(--line); border-radius:12px; background:rgba(255,255,255,0.55); box-shadow:var(--shadow);
+    overflow:hidden;
+  }
+  .f3.f3-cont{ flex:1 1 0; min-width:0; width:auto; height:auto; max-height:none; overflow:hidden; }
+  .gen-gutter{
+    position:relative; flex:0 0 124px; border-right:1px solid var(--line); background:rgba(246,247,246,0.6);
+    overflow:hidden; pointer-events:none;
+  }
+  @media (max-width:640px){ .gen-gutter{ flex-basis:96px; } }
+  .gen-label{
+    position:absolute; left:14px; right:10px; transform:translateY(-50%);
+    font-family:'Lora', Georgia, serif; font-style:italic; font-size:0.8rem; line-height:1.25; color:var(--ink-soft);
+    overflow-wrap:break-word;
+  }
+  .gen-label.me{ font-style:normal; font-weight:500; color:var(--walnut-dark); }
+  @media (max-width:640px){ .gen-label{ left:9px; right:5px; font-size:0.68rem; } }
+  .f3 div.card{ color:var(--walnut-dark); }
+  .f3 div.card > div, .f3 div.card:hover > div{ transform:none; }
+  .f3 div.card .card-inner.pill{
+    display:flex; align-items:center; gap:8px; width:206px; height:44px; padding:0 14px 0 0;
+    background:#fff; border:1px solid var(--line); border-radius:999px; overflow:hidden;
+    color:var(--walnut-dark); text-decoration:none; font-size:0.88rem; line-height:1.15;
+    box-shadow:none; outline:0 solid transparent; transition:border-color .15s ease, box-shadow .15s ease;
+  }
+  .f3 div.card:hover .card-inner.pill{ border-color:var(--brass); box-shadow:var(--shadow); }
+  .f3 div.card-main .card-inner.pill{ border-color:var(--brass); border-width:2px; box-shadow:var(--shadow); outline:0; }
+  .pill .avatar{
+    position:relative; flex:none; height:100%; aspect-ratio:1; border-radius:50%; overflow:hidden;
+    border:1px solid var(--line); background:var(--paper-dim); margin:-1px 0 -1px -1px;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'JetBrains Mono',monospace; font-size:0.6rem; color:var(--ink-soft);
+  }
+  .pill .avatar img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .pill .who{ display:flex; flex-direction:column; min-width:0; }
+  .pill .nm{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .pill .tag{ font-size:0.7rem; color:var(--ink-soft); font-style:italic; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .f3 path.link{ stroke:var(--thread); stroke-width:1.5; }
+  .f3 path.link.f3-path-to-main{ stroke:#1F3557; stroke-width:3px; }
+  /* The "more family out of view" tab -- library draws it only on cards whose
+     relatives aren't all displayed. Clicking it re-centers the tree there. */
+  .f3 div.mini-tree{ z-index:0; cursor:pointer; top:-19px; right:auto; left:50%; margin-left:-28px; }
+  .f3 div.mini-tree svg{ width:56px; }
+  .f3 div.mini-tree svg line{ stroke:#1F3557; }
+  .f3 div.mini-tree svg rect[class]{ fill:var(--card); stroke:#1F3557; stroke-width:1.5; }
+  .f3 div.mini-tree:hover svg rect[class]{ fill:var(--brass-bright); }
+</style>
+<link rel="icon" href="../favicon.ico?v=3">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<script src="../assets/personal-bar.js"></script>
+<script>
+  // ?embed=1: shown inside the person page's family tree rail (the "Full"
+  // switch). Only the chart and its steppers show; links open in the page.
+  if(new URLSearchParams(location.search).get('embed') === '1') document.documentElement.classList.add('embed');
+</script>
+<style>
+  html.embed body{ min-height:0; }
+  html.embed .topbar, html.embed .view-switch, html.embed .hero-prompt, html.embed .hero-sub,
+  html.embed .personal-bar, html.embed .personal-banner, html.embed #sh-toolbar,
+  html.embed .shc-btn, html.embed [class^="shc-"]{ display:none !important; }
+  /* Netlify's "Powered by Netlify" badge: the page around the tree already
+     shows one in its corner. */
+  html.embed #nl-badge-frame, html.embed #nl-hud-frame{ display:none !important; }
+  html.embed .page{ padding:6px; max-width:none; }
+  html.embed .toolbar{ margin-bottom:6px; flex-wrap:wrap; }
+  html.embed .tree-frame{ height:calc(100vh - 60px); min-height:240px; }
+  html.embed .gen-gutter{ display:none; }
+</style>
+<link rel="stylesheet" href="../assets/view-only.css">
+</head>
+<body>
+<div id="app">
+  <div class="topbar">
+    <div>
+      <div class="brand"><a href="../index.html"><img src="../assets/storyhold-logo-dark-small.jpg" alt="Storyhold" style="display:inline-block;vertical-align:middle;height:46px;width:auto;border-radius:7px"></a></div>
+      <div class="brand-sub">family tree</div>
+    </div>
+  </div>
+
+  <div class="page">
+    <div class="notice" v-if="loadState === 'loading'"><p>Loading the family…</p></div>
+
+    <div class="notice" v-else-if="loadState === 'needs-server'">
+      <h2>Can't read the people folder.</h2>
+      <p>{{ loadError }}</p>
+      <p>Open Storyhold through the local server (start.command) and try again. This page only reads; it never writes.</p>
+    </div>
+
+    <div class="notice" v-else-if="loadState === 'error'">
+      <h2>Couldn't build the tree.</h2>
+      <p>{{ loadError }}</p>
+    </div>
+
+    <template v-if="loadState === 'ready'">
+      <div class="view-switch"><a :href="listHref">List</a><span class="on">Tree</span></div>
+      <h1 class="hero-prompt">Family tree of {{ rootName }}</h1>
+      <p class="hero-sub">
+        Click anyone to open their page. To move the tree, <strong>Shift-click</strong> a person, or click the small tab above a card that has more family
+        out of view. Use the steppers to show more generations.
+        <a v-if="personHref(rootId)" :href="personHref(rootId)">Open {{ rootName }}'s page →</a>
+      </p>
+      <div class="toolbar">
+        <span class="stepper">
+          <span class="label">Ancestors</span>
+          <button class="step-btn" :disabled="upDepth <= 1" @click="stepDepth('up', -1)" aria-label="Show fewer generations up">−</button>
+          <span class="val">{{ upDepth }}</span>
+          <button class="step-btn" :disabled="upDepth >= maxUp" @click="stepDepth('up', 1)" aria-label="Show more generations up">+</button>
+        </span>
+        <span class="stepper">
+          <span class="label">Descendants</span>
+          <button class="step-btn" :disabled="downDepth <= 1" @click="stepDepth('down', -1)" aria-label="Show fewer generations down">−</button>
+          <span class="val">{{ downDepth }}</span>
+          <button class="step-btn" :disabled="downDepth >= maxDown" @click="stepDepth('down', 1)" aria-label="Show more generations down">+</button>
+        </span>
+        <button class="btn" @click="fitView">Fit to screen</button>
+        <span>{{ people }} people</span>
+      </div>
+      <details class="data-notes" v-if="notes.length && !archiveData">
+        <summary>{{ notes.length }} data note{{ notes.length === 1 ? '' : 's' }}</summary>
+        <ul><li v-for="(n, i) in notes" :key="i" v-html="n"></li></ul>
+      </details>
+    </template>
+
+    <!-- v-show, not v-if: family-chart owns this element's contents and needs real dimensions when created. -->
+    <div class="tree-frame" v-show="loadState === 'ready'">
+      <div class="gen-gutter" ref="gutterEl">
+        <div class="gen-label" v-for="l in rowLabels" :key="l.key" :class="{ me: l.root }" :style="{ top: l.top + 'px' }">{{ l.text }}</div>
+      </div>
+      <div id="FamilyChart" ref="chartEl" class="f3 f3-cont"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const { createApp, ref, nextTick } = Vue;
+
+// Read-only page: it fetches people/*.json (live) or reads the records
+// generate-archive.js bakes into window.__ARCHIVE_DATA__ (published), and
+// never writes anything.
+// The blank Storyhold (tools/make-blank.js) roots the tree at its owner.
+// A family copy roots it at its moderator.
+const DEFAULT_ROOT = window.__STORYHOLD_FAMILY__ ? window.__STORYHOLD_FAMILY__.operator
+  : (window.__STORYHOLD_BLANK__ && window.__STORYHOLD_OWNER__) ? window.__STORYHOLD_OWNER__.id : '';
+
+createApp({
+  setup(){
+    const archiveData = window.__ARCHIVE_DATA__ || null;
+    const loadState = ref('loading');     // loading | ready | needs-server | error
+    const loadError = ref('');
+    const people = ref(0);
+    const notes = ref([]);
+    const rootId = ref('');
+    const rootName = ref('');
+    const upDepth = ref(2);
+    const downDepth = ref(2);
+    const maxUp = ref(2);
+    const maxDown = ref(2);
+    const chartEl = ref(null);
+    const gutterEl = ref(null);
+    const rowLabels = ref([]);
+    let chart = null;
+    let byId = {};
+    let publicById = {};
+
+    const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const initials = name => String(name || '').split(' ').filter(Boolean).map(w => w[0]).slice(0, 2).join('').toUpperCase();
+
+    // Same rule as person.html's personHref(): on the published site a
+    // private person (or everyone, with the master switch off) has no page.
+    const EMBED = document.documentElement.classList.contains('embed');
+    function personHref(id){
+      if(archiveData){
+        if(archiveData.familyPublicMasterSwitch === false || !publicById[id]) return null;
+        return id + '.html';
+      }
+      // Beside the person editor: a card opens that person in the editor.
+      if(FROM_EDITOR) return '../editor/person-editor.html?id=' + encodeURIComponent(id);
+      return 'person.html?id=' + encodeURIComponent(id);
+    }
+    const FROM_EDITOR = new URLSearchParams(location.search).get('from') === 'editor';
+
+    // "List" switch: back to the Family list it came from -- Storyhold's
+    // Family box when opened from there (or when the person has no page),
+    // otherwise the centered person's own Family section.
+    const fromLifeline = new URLSearchParams(location.search).get('from') === 'lifeline';
+    const listHref = Vue.computed(() => {
+      const href = !fromLifeline && personHref(rootId.value);
+      return href ? href + '#family' : '../lifeline.html#family';
+    });
+
+    // ---- loading ---------------------------------------------------------
+    async function readFromHttp(){
+      const idx = await (await fetch('../people/index.json', { cache: 'no-store' })).json();
+      const out = [];
+      await Promise.all((idx.files || []).filter(f => f && f.endsWith('.json') && f !== 'index.json').map(async f => {
+        try{
+          const res = await fetch('../people/' + f, { cache: 'no-store' });
+          if(!res.ok) throw new Error('HTTP ' + res.status);
+          out.push(await res.json());
+        }catch(e){ console.warn('[tree] could not read people/' + f, e); notes.value.push('Could not read <code>people/' + esc(f) + '</code>.'); }
+      }));
+      return out;
+    }
+
+    async function loadRecords(){
+      if(archiveData) return archiveData.people || [];
+      if(location.protocol === 'file:'){
+        const err = new Error('This page was opened from disk (file://), where browsers block reading people/*.json.');
+        err.needsServer = true; throw err;
+      }
+      try{ return await readFromHttp(); }
+      catch(e){
+        const err = new Error('Could not fetch ../people/index.json (' + (e && e.message || e) + ').');
+        err.needsServer = true; throw err;
+      }
+    }
+
+    async function start(){
+      let records;
+      try{ records = await loadRecords(); }
+      catch(e){ loadError.value = e.message; loadState.value = e.needsServer ? 'needs-server' : 'error'; return; }
+      // Friends have person pages but aren't family: leave them out unless
+      // their own record ties them to someone (a friend who married in).
+      const FAMILY_LINKS = ['parents', 'stepParents', 'siblings', 'stepSiblings', 'spouses', 'children'];
+      records = records.filter(r => r.relationship !== 'friend' || FAMILY_LINKS.some(k => (r[k] || []).some(x => typeof x === 'string' && x)));
+
+      const { data, report } = StorylineTree.buildFamilyChartData(records);
+      if(!data.length){ loadError.value = 'No people found.'; loadState.value = 'error'; return; }
+      byId = Object.fromEntries(data.map(n => [n.id, n]));
+      publicById = Object.fromEntries(records.map(r => [r.id, r.public !== false]));
+      people.value = data.length;
+
+      report.dangling.forEach(d => notes.value.push('<code>people/' + esc(d.from) + '.json</code> → <code>' + esc(d.field) + '</code> lists <code>' + esc(d.ref) + '</code>, which has no person file; left out of the tree.'));
+      if(report.unknownMarkers.length) notes.value.push(report.unknownMarkers.length + ' “unknown” marker' + (report.unknownMarkers.length === 1 ? '' : 's') + ' (e.g. an unknown parent) left out of the tree.');
+      if(report.truncated.length) notes.value.push(report.truncated.length + ' person(s) had more than two parents; extras left out.');
+
+      const wanted = new URLSearchParams(location.search).get('id');
+      const first = wanted || (byId[DEFAULT_ROOT] ? DEFAULT_ROOT : data[0].id);
+      if(!byId[first]){
+        loadError.value = 'There is no person "' + first + '" in the family.';
+        loadState.value = 'error'; return;
+      }
+
+      rootId.value = first; rootName.value = byId[first].data.name;
+      loadState.value = 'ready';
+      await nextTick();
+      buildChart(data);
+    }
+
+    // ---- chart -----------------------------------------------------------
+    function cardHtml(d){
+      const p = d.data.data;
+      const img = p.avatar ? '<img src="../photos/' + encodeURIComponent(p.avatar) + '" alt="" onerror="this.remove()">' : '';
+      const inner = '<span class="avatar">' + esc(initials(p.name)) + img + '</span>'
+        + '<span class="who"><span class="nm">' + esc(p.name) + '</span>'
+        + (p.birth_name ? '<span class="tag">' + esc(p.birth_name) + '</span>' : '')
+        + (p.lifespan ? '<span class="tag">' + esc(p.lifespan) + '</span>' : '') + '</span>';
+      const href = personHref(d.data.id);
+      return href
+        ? '<a class="card-inner pill" href="' + esc(href) + '"' + (EMBED ? ' target="_top"' : '') + ' title="Open ' + esc(p.name) + '">' + inner + '</a>'
+        : '<div class="card-inner pill">' + inner + '</div>';
+    }
+
+    function onCardClick(e, d){
+      // A plain click on a linked pill is a real <a href>, so the browser
+      // navigates (and middle/cmd-click opens a new tab). Only the
+      // re-center gestures are handled here; an unlinked pill re-centers.
+      if(e.target.closest('.mini-tree') || e.shiftKey || !personHref(d.data.id)){
+        e.preventDefault();
+        recenter(d.data.id);
+      }
+    }
+
+    function buildChart(data){
+      chart = f3.createChart(chartEl.value, data)
+        .setTransitionTime(400)
+        .setCardXSpacing(236)
+        .setCardYSpacing(104)
+        .setOrientationVertical()
+        .setShowSiblingsOfMain(true)
+        .setSingleParentEmptyCard(false)
+        .setAncestryDepth(upDepth.value)
+        .setProgenyDepth(downDepth.value);
+      chart.setCardHtml()
+        .setCardInnerHtmlCreator(cardHtml)
+        .setMiniTree(true)
+        .setOnCardClick(onCardClick);
+      // family-chart only lays out the root's own spouses and children. This adds each spouse's OTHER
+      // partners and the children they share, after the library computes positions and before it
+      // draws. See assets/tree-extend.js.
+      chart.setBeforeUpdate(() => {
+        const st = chart.store.state;
+        StorylineTreeExtend.extendTreeWithSpousePartners(chart.store.getTree(), {
+          node_separation: st.node_separation, level_separation: st.level_separation, progeny_depth: st.progeny_depth
+        });
+      });
+      chart.updateMainId(rootId.value);
+      chart.updateTree({ initial: true });
+      refreshMax();
+      watchRows();
+    }
+
+    function refreshMax(){
+      const m = chart.getMaxDepth(rootId.value);
+      maxUp.value = Math.max(m.ancestry, upDepth.value);
+      maxDown.value = Math.max(m.progeny, downDepth.value);
+    }
+
+    function recenter(id){
+      if(!chart || !byId[id]) return;
+      rootId.value = id; rootName.value = byId[id].data.name;
+      chart.updateMainId(id);
+      chart.updateTree({ tree_position: 'main_to_middle' });
+      refreshMax();
+      try{
+        const u = new URL(location.href); u.searchParams.set('id', id);
+        history.replaceState(null, '', u);
+      }catch(e){}
+    }
+
+    function stepDepth(which, delta){
+      if(!chart) return;
+      if(which === 'up'){ upDepth.value = Math.max(1, upDepth.value + delta); chart.setAncestryDepth(upDepth.value); }
+      else { downDepth.value = Math.max(1, downDepth.value + delta); chart.setProgenyDepth(downDepth.value); }
+      chart.updateTree({ tree_position: 'inherit' });
+    }
+    function fitView(){ if(chart) chart.updateTree({ tree_position: 'fit' }); }
+
+    // ---- generation labels ---------------------------------------------------
+    // One label per rendered row, in the gutter left of the chart. Row = generation
+    // relative to the rooted person, read from each card's bound datum
+    // (ancestry: -depth; root row incl. siblings/spouse: 0; descendants: depth).
+    // A sibling of the root has depth -1 but is NOT an ancestor, hence the
+    // is_ancestry check. Vertical positions come from the cards' real on-screen
+    // rects, so labels follow pan, zoom, and the update transition.
+    function generationLabel(g){
+      const n = Math.abs(g);
+      if(g === 0) return rootName.value;
+      const grand = g < 0 ? 'grandparents' : 'grandchildren';
+      if(n === 1) return g < 0 ? 'Parents' : 'Children';
+      if(n === 2) return g < 0 ? 'Grandparents' : 'Grandchildren';
+      if(n === 3) return 'Great-' + grand;
+      return (n - 2) + '× great-' + grand;
+    }
+
+    function computeRowLabels(){
+      if(!chart || !gutterEl.value || !chartEl.value) return;
+      const gTop = gutterEl.value.getBoundingClientRect().top;
+      const rows = new Map();
+      chartEl.value.querySelectorAll('.card_cont').forEach(el => {
+        const d = d3.select(el).datum();
+        const inner = el.querySelector('.card-inner');
+        if(!d || typeof d.depth !== 'number' || !inner) return;
+        const g = d.is_ancestry ? -d.depth : Math.max(d.depth, 0);
+        const r = inner.getBoundingClientRect();
+        const acc = rows.get(g) || { sum: 0, n: 0 };
+        acc.sum += r.top + r.height / 2 - gTop; acc.n++;
+        rows.set(g, acc);
+      });
+      const next = [...rows.entries()].sort((a, b) => a[0] - b[0]).map(([g, a]) => ({
+        key: 'g' + g, g, root: g === 0, text: generationLabel(g), top: Math.round(a.sum / a.n)
+      }));
+      if(JSON.stringify(next) !== JSON.stringify(rowLabels.value)) rowLabels.value = next;
+    }
+
+    let labelFrame = 0;
+    function scheduleLabels(){
+      if(labelFrame) return;
+      labelFrame = requestAnimationFrame(() => { labelFrame = 0; computeRowLabels(); });
+    }
+    function watchRows(){
+      // Cards added/removed, and every transform change (zoom, pan, transition ticks).
+      new MutationObserver(scheduleLabels).observe(chartEl.value, {
+        subtree: true, childList: true, attributes: true, attributeFilter: ['style', 'transform']
+      });
+      if(window.ResizeObserver) new ResizeObserver(scheduleLabels).observe(chartEl.value);
+      Vue.watch(rootId, scheduleLabels);
+      scheduleLabels();
+    }
+
+    Vue.watch(rootName, n => { document.title = n ? 'Storyhold — Family Tree of ' + n : 'Storyhold — Family Tree'; });
+
+    Vue.onMounted(start);
+
+    return {
+      archiveData, loadState, loadError, people, notes, rootId, rootName, upDepth, downDepth, maxUp, maxDown, chartEl, gutterEl, rowLabels,
+      stepDepth, fitView, personHref, listHref
+    };
+  }
+}).mount('#app');
+</script>
+<script src="../assets/toolbar.js?v=7" defer></script>
+<div class="ai-note">Stories are written by AI models (named on each story) for Craig C. Cline / Cline-Ward LLC. Not affiliated with or endorsed by any AI company.</div>
+</body>
+</html>

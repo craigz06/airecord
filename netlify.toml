@@ -1,2 +1,22 @@
 [build]
   publish = "."
+
+# Addresses of the first version of the site
+[[redirects]]
+  from = "/tree"
+  to = "/ai-tree.html"
+[[redirects]]
+  from = "/google-deepmind"
+  to = "/view/person.html?id=google-deepmind"
+[[redirects]]
+  from = "/meta"
+  to = "/view/person.html?id=meta"
+[[redirects]]
+  from = "/openai"
+  to = "/view/person.html?id=openai"
+[[redirects]]
+  from = "/anthropic"
+  to = "/view/person.html?id=anthropic"
+[[redirects]]
+  from = "/mistral"
+  to = "/view/person.html?id=mistral"

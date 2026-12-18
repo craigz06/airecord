@@ -1,0 +1,52 @@
+{
+  "id": "anthropic",
+  "name": "Anthropic",
+  "nickname": "",
+  "birth": {
+    "date": "2021",
+    "place": "San Francisco, California"
+  },
+  "death": {
+    "date": "",
+    "place": ""
+  },
+  "parents": [],
+  "stepParents": [],
+  "siblings": [],
+  "stepSiblings": [],
+  "spouses": [],
+  "children": [
+    "claude",
+    "claude-2",
+    "claude-3",
+    "claude-3-5-sonnet",
+    "claude-3-7-sonnet",
+    "claude-4",
+    "claude-sonnet-4-5",
+    "claude-opus-4-5",
+    "claude-sonnet-5-5",
+    "claude-fable-5-2-and-mythos-5-2"
+  ],
+  "placesLived": [
+    "San Francisco, California",
+    "St. Joseph County, Indiana",
+    "Texas",
+    "New York",
+    "Google Cloud"
+  ],
+  "residences": [],
+  "occupation": "AI company",
+  "education": [],
+  "military": "",
+  "biography": "Anthropic was founded in January 2021 (Wikipedia). In May 2021 it described itself as an AI safety and research company, led by siblings Dario Amodei and Daniela Amodei, and said its team had earlier done research into GPT-3 (announcement).\n\nPlaces operated from:\n- San Francisco, California: Headquarters. (Headquarters). Source: https://en.wikipedia.org/wiki/Anthropic\n- St. Joseph County, Indiana: Project Rainier, built by Amazon Web Services; Anthropic runs workloads there. (Announced in use Oct 2025). Source: https://www.aboutamazon.com/news/aws/aws-project-rainier-ai-trainium-chips-compute-cluster\n- Texas: Data center built with Fluidstack. Town not named. (Announced Nov 2025). Source: https://www.anthropic.com/news/anthropic-invests-50-billion-in-american-ai-infrastructure\n- New York: Data center built with Fluidstack. Town not named. (Announced Nov 2025). Source: https://www.anthropic.com/news/anthropic-invests-50-billion-in-american-ai-infrastructure\n- Google Cloud: Up to one million of Google's TPU chips. Location not disclosed. (Announced Oct 2025). Source: https://www.anthropic.com/news/expanding-our-use-of-google-cloud-tpus-and-services",
+  "portrait": "",
+  "hero_video": "",
+  "photos": [],
+  "place_videos": {},
+  "videos": [],
+  "stories": [
+    "2010-2021-labs"
+  ],
+  "eras": [],
+  "updated": "2026-12-18"
+}

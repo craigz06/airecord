@@ -1,0 +1,168 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<!-- Blank Storyhold settings (tools/make-blank.js, from blank-config.json) and its owner (written on first run). -->
+<script>window.__STORYHOLD_BLANK__ = {"appName":"Storyhold","folderName":"!AI Record","rail":{"aiContext":true,"eras":true,"family":true,"friends":true,"career":true,"interests":true,"placesLived":true,"quotes":true,"importTools":true,"pets":false,"aiResearch":false,"inventions":false,"aomMusicVideos":false,"walterReports":false,"politicalMusings":false},"starterEras":["Childhood","School Years","Early Career","Family Years","Later Years"]};</script>
+<script src="../storyhold-owner.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Storyhold — The Arks</title>
+<link rel="stylesheet" href="../assets/vendor/fonts/fonts.css">
+<style>
+  :root{
+    --paper:#FBF6EF;
+    --card:#FFFFFF;
+    --ink:#1F2328;
+    --ink-soft:#57606A;
+    --walnut-dark:#1F2328;
+    --brass:#BCDBFF;
+    --brass-bright:#A6CDFB;
+    --thread:#EAD7C3;
+    --line:#DCE0D9;
+    --green:#1F3D2F;
+    --gold:#B08D45;
+    --gold-bright:#C6A45C;
+    --cream:#E3CF9C;
+    --shadow: 0 1px 0 rgba(31,35,40,0.06), 0 8px 24px -12px rgba(31,35,40,0.35);
+  }
+  *{box-sizing:border-box}
+  body{
+    font-family:'Lora', Georgia, serif; margin:0; padding:28px 28px 60px;
+    color:var(--ink);
+    background:
+      radial-gradient(1200px 600px at 15% -10%, #FBF6EF 0%, transparent 60%),
+      var(--paper);
+  }
+  .main{max-width:1080px; margin:0 auto}
+
+  /* The banner: dark green, light letters, gold (Features page's top card). */
+  .hero-panel{
+    position:relative; display:flex; align-items:center; justify-content:center; gap:8px;
+    margin:0 0 40px; padding:18px 28px 18px; border-radius:16px;
+    background:radial-gradient(90% 120% at 50% 0%, rgba(198,164,92,0.18), transparent 65%), var(--green);
+    border:4px solid var(--green);
+    box-shadow:0 0 0 2px var(--gold), 0 2px 4px rgba(31,61,47,0.18), 0 22px 44px -16px rgba(31,61,47,0.6);
+    color:var(--cream);
+  }
+  .hero-text{ text-align:center; max-width:640px; }
+  .hero-eyebrow{ font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; font-size:0.78rem; font-weight:700;
+    letter-spacing:0.26em; text-transform:uppercase; color:var(--gold-bright); margin-bottom:4px; }
+  .hero-panel h1{
+    font-family:'Fraunces', serif; font-style:italic; font-weight:600;
+    font-size:clamp(1.8rem, 4.4vw, 2.5rem); color:#FFFDF6; margin:0 0 8px;
+  }
+  /* The Ark logo stands in for the words "The Arks". The file is black ink
+     on white; inverted and screened over the green, the white drops out and
+     the ink shows as light lettering. */
+  .hero-panel .hero-logo{ margin:2px 0 10px; line-height:0; }
+  .hero-logo img{ display:inline-block; width:clamp(170px, 34vw, 260px); height:auto;
+    filter:invert(1); mix-blend-mode:screen; }
+  .rule{ display:flex; align-items:center; justify-content:center; gap:10px; margin:0 auto 10px; }
+  .rule::before, .rule::after{ content:''; width:56px; height:1px; background:var(--gold); opacity:0.8; }
+  .rule span{ width:7px; height:7px; background:var(--gold-bright); transform:rotate(45deg); }
+  .intro{ margin:0 auto; color:var(--cream); font-size:0.95rem; line-height:1.55; }
+  .flourish{ flex:none; width:72px; height:96px; color:var(--gold-bright); opacity:0.9; }
+  .flourish.right{ transform:scaleX(-1); }
+  @media (max-width:700px){
+    .hero-panel{ padding:26px 18px; }
+    .hero-panel{ gap:2px; padding:18px 8px; }
+    .flourish{ width:26px; height:40px; }
+  }
+
+  .arks{
+    display:grid; grid-template-columns:repeat(3, 1fr); gap:28px;
+    align-items:start;
+  }
+  .ark-card{
+    background:var(--card); border:1px solid var(--line); border-radius:12px;
+    box-shadow:var(--shadow); overflow:hidden;
+    display:flex; flex-direction:column; min-width:0;
+  }
+  .ark-figure{
+    background:#F6F7F6; display:flex; align-items:center; justify-content:center;
+    padding:22px 22px 0; min-width:0;
+  }
+  .ark-figure img{
+    max-width:100%; max-height:280px; width:auto; height:auto;
+    display:block; border-radius:4px; min-width:0;
+  }
+  .ark-body{padding:20px 24px 26px}
+  .ark-title{
+    font-family:'Fraunces', serif; font-style:italic; font-weight:600;
+    font-size:1.35rem; color:var(--walnut-dark); margin:0 0 4px;
+  }
+  .ark-title-rule{width:32px; height:2px; background:var(--thread); margin-bottom:12px}
+  .ark-desc{font-size:0.92rem; line-height:1.65; color:var(--ink)}
+
+  .attribution{
+    margin:52px auto 0; max-width:620px; text-align:center;
+    font-family:'JetBrains Mono', monospace; font-size:0.68rem; letter-spacing:0.02em;
+    color:var(--ink-soft); line-height:1.8; opacity:0.85;
+  }
+
+  @media (max-width:860px){
+    .arks{grid-template-columns:1fr; max-width:420px; margin:0 auto}
+  }
+</style>
+<link rel="icon" href="../favicon.ico?v=3">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<script src="../assets/personal-bar.js"></script>
+<link rel="stylesheet" href="../assets/view-only.css">
+</head>
+<body>
+<div class="main">
+  <!-- Top of the page: a dark green banner with gold, like the Features
+       page's top card, with a gold flourish at each end. -->
+  <div class="hero-panel">
+    <svg class="flourish left" viewBox="0 0 90 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M88 60H46"/><path d="M46 60C34 60 24 52 24 41C24 31 32 25 40 27C47 29 48 38 42 41C38 43 34 40 35 36"/><path d="M46 60C34 60 24 68 24 79C24 89 32 95 40 93C47 91 48 82 42 79C38 77 34 80 35 84"/><path d="M60 60C60 50 66 44 74 44" opacity=".7"/><path d="M60 60C60 70 66 76 74 76" opacity=".7"/><path d="M24 60H12"/></g><path d="M3 60L9 54L15 60L9 66Z" fill="currentColor"/><circle cx="74" cy="44" r="2" fill="currentColor"/><circle cx="74" cy="76" r="2" fill="currentColor"/></svg>
+    <div class="hero-text">
+      <div class="hero-eyebrow">Storyhold · 2023</div>
+      <h1 class="hero-logo"><img src="../assets/arks/ark-logo.png" alt="The Arks"></h1>
+      <div class="rule"><span></span></div>
+      <p class="intro">
+        Three concept vessels designed in 2023 to physically house the SD cards
+        carrying the Storyhold archive — each a different material and shape,
+        built to hold family history rather than display it on a screen.
+      </p>
+    </div>
+    <svg class="flourish right" viewBox="0 0 90 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M88 60H46"/><path d="M46 60C34 60 24 52 24 41C24 31 32 25 40 27C47 29 48 38 42 41C38 43 34 40 35 36"/><path d="M46 60C34 60 24 68 24 79C24 89 32 95 40 93C47 91 48 82 42 79C38 77 34 80 35 84"/><path d="M60 60C60 50 66 44 74 44" opacity=".7"/><path d="M60 60C60 70 66 76 74 76" opacity=".7"/><path d="M24 60H12"/></g><path d="M3 60L9 54L15 60L9 66Z" fill="currentColor"/><circle cx="74" cy="44" r="2" fill="currentColor"/><circle cx="74" cy="76" r="2" fill="currentColor"/></svg>
+  </div>
+
+  <div class="arks">
+    <div class="ark-card">
+      <div class="ark-figure"><img src="../assets/arks/cleopatra-ark.png" alt="The Cleopatra Ark — a tall gold obelisk with a black onyx centerpiece"></div>
+      <div class="ark-body">
+        <h2 class="ark-title">The Cleopatra Ark</h2>
+        <div class="ark-title-rule"></div>
+        <p class="ark-desc">A tall, narrow obelisk in engraved gold, modeled loosely on Egyptian monuments. A black onyx stone sits at the center of the front panel, the one spot of dark color against all that gold.</p>
+      </div>
+    </div>
+
+    <div class="ark-card">
+      <div class="ark-figure"><img src="../assets/arks/mysteron-ark.png" alt="The Mysteron Ark — a four-sided pyramid with a hinged front and a gem centerpiece"></div>
+      <div class="ark-body">
+        <h2 class="ark-title">The Mysteron Ark</h2>
+        <div class="ark-title-rule"></div>
+        <p class="ark-desc">A four-sided pyramid in gold and gray metalwork, the most heavily engraved of the three. The front splits along a hinged seam, with a black gem set in a round bezel where the two faces meet.</p>
+      </div>
+    </div>
+
+    <div class="ark-card">
+      <div class="ark-figure"><img src="../assets/arks/pandora-ark.png" alt="The Pandora Ark — a mahogany box with a brass Flower of Life medallion"></div>
+      <div class="ark-body">
+        <h2 class="ark-title">The Pandora Ark</h2>
+        <div class="ark-title-rule"></div>
+        <p class="ark-desc">A mahogany box, warmer and plainer than the other two. A diamond-shaped brass medallion is set into the face, engraved with a Flower of Life pattern and small stones at each corner.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="attribution">
+    ver. 1.15 · Copyright (c) 2023 Cline-Ward LLC<br>
+    created in concert with GPT-4 and DALL-E by OpenAI
+  </div>
+</div>
+<script src="../assets/toolbar.js?v=7" defer></script>
+<div class="ai-note">Stories are written by AI models (named on each story) for Craig C. Cline / Cline-Ward LLC. Not affiliated with or endorsed by any AI company.</div>
+</body>
+</html>

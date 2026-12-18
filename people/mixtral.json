@@ -1,0 +1,35 @@
+{
+  "id": "mixtral",
+  "name": "Mixtral",
+  "nickname": "",
+  "birth": {
+    "date": "Dec 2023",
+    "place": ""
+  },
+  "death": {
+    "date": "",
+    "place": ""
+  },
+  "parents": [
+    "mistral"
+  ],
+  "stepParents": [],
+  "siblings": [],
+  "stepSiblings": [],
+  "spouses": [],
+  "children": [],
+  "placesLived": [],
+  "residences": [],
+  "occupation": "",
+  "education": [],
+  "military": "",
+  "biography": "Released by Mistral, Dec 2023. Source: https://mistral.ai/news/mixtral-of-experts",
+  "portrait": "",
+  "hero_video": "",
+  "photos": [],
+  "place_videos": {},
+  "videos": [],
+  "stories": [],
+  "eras": [],
+  "updated": "2026-12-18"
+}

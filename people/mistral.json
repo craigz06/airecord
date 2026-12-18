@@ -1,0 +1,41 @@
+{
+  "id": "mistral",
+  "name": "Mistral",
+  "nickname": "",
+  "birth": {
+    "date": "2023",
+    "place": "Paris, France"
+  },
+  "death": {
+    "date": "",
+    "place": ""
+  },
+  "parents": [],
+  "stepParents": [],
+  "siblings": [],
+  "stepSiblings": [],
+  "spouses": [],
+  "children": [
+    "mistral-7b",
+    "mixtral",
+    "mistral-large"
+  ],
+  "placesLived": [
+    "Paris, France",
+    "Bruyères-le-Châtel, France",
+    "Borlänge, Sweden"
+  ],
+  "residences": [],
+  "occupation": "AI company",
+  "education": [],
+  "military": "",
+  "biography": "Mistral AI was founded in Paris in April 2023 by Arthur Mensch, Guillaume Lample and Timothée Lacroix (Wikipedia).\n\nPlaces operated from:\n- Paris, France: Headquarters. (Headquarters). Source: https://en.wikipedia.org/wiki/Mistral_AI\n- Bruyères-le-Châtel, France: Data center near Paris for training models. (Financing reported Mar 2026). Source: https://www.euronews.com/next/2026/03/30/europe-needs-ai-cloud-infrastructure-mistral-raises-830m-for-data-centre-near-paris\n- Borlänge, Sweden: AI data center with EcoDataCenter; opening planned for 2027. (Announced Feb 2026). Source: https://www.datacenterdynamics.com/en/news/french-ai-firm-mistral-signs-12bn-deal-to-lease-ecodatacenter-facility-in-sweden/",
+  "portrait": "",
+  "hero_video": "",
+  "photos": [],
+  "place_videos": {},
+  "videos": [],
+  "stories": [],
+  "eras": [],
+  "updated": "2026-12-18"
+}

@@ -1,0 +1,35 @@
+{
+  "id": "claude-3",
+  "name": "Claude 3",
+  "nickname": "",
+  "birth": {
+    "date": "Mar 2024",
+    "place": ""
+  },
+  "death": {
+    "date": "",
+    "place": ""
+  },
+  "parents": [
+    "anthropic"
+  ],
+  "stepParents": [],
+  "siblings": [],
+  "stepSiblings": [],
+  "spouses": [],
+  "children": [],
+  "placesLived": [],
+  "residences": [],
+  "occupation": "",
+  "education": [],
+  "military": "",
+  "biography": "Released by Anthropic, Mar 2024. Source: https://www.anthropic.com/news/claude-3-family",
+  "portrait": "",
+  "hero_video": "",
+  "photos": [],
+  "place_videos": {},
+  "videos": [],
+  "stories": [],
+  "eras": [],
+  "updated": "2026-12-18"
+}

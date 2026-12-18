@@ -1,0 +1,35 @@
+{
+  "id": "gpt-1",
+  "name": "GPT-1",
+  "nickname": "",
+  "birth": {
+    "date": "Jun 2018",
+    "place": ""
+  },
+  "death": {
+    "date": "",
+    "place": ""
+  },
+  "parents": [
+    "openai"
+  ],
+  "stepParents": [],
+  "siblings": [],
+  "stepSiblings": [],
+  "spouses": [],
+  "children": [],
+  "placesLived": [],
+  "residences": [],
+  "occupation": "",
+  "education": [],
+  "military": "",
+  "biography": "Released by OpenAI, Jun 2018. Source: https://openai.com/index/language-unsupervised/",
+  "portrait": "",
+  "hero_video": "",
+  "photos": [],
+  "place_videos": {},
+  "videos": [],
+  "stories": [],
+  "eras": [],
+  "updated": "2026-12-18"
+}

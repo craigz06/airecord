@@ -1,0 +1,35 @@
+{
+  "id": "claude-fable-5-2-and-mythos-5-2",
+  "name": "Claude Fable 5.2 and Mythos 5.2",
+  "nickname": "",
+  "birth": {
+    "date": "Nov 2026",
+    "place": ""
+  },
+  "death": {
+    "date": "",
+    "place": ""
+  },
+  "parents": [
+    "anthropic"
+  ],
+  "stepParents": [],
+  "siblings": [],
+  "stepSiblings": [],
+  "spouses": [],
+  "children": [],
+  "placesLived": [],
+  "residences": [],
+  "occupation": "",
+  "education": [],
+  "military": "",
+  "biography": "Released by Anthropic, Nov 2026. Source: https://www.anthropic.com/news",
+  "portrait": "",
+  "hero_video": "",
+  "photos": [],
+  "place_videos": {},
+  "videos": [],
+  "stories": [],
+  "eras": [],
+  "updated": "2026-12-18"
+}

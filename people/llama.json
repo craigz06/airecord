@@ -1,0 +1,35 @@
+{
+  "id": "llama",
+  "name": "LLaMA",
+  "nickname": "",
+  "birth": {
+    "date": "Feb 2023",
+    "place": ""
+  },
+  "death": {
+    "date": "",
+    "place": ""
+  },
+  "parents": [
+    "meta"
+  ],
+  "stepParents": [],
+  "siblings": [],
+  "stepSiblings": [],
+  "spouses": [],
+  "children": [],
+  "placesLived": [],
+  "residences": [],
+  "occupation": "",
+  "education": [],
+  "military": "",
+  "biography": "Released by Meta, Feb 2023. Source: https://ai.meta.com/blog/large-language-model-llama-meta-ai/",
+  "portrait": "",
+  "hero_video": "",
+  "photos": [],
+  "place_videos": {},
+  "videos": [],
+  "stories": [],
+  "eras": [],
+  "updated": "2026-12-18"
+}

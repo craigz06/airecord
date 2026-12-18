@@ -1,0 +1,35 @@
+{
+  "id": "mistral-large",
+  "name": "Mistral Large",
+  "nickname": "",
+  "birth": {
+    "date": "Feb 2024",
+    "place": ""
+  },
+  "death": {
+    "date": "",
+    "place": ""
+  },
+  "parents": [
+    "mistral"
+  ],
+  "stepParents": [],
+  "siblings": [],
+  "stepSiblings": [],
+  "spouses": [],
+  "children": [],
+  "placesLived": [],
+  "residences": [],
+  "occupation": "",
+  "education": [],
+  "military": "",
+  "biography": "Released by Mistral, Feb 2024. Source: https://mistral.ai/news/mistral-large",
+  "portrait": "",
+  "hero_video": "",
+  "photos": [],
+  "place_videos": {},
+  "videos": [],
+  "stories": [],
+  "eras": [],
+  "updated": "2026-12-18"
+}
