@@ -15,6 +15,7 @@
     "claude-sonnet-4-5.json",
     "claude-sonnet-5-5.json",
     "claude.json",
+    "craig-cline.json",
     "gemini-1-0.json",
     "gemini-2-5.json",
     "google-deepmind.json",

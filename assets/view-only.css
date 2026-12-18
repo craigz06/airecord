@@ -7,6 +7,6 @@
 .connect-bar, .btn-connect, .story-edit-btn, .aom-add-btn, .pets-add-btn, .politics-add-btn, .card-tools, .story-actions,
 .feed-add, .stage-tip, .settings-menu, .rail-portrait .edit, [class*="beta-stamp"], [class*="local-stamp"], [id*="beta"], [class*="help-chat"],
 [class*="hc-"], .tree-rail-head, .tree-rail-note, .tree-simple, .tree-full, .ledger-id, a[href*="person-editor"], a[href*="story-new"], a[href*="features.html"],
-.ph-note,
+.ph-note, .friend-add-form, .friend-item ~ .rail-link, .rail-empty ~ .rail-link,
 html .sh-links details, .sh-signin, .signin-link, .story-media.empty, .aom-media.empty { display: none !important; }
 .ai-note { padding: 18px 20px 28px; text-align: center; font: 0.7rem/1.5 ui-monospace, monospace; color: #8a8f96; }

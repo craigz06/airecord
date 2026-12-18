@@ -727,6 +727,11 @@
 <script src="../assets/personal-bar.js"></script>
 <style>/* AI: the shared-roots tree (../ai-tree.html) replaces the two-parent tree */
 .tree-rail-head, .tree-rail-note, .tree-simple, .tree-full, .ledger-id{ display:none !important; }</style>
+<style>
+  .feed-add{ display:flex; justify-content:center; margin:0 0 16px; }
+  .feed-add .btn-add-story.feed-add-pill{ background:#14532D; border:0; color:#fff; font-family:'Fraunces', serif; font-size:1rem; padding:9px 24px; border-radius:24px; text-decoration:none; cursor:pointer; box-shadow:var(--shadow); }
+  .feed-add .btn-add-story.feed-add-pill:hover{ background:#0F3F22; }
+</style>
 <link rel="stylesheet" href="../assets/view-only.css">
 </head>
 <body>
@@ -780,6 +785,10 @@
   </nav>
   <div class="rail-handle" id="rail-handle-left" aria-label="Resize the menu"></div>
   <main class="main" id="person-main">
+    <!-- Add a story: the dark green pill at the top, as on My Stories. -->
+    <div class="feed-add" v-if="!archiveData">
+      <a class="btn-add-story feed-add-pill" @click="openStoryWindow($event, '')" :href="'story-new.html?person=' + encodeURIComponent(personId)">+ Add a story</a>
+    </div>
     <!-- A YouTube link (person.hero_youtube_url) as the hero. A local
          hero_video wins over it; photos[0] then stays in the gallery. -->
     <template v-if="heroYouTubeId">
@@ -807,7 +816,6 @@
     <div id="rail-stories" class="section-card">
       <div class="section-label section-label-row collapsible" @click="sectionOpen.stories = !sectionOpen.stories">
         <span class="section-label-left"><span class="collapse-arrow" :class="{open: sectionOpen.stories}">▸</span> Stories</span>
-        <a class="add-era-link" @click.stop="openStoryWindow($event, '')" :href="'story-new.html?person=' + encodeURIComponent(personId)">+ Add Story</a>
       </div>
       <template v-if="sectionOpen.stories">
       <p class="empty-note" v-if="!(sections.stories && sections.stories.length)">No stories yet.</p>
@@ -827,9 +835,9 @@
               <img v-else-if="s.photos && s.photos.length" :src="photoSrc(s.photos[0])" :alt="photoMeta[s.photos[0]] && photoMeta[s.photos[0]].title ? photoMeta[s.photos[0]].title : s.title" @click="openLightbox(s.photos, 0)">
               <button class="hero-video-remove" v-if="s.hero_video" title="Remove video" @click.stop="removeStoryHeroVideo(s.id)">×</button>
               <button class="hero-video-remove" v-else-if="!ytId(s) && s.photos && s.photos.length" title="Delete photo" @click.stop="deleteStoryPhoto(s.id, s.photos[0])">×</button>
-              <label :data-owner="s.created_by || '-'" class="story-attach-btn" v-if="!archiveData && (s.hero_video || !ytId(s))">
-                {{ s.hero_video ? 'Change Video' : '+ Add Video' }}
-                <input type="file" accept="video/*" @change="onStoryVideoSelected(s.id, $event)">
+              <label :data-owner="s.created_by || '-'" class="story-attach-btn" v-if="!archiveData">
+                Change Hero
+                <input type="file" accept="video/*,image/*" @change="onStoryVideoSelected(s.id, $event)">
               </label>
               <span class="ai-gen-mark" v-if="s.hero_ai && (s.hero_video || ytId(s) || (s.photos && s.photos.length))">AI gen</span>
             </div>
@@ -3569,6 +3577,28 @@ createApp({
       e.target.value = '';
       if(!file) return;
       storyPhotoError[storyId] = '';
+      if(file.type.startsWith('image/')){
+        // AI Record: Change Hero takes a picture too; it becomes the story's hero.
+        const c = await ensureConnected();
+        if(!c.ok){ storyPhotoError[storyId] = c.reason; return; }
+        try{
+          const ext = (file.name.split('.').pop() || 'jpg').toLowerCase();
+          const name = await window.StoryholdRecords.newFileName(photosDirHandle.value, slugify(storyId) + '-hero', ext);
+          await writeBlobToDir(photosDirHandle.value, name, file);
+          const id = name.replace(/\.[^.]+$/, '');
+          await writeJsonToDir(photosDirHandle.value, id + '.json', JSON.stringify({ id, file:name, notes:[], people:[], title:'', date:'', place:'', description:'', confidence:'', original_file:name, sort_order:null }, null, 2));
+          const fh = await storiesDirHandle.value.getFileHandle(storyId + '.json', {create:false});
+          const record = JSON.parse(await (await fh.getFile()).text());
+          record.photos = [name, ...(record.photos || [])];
+          record.hero_video = ''; record.youtube_url = '';
+          record.updated = new Date().toISOString().slice(0, 10);
+          await writeJsonToDir(storiesDirHandle.value, storyId + '.json', JSON.stringify(record, null, 2));
+          const story = (sections.stories || []).find(s => s.id === storyId);
+          if(story){ story.photos = record.photos; story.hero_video = ''; story.youtube_url = ''; }
+          flashToast('Hero picture saved.');
+        }catch(e2){ console.error(e2); storyPhotoError[storyId] = describeError(e2); }
+        return;
+      }
       if(!file.type.startsWith('video/')){
         storyPhotoError[storyId] = 'Only video files can be added here.';
         return;
@@ -4313,6 +4343,9 @@ createApp({
 }).component('youtube-hero', window.StoryholdYouTube.component).mount('#app');
 </script>
 <script src="../assets/toolbar.js?v=7" defer></script>
+<script src="../assets/ai-extras.js" defer></script>
+<script src="../assets/reply-instructions.js" defer></script>
+<script src="../assets/copy-reply.js" defer></script>
 <div class="ai-note">Stories are written by AI models (named on each story) for Craig C. Cline / Cline-Ward LLC. Not affiliated with or endorsed by any AI company.</div>
 </body>
 </html>

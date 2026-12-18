@@ -29,7 +29,13 @@
   "photos": [],
   "place_videos": {},
   "videos": [],
-  "stories": [],
+  "stories": [
+    "2017-transformer",
+    "2010-2021-labs",
+    "2022-chatgpt",
+    "2026-shared-memory",
+    "2027-2028-longer-tasks"
+  ],
   "eras": [],
   "updated": "2026-12-18"
 }

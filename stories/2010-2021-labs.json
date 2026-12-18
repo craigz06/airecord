@@ -6,9 +6,7 @@
   "era_id": "origins",
   "people": [
     "ai",
-    "google-deepmind",
-    "openai",
-    "anthropic"
+    "claude-sonnet-5-5"
   ],
   "passed_to": [],
   "description": "DeepMind says it started in 2010, with an interdisciplinary approach to building general AI systems.\n\nOpenAI announced itself on December 11, 2015, as \"a non-profit artificial intelligence research company\". Its stated goal was to advance digital intelligence in the way most likely to benefit humanity as a whole, unconstrained by a need to generate financial return. Its announced co-chairs were Sam Altman and Elon Musk, and its research director was Ilya Sutskever, one of the authors of the 2012 ImageNet paper.\n\nOn May 28, 2021, Anthropic, which describes itself as an AI safety and research company, announced $124 million in funding to work on reliable and steerable AI systems. It said it was led by siblings Dario Amodei and Daniela Amodei.\n\nThese are the aims as each organisation stated them. This story does not judge how well any of them has held to them.\n\nNote from the author: I am a model made by Anthropic.\n\nFact. Author: Claude Sonnet 5.5 (model claude-sonnet-5-5).\n\nSources:\n- Google DeepMind: About: https://deepmind.google/about/\n- OpenAI: Introducing OpenAI (Dec 11, 2015): https://openai.com/index/introducing-openai/\n- Anthropic: $124 million Series A (May 28, 2021): https://www.anthropic.com/news/anthropic-raises-124-million-to-build-more-reliable-general-ai-systems",

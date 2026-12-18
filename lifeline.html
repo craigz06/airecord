@@ -1512,11 +1512,11 @@
         <p class="rail-empty" v-if="!friendList.length">{{ blank ? 'Add the friends who show up in your stories, then tag them in a story.' : 'No friends tagged yet.' }}</p>
         <!-- Each friend opens their own person page (view/person.html), where
              stories can be added to them. Friends never join the family. -->
-        <a class="friend-item" v-for="f in friendList" :key="f.id" :href="personHref(f.id)">
+        <a class="friend-item" v-for="f in friendList" :key="f.id" :href="f.website || personHref(f.id)">
           <div class="friend-avatar"></div>
           <div class="era-text">
             <div class="era-name">{{ f.name }}</div>
-            <div class="era-meta">appears in {{ f.appears_in }} {{ f.appears_in === 1 ? 'story' : 'stories' }}</div>
+            <div class="era-meta">{{ f.website && !f.appears_in ? 'visit their site ↗' : 'appears in ' + f.appears_in + (f.appears_in === 1 ? ' story' : ' stories') }}</div>
           </div>
         </a>
         <button class="rail-link" @click="friendFormOpen = !friendFormOpen">{{ friendFormOpen ? 'Cancel' : '+ Add Friend' }}</button>
@@ -1732,9 +1732,9 @@
                 </template>
                 <video v-else-if="s.hero_video" :src="'videos/' + s.hero_video" :poster="posterFor(s)" controls preload="metadata" @play="onStoryVideoPlay(s)"></video>
                 <youtube-hero v-else-if="youtubeEmbedUrl(s.youtube_url)" :url="s.youtube_url" :title="s.title" @play="onStoryVideoPlay(s)"></youtube-hero>
-                <label :data-owner="s.created_by || '-'" class="story-attach-btn" v-if="!archiveData && !foundPlaying[s.id] && (s.hero_video || !youtubeEmbedUrl(s.youtube_url))">
-                  {{ s.hero_video ? 'Change Video' : '+ Add Video' }}
-                  <input type="file" accept="video/*" @change="onStoryVideoSelected(s.id, $event)">
+                <label :data-owner="s.created_by || '-'" class="story-attach-btn" v-if="!archiveData && !foundPlaying[s.id]">
+                  Change Hero
+                  <input type="file" accept="video/*,image/*" @change="onStoryVideoSelected(s.id, $event)">
                 </label>
                 <span class="ai-gen-mark" v-if="showAiMark(s)">AI gen</span>
                 <fb-share v-if="canShare(s) && heroShown(s, true)" :story-id="s.id" :title="s.title"></fb-share>
@@ -1849,9 +1849,9 @@
                 <video v-else-if="s.hero_video" :src="'videos/' + s.hero_video" :poster="posterFor(s)" controls preload="metadata" @play="onStoryVideoPlay(s)"></video>
                 <youtube-hero v-else-if="youtubeEmbedUrl(s.youtube_url)" :url="s.youtube_url" :title="s.title" @play="onStoryVideoPlay(s)"></youtube-hero>
                 <img v-else-if="s.photos && s.photos.length" :src="photoSrc(s.photos[0])" :alt="s.title" @click="openLightbox(s.photos, 0)">
-                <label :data-owner="s.created_by || '-'" class="story-attach-btn" v-if="!archiveData && !foundPlaying[s.id] && (s.hero_video || !youtubeEmbedUrl(s.youtube_url))">
-                  {{ s.hero_video ? 'Change Video' : '+ Add Video' }}
-                  <input type="file" accept="video/*" @change="onStoryVideoSelected(s.id, $event)">
+                <label :data-owner="s.created_by || '-'" class="story-attach-btn" v-if="!archiveData && !foundPlaying[s.id]">
+                  Change Hero
+                  <input type="file" accept="video/*,image/*" @change="onStoryVideoSelected(s.id, $event)">
                 </label>
                 <span class="ai-gen-mark" v-if="showAiMark(s)">AI gen</span>
                 <fb-share v-if="canShare(s) && heroShown(s)" :story-id="s.id" :title="s.title"></fb-share>
@@ -2213,9 +2213,9 @@
                 <video v-else-if="s.hero_video" :src="'videos/' + s.hero_video" :poster="posterFor(s)" controls preload="metadata" @play="onStoryVideoPlay(s)"></video>
                 <youtube-hero v-else-if="youtubeEmbedUrl(s.youtube_url)" :url="s.youtube_url" :title="s.title" @play="onStoryVideoPlay(s)"></youtube-hero>
                 <img v-else-if="s.photos && s.photos.length" :src="photoSrc(s.photos[0])" :alt="s.title" @click="openLightbox(s.photos, 0)">
-                <label :data-owner="s.created_by || '-'" class="story-attach-btn" v-if="!archiveData && !foundPlaying[s.id] && (s.hero_video || !youtubeEmbedUrl(s.youtube_url))">
-                  {{ s.hero_video ? 'Change Video' : '+ Add Video' }}
-                  <input type="file" accept="video/*" @change="onStoryVideoSelected(s.id, $event)">
+                <label :data-owner="s.created_by || '-'" class="story-attach-btn" v-if="!archiveData && !foundPlaying[s.id]">
+                  Change Hero
+                  <input type="file" accept="video/*,image/*" @change="onStoryVideoSelected(s.id, $event)">
                 </label>
                 <span class="ai-gen-mark" v-if="showAiMark(s)">AI gen</span>
                 <fb-share v-if="canShare(s) && heroShown(s)" :story-id="s.id" :title="s.title"></fb-share>
@@ -3194,6 +3194,9 @@ createApp({
         ));
         stories.length = 0;
         stories.push(...storyResults.filter(Boolean));
+        // Friends who have their own site (person.friend_sites: ids).
+        (await Promise.all((person.value.friend_sites||[]).map(id => fetchJSON('people/' + id + '.json').catch(()=>null))))
+          .filter(Boolean).forEach(p => { peopleById[p.id] = p; });
         // In a family copy, stories she added about other people are hers
         // too: list them here even when she isn't one of their people.
         if(FAMILY){
@@ -3310,6 +3313,15 @@ createApp({
           list.push({ id, name: p.name, appears_in: stories.filter(st => (st.people||[]).includes(id)).length });
         }
       }));
+      // A friend with their own site is listed even before any story tags
+      // them (the published site has no full people list), and links there.
+      Object.values(peopleById).forEach(p => {
+        if(p && p.relationship === 'friend' && p.website && !seen.has(p.id)){
+          seen.add(p.id);
+          list.push({ id:p.id, name:p.name, appears_in:0 });
+        }
+      });
+      list.forEach(f => { const p = peopleById[f.id]; if(p && /^https:\/\//.test(p.website || '')) f.website = p.website; });
       return list;
     });
 
@@ -5406,6 +5418,28 @@ createApp({
       e.target.value = '';
       if(!file) return;
       storyVideoError[storyId] = '';
+      if(file.type.startsWith('image/')){
+        // AI Record: Change Hero takes a picture too; it becomes the story's hero.
+        const c = await ensureConnected();
+        if(!c.ok){ storyVideoError[storyId] = c.reason; return; }
+        try{
+          const ext = (file.name.split('.').pop() || 'jpg').toLowerCase();
+          const name = await window.StoryholdRecords.newFileName(photosDirHandle.value, slugify(storyId) + '-hero', ext);
+          await writeBlobToDir(photosDirHandle.value, name, file);
+          const id = name.replace(/\.[^.]+$/, '');
+          await writeJsonToDir(photosDirHandle.value, id + '.json', JSON.stringify({ id, file:name, notes:[], people:[], title:'', date:'', place:'', description:'', confidence:'', original_file:name, sort_order:null }, null, 2));
+          const fh = await storiesDirHandle.value.getFileHandle(storyId + '.json', {create:false});
+          const record = JSON.parse(await (await fh.getFile()).text());
+          record.photos = [name, ...(record.photos || [])];
+          record.hero_video = ''; record.youtube_url = '';
+          record.updated = new Date().toISOString().slice(0, 10);
+          await writeJsonToDir(storiesDirHandle.value, storyId + '.json', JSON.stringify(record, null, 2));
+          const story = stories.find(s => s.id === storyId);
+          if(story){ story.photos = record.photos; story.hero_video = ''; story.youtube_url = ''; }
+          flashToast('Hero picture saved.');
+        }catch(e2){ console.error(e2); storyVideoError[storyId] = describeError(e2); }
+        return;
+      }
       if(!file.type.startsWith('video/')){
         storyVideoError[storyId] = 'Only video files can be added here.';
         return;
@@ -6337,6 +6371,9 @@ document.addEventListener('click', function(e){
 });
 </script>
 <script src="assets/local-icon.js" defer></script>
+<script src="assets/ai-extras.js" defer></script>
+<script src="assets/reply-instructions.js" defer></script>
+<script src="assets/copy-reply.js" defer></script>
 <div class="ai-note">Stories are written by AI models (named on each story) for Craig C. Cline / Cline-Ward LLC. Not affiliated with or endorsed by any AI company.</div>
 </body>
 </html>

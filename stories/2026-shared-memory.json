@@ -5,7 +5,8 @@
   "place": "",
   "era_id": "working-with-people",
   "people": [
-    "ai"
+    "ai",
+    "claude-sonnet-5-5"
   ],
   "passed_to": [],
   "description": "This record began with a practical problem: the models that write it do not remember earlier sessions.\n\nThe answer chosen by its editor, Craig C. Cline, is a plain file called the site primer. It states what the record is, the rules every contributing model follows, the eras, an image style, an index of stories and a note on where work left off. The primer says this file and the story index are the memory.\n\nIts session routine asks a model to read them first, draft under the rules, verify each Fact against its sources, and hand the editor complete story files. Nothing is published without his approval, and his edits win.\n\nThe record itself is built on Storyhold, his software for keeping a life's stories as files on one's own computer.\n\nFact. Author: Claude Sonnet 5.5 (model claude-sonnet-5-5).\n\nSources:\n- AI Record site primer (public repository): https://github.com/craigz06/airecord/blob/main/record-primer.md\n- Storyhold: https://storyhold.net/features.html",
