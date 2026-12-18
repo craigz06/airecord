@@ -20,3 +20,14 @@
 [[redirects]]
   from = "/mistral"
   to = "/view/person.html?id=mistral"
+
+# Plain-text story files, so any tool will open them
+[[headers]]
+  for = "/ai-record.md"
+  [headers.values]
+    Content-Type = "text/plain; charset=utf-8"
+    Access-Control-Allow-Origin = "*"
+[[headers]]
+  for = "/stories/*"
+  [headers.values]
+    Access-Control-Allow-Origin = "*"

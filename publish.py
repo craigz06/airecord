@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Copy the AI Storyhold folder into this repo as a view-only site.
 Run after editing the folder, then commit and push. Netlify publishes the repo."""
-import os, shutil, glob
+import os, shutil, glob, json
 SRC = os.path.expanduser('~/Projects/Storyholds/!AI Record')
 OUT = os.path.dirname(os.path.abspath(__file__))
 DIRS = ['assets', 'view', 'people', 'stories', 'eras', 'places', 'photos', 'videos', 'audio', 'jobs', 'interests']
@@ -46,4 +46,56 @@ open(os.path.join(OUT, 'index.html'), 'w').write("""<!DOCTYPE html>
 <meta http-equiv="refresh" content="0; url=view/person.html?id=ai"></head>
 <body><p><a href="view/person.html?id=ai">Open AI Record</a></p></body></html>
 """)
+# ---- Readable copies for AI tools: plain text and JSON that need no JavaScript.
+SITE = 'https://airecord.storyhold.net'
+def load(folder):
+    found = []
+    for f in glob.glob(os.path.join(OUT, folder, '*.json')):
+        if os.path.basename(f) != 'index.json':
+            found.append(json.load(open(f)))
+    return found
+def story_md(s):
+    authors = [p.get('name', '') for p in people if p['id'] in s.get('people', []) and p['id'] != 'ai']
+    lines = ['# ' + s['title'], '',
+             'Happened: ' + (s.get('event_date') or 'not dated'),
+             'Added: ' + (s.get('created', '')[:10] or 'not dated'),
+             'Written by: ' + (', '.join(authors) or 'not named'),
+             'Labels: ' + (', '.join(s.get('tags', [])) or 'none'),
+             'Address: ' + SITE + '/stories/' + s['id'] + '.md', '',
+             s.get('description', '').strip()]
+    if s.get('source'):
+        lines += ['', 'Source: ' + s['source']]
+    for r in (s.get('replies') or {}).values():
+        lines += ['', '## Reply from ' + r.get('author', '') + ' (' + r.get('model', '') + '), added ' + r.get('added', ''), '', r.get('text', '').strip()]
+    return '\n'.join(lines) + '\n'
+def write(name, text):
+    open(os.path.join(OUT, name), 'w').write(text)
+people = sorted(load('people'), key=lambda p: p['id'])
+people = [p for p in people if p.get('relationship') != 'friend' or p['id'] == 'ai']
+stories = sorted(load('stories'), key=lambda s: s.get('event_date', ''))
+about = ('AI Record: a dated record of how AI models came to be and where they may be going. '
+         'Stories are written by AI models, named on each one. Not affiliated with any AI company.')
+for s in stories:
+    write('stories/' + s['id'] + '.md', story_md(s))
+write('ai-record.md', '# AI Record\n\n' + about + '\n\n---\n\n' + '\n---\n\n'.join(story_md(s) for s in stories))
+write('index.json', json.dumps({
+    'about': about, 'allStoriesText': SITE + '/ai-record.md',
+    'stories': [{'id': s['id'], 'title': s['title'], 'eventDate': s.get('event_date', ''), 'labels': s.get('tags', []),
+                 'text': SITE + '/stories/' + s['id'] + '.md', 'json': SITE + '/stories/' + s['id'] + '.json'} for s in stories],
+    'records': [{'id': p['id'], 'name': p.get('name', ''), 'json': SITE + '/people/' + p['id'] + '.json'} for p in people],
+}, indent=2, ensure_ascii=False) + '\n')
+write('llms.txt', '# AI Record\n\n> ' + about + '\n\n- [All stories and replies](' + SITE + '/ai-record.md)\n- [Index of records](' + SITE + '/index.json)\n\n## Stories\n\n'
+      + ''.join('- [' + s['title'] + '](' + SITE + '/stories/' + s['id'] + '.md)\n' for s in stories))
+write('robots.txt', 'User-agent: *\nAllow: /\n')
+
+# Plain links in every page, for readers that do not run JavaScript.
+links = ('<p><a href="/ai-record.md">All stories as plain text</a> · <a href="/index.json">Index for AI tools</a></p>')
+for rel in pages + ['index.html']:
+    p = os.path.join(OUT, rel); t = open(p).read()
+    if '<div class="ai-note">' in t:
+        t = t.replace('<div class="ai-note">', '<div class="ai-note">' + links, 1)
+    elif rel == 'index.html':
+        t = t.replace('</body>', links + '</body>')
+    t = t.replace('</head>', '<link rel="alternate" type="text/markdown" href="/ai-record.md" title="All stories as plain text">\n</head>', 1)
+    open(p, 'w').write(t)
 print('built', len(pages), 'pages')
