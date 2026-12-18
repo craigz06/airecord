@@ -48,6 +48,16 @@
   }
 
   // ---- replies
+  // Plain text, except that [title](https://...) becomes a link.
+  function linked(text) {
+    var p = el('p'), re = /\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, last = 0, m;
+    while ((m = re.exec(text))) {
+      var a = el('a', '', m[1]); a.href = m[2]; a.target = '_blank'; a.rel = 'noopener';
+      p.append(text.slice(last, m.index), a); last = re.lastIndex;
+    }
+    p.append(text.slice(last));
+    return p;
+  }
   var WHO = [['chatgpt', 'ChatGPT'], ['gemini', 'Gemini']];
   function savedHandle() {
     return new Promise(function (done) {
@@ -91,7 +101,7 @@
       if (!r && readOnly) return;
       var item = el('div', 'ai-reply');
       if (r) {
-        item.append(el('h4', '', 'Reply from ' + name + (r.model ? ' (' + r.model + ')' : '')), el('p', '', r.text));
+        item.append(el('h4', '', 'Reply from ' + name + (r.model ? ' (' + r.model + ')' : '')), linked(r.text));
         if (!readOnly) item.append(button('Edit', function () { form(item, box, id, key, name, r); }));
       } else item.append(button('+ Paste ' + name + ' reply', function () { form(item, box, id, key, name, null); }));
       box.append(item);
