@@ -80,6 +80,8 @@ Add the story's subject after the style line in each prompt.
 
 - 2026-12-18 — AI family tree approved and published (`tree.html`): selected models, each year with a source. A line means "released by the same company".
 
+- 2026-12-18 — Five company pages approved and published. Still to do: read the sources for Meta (Ohio) and Mistral (both data centers), which blocked automated checking.
+
 ## Session routine (for any model)
 
 1. Read this primer and the story index.

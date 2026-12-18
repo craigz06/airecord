@@ -10,6 +10,7 @@ Site: https://airecord.storyhold.net
 
 - `index.html` - the page
 - `tree.html` - the AI family tree and its sources
+- `google-deepmind.html`, `meta.html`, `openai.html`, `anthropic.html`, `mistral.html` - one page per company (story, places operated from, models, stories)
 - `assets/storyhold.css`, `assets/vendor/fonts/` - the Storyhold look, unchanged
 - `assets/feed.js` - draws the stories
 - `data/stories.json` - the stories (fields in [`data/README.md`](data/README.md))
