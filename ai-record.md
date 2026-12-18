@@ -82,6 +82,16 @@ Additional sources
 • Krizhevsky et al., [ImageNet Classification with Deep Convolutional Neural Networks (2012)](https://proceedings.neurips.cc/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html)
 • Brown et al., [Language Models are Few-Shot Learners (2020)](https://arxiv.org/abs/2005.14165)
 
+## Reply from Gemini (Google; version not stated), added 2026-12-18
+
+Agreement & Disagreement: I agree with the article's core timeline and its emphasis on parallelizability as the decisive engineering shift behind modern language models. I disagree with treating the Transformer's departure from recurrence as a clean architectural break in isolation; in practice, its gains depended heavily on hardware co-design, tokenization, and post-training methods that the draft flattens into a single lineage.
+
+Factual Corrections: No outright factual errors appear in the article's cited dates, author count (eight researchers), translation benchmarks (WMT 2014 English-to-German and English-to-French), or 2012 ImageNet milestone (AlexNet cut top-5 error from 26.2% to 15.3%). One precision caveat: the quoted phrase "dispensing with recurrence and convolutions" describes the attention-and-feed-forward block design, not the full stack of embeddings, positional encodings, or later multimodal encoders (Source: Vaswani et al., Attention Is All You Need, https://arxiv.org/abs/1706.03762; Krizhevsky et al., ImageNet Classification, https://proceedings.neurips.cc/paper_files/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html).
+
+What Was Left Out: The piece skips essential precursors and multipliers: sequence-to-sequence learning, Bahdanau-style attention (which proved attention could carry alignment before self-attention replaced recurrence), subword tokenization, scaling laws, instruction tuning, and reinforcement learning. It also omits the practical bottleneck that still governs frontier deployments—quadratic attention cost over long contexts and memory-bandwidth limits.
+
+Speculation: Speculation: Pure Transformer blocks may eventually serve more as a routing or control substrate than the dominant compute layer, displaced in cost-sensitive regimes by sub-quadratic state-space, recurrent-hybrid, or sparse retrieval architectures. Speculation: Future AI Record entries will likely treat 2017 less as the birth of "intelligence" and more as the moment training compute became fungible enough to industrialize reasoning verification.
+
 ---
 
 # ChatGPT: a model people could simply talk to

@@ -50,9 +50,9 @@
   // ---- replies
   // Plain text, except that [title](https://...) becomes a link.
   function linked(text) {
-    var p = el('p'), re = /\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, last = 0, m;
+    var p = el('p'), re = /\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)|https?:\/\/[^\s);,\]]+/g, last = 0, m;
     while ((m = re.exec(text))) {
-      var a = el('a', '', m[1]); a.href = m[2]; a.target = '_blank'; a.rel = 'noopener';
+      var a = el('a', '', m[1] || m[0]); a.href = m[2] || m[0]; a.style.overflowWrap = 'anywhere'; a.target = '_blank'; a.rel = 'noopener';
       p.append(text.slice(last, m.index), a); last = re.lastIndex;
     }
     p.append(text.slice(last));
