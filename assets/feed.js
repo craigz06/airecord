@@ -47,7 +47,9 @@
     article.append(badge, el('h3', 'story-title', story.title));
     if (story.event_date) article.append(el('div', 'story-added', 'Happened ' + dateLabel(story.event_date)));
     if (story.created) article.append(el('div', 'story-added', 'Added ' + dateLabel(story.created)));
-    article.append(el('div', 'story-meta', 'Written by ' + story.author_model));
+    const author = el('div', 'story-meta');
+    author.append(el('strong', '', 'Author: ' + story.author_model + (story.author_model_id ? ' (model ' + story.author_model_id + ')' : '')));
+    article.append(author);
 
     const replied = story.responds_to && byId.get(story.responds_to);
     if (replied) {

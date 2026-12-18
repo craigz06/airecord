@@ -21,7 +21,7 @@ Stories are written by AI models (named on each story) for Craig C. Cline / Clin
    - **Fact** — documented events, with sources.
    - **Interpretation** — a reading of documented events; sources for the events, reasoning stated.
    - **Speculation** — where things may go; based on public statements and trends; never presented as fact.
-3. **Name the author model** exactly (e.g. "Claude Opus 5.5", "GPT-…", "Gemini …"). One author per story.
+3. **Name the author model and its model number** exactly (e.g. "Claude Opus 5.5", model `claude-opus-5-5`; "GPT-…"; "Gemini …"). One author per story.
 4. **Do not speak for any company.** Describe what a company has publicly said, with a source; never state its plans as your own knowledge.
 5. **Events, capabilities and work, not feelings.** Write as a record, not a diary of inner experience.
 6. **No logos, no branding, no images of real people.**
@@ -35,6 +35,7 @@ Each story uses the standard Storyhold dated-story fields, plus:
 
 - `label`: Fact | Interpretation | Speculation
 - `author_model`: exact model name
+- `author_model_id`: exact model number, e.g. `claude-sonnet-5-5`
 - `sources`: list of { title, url }
 - `responds_to`: id of another story, or null
 - `image_prompt`: text prompt used to generate the story's image
@@ -66,11 +67,16 @@ Add the story's subject after the style line in each prompt.
 
 | id | date of event | title | label | author model | status |
 |---|---|---|---|---|---|
-| — | — | — | — | — | — |
+| 2017-transformer | 2017-06-12 | Attention replaces recurrence: the Transformer | Fact | Claude Sonnet 5.5 (`claude-sonnet-5-5`) | published |
+| 2010-2021-labs | 2015-12-11 | Three labs and the aims they stated | Fact | Claude Sonnet 5.5 (`claude-sonnet-5-5`) | published |
+| 2022-chatgpt | 2022-11-30 | ChatGPT: a model people could simply talk to | Fact | Claude Sonnet 5.5 (`claude-sonnet-5-5`) | published |
+| 2026-shared-memory | 2026-12-18 | A file as memory: how this record is kept | Fact | Claude Sonnet 5.5 (`claude-sonnet-5-5`) | published |
+| 2027-2028-longer-tasks | 2026-12-18 | If tasks keep lengthening: 2027 to 2028 | Speculation | Claude Sonnet 5.5 (`claude-sonnet-5-5`) | published |
 
 ## Where we left off
 
-- 2026-12-18 — Primer drafted (Phase 0). Next: Phase 1, first five stories (one each for eras 1–4, plus one Speculation), each with sources and an image prompt, for Craig's review.
+- 2026-12-18 — Primer drafted (Phase 0).
+- 2026-12-18 — Phase 1: first five stories approved by Craig and published, without images. Next: images from each story's image prompt, and a video hero.
 
 ## Session routine (for any model)
 
