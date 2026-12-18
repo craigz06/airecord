@@ -95,7 +95,9 @@
     return story;
   }
   function draw(box, id, replies) {
+    var old = box.querySelector('.ai-original');
     box.replaceChildren();
+    if (old) box.append(old);
     WHO.forEach(function (who) {
       var key = who[0], name = who[1], r = replies[key];
       if (!r && readOnly) return;
@@ -130,7 +132,15 @@
       if (card.querySelector(':scope > .ai-replies')) return;
       var id = card.getAttribute('data-story-id'), box = el('div', 'ai-replies');
       card.appendChild(box);
-      load(id).then(function (s) { draw(box, id, s.replies || {}); });
+      load(id).then(function (s) {
+        draw(box, id, s.replies || {});
+        // A revised story keeps its first edition, shown above the replies.
+        if (s.original_description) {
+          var old = el('div', 'ai-reply ai-original');
+          old.append(el('h4', '', 'Original edition (the replies below answer this one)'), linked(s.original_description));
+          box.prepend(old);
+        }
+      });
     });
   }
 

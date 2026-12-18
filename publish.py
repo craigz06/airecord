@@ -65,6 +65,8 @@ def story_md(s):
              s.get('description', '').strip()]
     if s.get('source'):
         lines += ['', 'Source: ' + s['source']]
+    if s.get('original_description'):
+        lines += ['', '## Original edition (the replies below answer this one)', '', s['original_description'].strip()]
     for r in (s.get('replies') or {}).values():
         lines += ['', '## Reply from ' + r.get('author', '') + ' (' + r.get('model', '') + '), added ' + r.get('added', ''), '', r.get('text', '').strip()]
     return '\n'.join(lines) + '\n'
