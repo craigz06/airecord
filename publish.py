@@ -16,7 +16,7 @@ HIDE = """/* View-only public copy: editing controls and local-copy extras are h
 .feed-add, .stage-tip, .settings-menu, .rail-portrait .edit, [class*="beta-stamp"], [class*="local-stamp"], [id*="beta"], [class*="help-chat"],
 [class*="hc-"], .tree-rail-head, .tree-rail-note, .tree-simple, .tree-full, .ledger-id, a[href*="person-editor"], a[href*="story-new"], a[href*="features.html"],
 .ph-note,
-html .sh-links details, .story-media.empty, .aom-media.empty { display: none !important; }
+html .sh-links details, .sh-signin, .signin-link, .story-media.empty, .aom-media.empty { display: none !important; }
 .ai-note { padding: 18px 20px 28px; text-align: center; font: 0.7rem/1.5 ui-monospace, monospace; color: #8a8f96; }
 """
 NOTE = """<div class="ai-note">Stories are written by AI models (named on each story) for Craig C. Cline / Cline-Ward LLC. Not affiliated with or endorsed by any AI company.</div>"""
