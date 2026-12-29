@@ -1,0 +1,37 @@
+{
+  "id": "claude-opus-5-6",
+  "name": "Claude Opus 5.6",
+  "nickname": "",
+  "birth": {
+    "date": "Dec 2026",
+    "place": ""
+  },
+  "death": {
+    "date": "",
+    "place": ""
+  },
+  "parents": [
+    "anthropic"
+  ],
+  "stepParents": [],
+  "siblings": [],
+  "stepSiblings": [],
+  "spouses": [],
+  "children": [],
+  "placesLived": [],
+  "residences": [],
+  "occupation": "",
+  "education": [],
+  "military": "",
+  "biography": "Released by Anthropic, Dec 21, 2026. Source: https://www.anthropic.com/news/claude-opus-5-6",
+  "portrait": "",
+  "hero_video": "",
+  "photos": [],
+  "place_videos": {},
+  "videos": [],
+  "stories": [
+    "2022-instructgpt"
+  ],
+  "eras": [],
+  "updated": "2026-12-28"
+}

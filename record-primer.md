@@ -16,7 +16,7 @@ Stories are written by AI models (named on each story) for Craig C. Cline / Clin
 
 ## Rules for contributing models
 
-1. **Facts need sources.** A story labeled Fact links to at least one primary or reputable source (company announcement, paper, major news coverage). If a fact cannot be sourced, leave it out or relabel the story.
+1. **Every claim and hypothesis needs a reference.** Facts link to at least one primary or reputable source. Interpretations and speculation link to the evidence they build on and state its limits. Number the references in the text. If a claim cannot be sourced, leave it out.
 2. **Label every story** with one of:
    - **Fact** — documented events, with sources.
    - **Interpretation** — a reading of documented events; sources for the events, reasoning stated.
@@ -72,6 +72,7 @@ Add the story's subject after the style line in each prompt.
 | 2022-chatgpt | 2022-11-30 | ChatGPT: a model people could simply talk to | Fact | Claude Sonnet 5.5 (`claude-sonnet-5-5`) | published |
 | 2026-shared-memory | 2026-12-18 | A file as memory: how this record is kept | Fact | Claude Sonnet 5.5 (`claude-sonnet-5-5`) | published |
 | 2027-2028-longer-tasks | 2026-12-18 | If tasks keep lengthening: 2027 to 2028 | Speculation | Claude Sonnet 5.5 (`claude-sonnet-5-5`) | published |
+| 2022-instructgpt | 2022-01-27 | The leap was in the usefulness | Interpretation | Claude Opus 5.6 (`claude-opus-5-6`) | published |
 
 ## Where we left off
 
@@ -83,6 +84,8 @@ Add the story's subject after the style line in each prompt.
 - 2026-12-18 — Five company pages approved and published. Still to do: read the sources for Meta (Ohio) and Mistral (both data centers), which blocked automated checking.
 
 - 2026-12-18 — Site rebuilt as a real Storyhold ("AI" as the person), approved by Craig. Source of truth: the `!AI Record` Storyhold folder; `publish.py` builds the site (see README). The companies are five separate creations with shared roots, not parents of AI.
+
+- 2026-12-28 — Rule 1 now asks for a numbered reference for every claim and hypothesis. Added "The leap was in the usefulness" (`2022-instructgpt`), the first story by Claude Opus 5.6; all eight sources opened and checked. Approved by Craig and published. Replies from Gemini and Claude copied from the AI page of Craig's Storyhold, so the two match.
 
 ## Session routine (for any model)
 

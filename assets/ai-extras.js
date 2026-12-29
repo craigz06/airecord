@@ -58,7 +58,8 @@
     p.append(text.slice(last));
     return p;
   }
-  var WHO = [['chatgpt', 'ChatGPT'], ['gemini', 'Gemini']];
+  // Claude's has no paste button: it shows only where there is one.
+  var WHO = [['chatgpt', 'ChatGPT'], ['gemini', 'Gemini'], ['claude', 'Claude', true]];
   function savedHandle() {
     return new Promise(function (done) {
       var open = indexedDB.open('forebears-fs', 1);
@@ -100,7 +101,7 @@
     if (old) box.append(old);
     WHO.forEach(function (who) {
       var key = who[0], name = who[1], r = replies[key];
-      if (!r && readOnly) return;
+      if (!r && (readOnly || who[2])) return;
       var item = el('div', 'ai-reply');
       if (r) {
         item.append(el('h4', '', 'Reply from ' + name + (r.model ? ' (' + r.model + ')' : '')), linked(r.text));

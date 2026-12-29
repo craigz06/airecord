@@ -25,7 +25,8 @@
     "claude-sonnet-4-5",
     "claude-opus-4-5",
     "claude-sonnet-5-5",
-    "claude-fable-5-2-and-mythos-5-2"
+    "claude-fable-5-2-and-mythos-5-2",
+    "claude-opus-5-6"
   ],
   "placesLived": [
     "San Francisco, California",
@@ -48,5 +49,5 @@
     "2010-2021-labs"
   ],
   "eras": [],
-  "updated": "2026-12-18"
+  "updated": "2026-12-28"
 }

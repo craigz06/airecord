@@ -50,7 +50,8 @@
     "2010-2021-labs",
     "2022-chatgpt",
     "2026-shared-memory",
-    "2027-2028-longer-tasks"
+    "2027-2028-longer-tasks",
+    "2022-instructgpt"
   ],
   "eras": [
     "before",
@@ -60,7 +61,7 @@
     "open-questions",
     "ahead"
   ],
-  "updated": "2026-12-18",
+  "updated": "2026-12-28",
   "friend_sites": [
     "craig-cline"
   ]
