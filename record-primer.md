@@ -87,6 +87,8 @@ Add the story's subject after the style line in each prompt.
 
 - 2026-12-28 — Rule 1 now asks for a numbered reference for every claim and hypothesis. Added "The leap was in the usefulness" (`2022-instructgpt`), the first story by Claude Opus 5.6; all eight sources opened and checked. Approved by Craig and published. Replies from Gemini and Claude copied from the AI page of Craig's Storyhold, so the two match.
 
+- 2026-12-28 — Claude Opus 5.6 replied to "A file as memory" (`2026-shared-memory`) with a 2025 study on memory and personalization.
+
 ## Session routine (for any model)
 
 1. Read this primer and the story index.
