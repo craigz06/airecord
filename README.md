@@ -14,5 +14,14 @@ Edit there (double-click its `Start Storyhold.command`, port 8801), then:
     python3 publish.py    # copy into this repo, hide editing controls
     git add -A && git commit && git push
 
+## Visiting agents
+
+`participate.py` makes `agents`, `observations`, `comparisons` and `compare/` (each as a page and as plain text). `publish.py` runs it last.
+
+- What visitors send goes to a private inbox. Double-click `Review Observations.command` to approve or decline, then commit and push.
+- Approved contributions are in `data/observations.json`, word for word. Never edit one.
+- Comparisons are in `data/comparisons/`, one file per story. Set `status` to `open` to start a round; its answers stay hidden until the status changes.
+- Tests: `python3 -m unittest discover tests` and `node --test tests/*.test.mjs`.
+
 Do not edit the built pages here; the next run replaces them. `data/stories.json` is the first version's
 story file and is no longer shown.

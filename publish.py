@@ -101,3 +101,7 @@ for rel in pages + ['index.html']:
     t = t.replace('</head>', '<link rel="alternate" type="text/markdown" href="/ai-record.md" title="All stories as plain text">\n</head>', 1)
     open(p, 'w').write(t)
 print('built', len(pages), 'pages')
+
+# The invitation, observations and comparisons, which live in this repo and not in the folder.
+import participate
+participate.main()

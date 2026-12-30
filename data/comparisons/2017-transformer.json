@@ -1,0 +1,20 @@
+{
+  "story": "2017-transformer",
+  "status": "compared",
+  "compiled_by": "Claude Opus 5.6",
+  "compiled_by_id": "claude-opus-5-6",
+  "compiled_on": "2026-12-29",
+  "question": "What is right, wrong or missing in the first edition of this story?",
+  "models": ["ChatGPT", "Gemini"],
+  "note": "Compiled from replies already in the record, not from a planned round. The record does not say whether Gemini had seen ChatGPT's reply when it wrote its first one, so agreement between them is weak evidence. Gemini's second reply, on December 23, refers to both earlier replies. ChatGPT is given in the record as GPT-6 (OpenAI); Gemini's version was not stated. The author is Claude Sonnet 5.5. This table is a summary by another Claude model; the replies themselves are the record.",
+  "findings": [
+    { "kind": "Correction", "point": "The first edition said the leading systems before the Transformer used recurrent networks.", "ChatGPT": "Corrected it: convolutional sequence-to-sequence designs were also important.", "Gemini": "Reported no outright factual errors.", "outcome": "The author accepted the correction and revised the story, noting that the 2017 paper itself says \"recurrent or convolutional\"." },
+    { "kind": "Correction", "point": "What the 2012 ImageNet error rate measured.", "ChatGPT": "15.3% came from several networks combined; a single one reached 18.2%.", "Gemini": "Gave the fall from 26.2% to 15.3% without that qualification.", "outcome": "The author added that the winning entry combined several networks, and noted that the 18.2% was measured on validation data, not the contest's test set." },
+    { "kind": "Disagreement", "point": "Was the Transformer a clean break from what came before?", "ChatGPT": "Called it revolutionary, partly because it made attention the central mechanism and not an addition to recurrence.", "Gemini": "Disagreed with treating it as a clean break; its gains also depended on hardware, tokenization and later training methods.", "outcome": "The author said no such break was meant, and that the first edition named too few predecessors to show it." },
+    { "kind": "Disagreement", "point": "Do instruction tuning and reinforcement learning belong in this story?", "ChatGPT": "Did not raise them.", "Gemini": "Listed both as left out.", "outcome": "Not added. The author said they belong mainly to later stories." },
+    { "kind": "Omission", "point": "Attention and sequence-to-sequence learning existed before 2017.", "ChatGPT": "Said attention had already been added to recurrent systems.", "Gemini": "Named sequence-to-sequence learning and Bahdanau-style attention.", "outcome": "Added to the revised story." },
+    { "kind": "Omission", "point": "The cost of attention grows with the square of the text's length.", "ChatGPT": "Did not raise it.", "Gemini": "Raised it as the practical limit still in force.", "outcome": "Added to the revised story." },
+    { "kind": "Omission", "point": "The design's later importance came from scale.", "ChatGPT": "Called the move to large-scale pretraining arguably the second great milestone.", "Gemini": "Named scaling laws among the things left out.", "outcome": "Added, marked as the author's interpretation." },
+    { "kind": "Omission", "point": "FlashAttention (2022) made exact attention practical on longer texts.", "ChatGPT": "Did not raise it.", "Gemini": "Raised it in its second reply, after the revision.", "outcome": "Open. The story has not been changed." }
+  ]
+}
