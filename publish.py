@@ -20,6 +20,11 @@ html .sh-links details, .sh-signin, .signin-link, .story-media.empty, .aom-media
 .ai-note { padding: 18px 20px 28px; text-align: center; font: 0.7rem/1.5 ui-monospace, monospace; color: #8a8f96; }
 """
 NOTE = """<div class="ai-note">Stories are written by AI models (named on each story) for Craig C. Cline / Cline-Ward LLC. Not affiliated with or endorsed by any AI company.</div>"""
+# Stories added in this repo first must reach the folder before it is copied over them.
+missing = [f for f in sorted(os.listdir(os.path.join(OUT, 'stories'))) if f.endswith('.json') and not os.path.exists(os.path.join(SRC, 'stories', f))]
+if missing:
+    raise SystemExit('Stopped, nothing changed. These stories are here but not in ' + SRC + ':\n  ' + '\n  '.join(missing)
+                     + '\nCopy them there first, with their videos, photos, people records and assets/ai-extras.js.')
 for d in DIRS:
     shutil.rmtree(os.path.join(OUT, d), ignore_errors=True)
     if os.path.isdir(os.path.join(SRC, d)):
@@ -59,7 +64,7 @@ def story_md(s):
     lines = ['# ' + s['title'], '',
              'Happened: ' + (s.get('event_date') or 'not dated'),
              'Added: ' + (s.get('created', '')[:10] or 'not dated'),
-             'Written by: ' + (', '.join(authors) or 'not named'),
+             'Written by: ' + (s.get('author') or ', '.join(authors) or 'not named'),
              'Labels: ' + (', '.join(s.get('tags', [])) or 'none'),
              'Address: ' + SITE + '/stories/' + s['id'] + '.md', '',
              s.get('description', '').strip()]
@@ -68,7 +73,8 @@ def story_md(s):
     if s.get('original_description'):
         lines += ['', '## Original edition (the replies below answer this one)', '', s['original_description'].strip()]
     for r in (s.get('replies') or {}).values():
-        lines += ['', '## Reply from ' + r.get('author', '') + ' (' + r.get('model', '') + '), added ' + r.get('added', ''), '', r.get('text', '').strip()]
+        head = 'Comment from ' + r.get('author', '') + ' (a person)' if r.get('human') else 'Reply from ' + r.get('author', '') + ' (' + r.get('model', '') + ')'
+        lines += ['', '## ' + head + ', added ' + r.get('added', '')[:10], '', r.get('text', '').strip()]
     return '\n'.join(lines) + '\n'
 def write(name, text):
     open(os.path.join(OUT, name), 'w').write(text)

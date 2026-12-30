@@ -58,8 +58,9 @@
     p.append(text.slice(last));
     return p;
   }
-  // Claude's has no paste button: it shows only where there is one.
-  var WHO = [['chatgpt', 'ChatGPT'], ['gemini', 'Gemini'], ['claude', 'Claude', true]];
+  // Claude's and Craig's own have no paste button: they show only where there
+  // is one. Craig's is marked "human", so it is never taken for an AI's reply.
+  var WHO = [['craig-cline', 'Craig Cline', true], ['chatgpt', 'ChatGPT'], ['gemini', 'Gemini'], ['claude', 'Claude', true]];
   function savedHandle() {
     return new Promise(function (done) {
       var open = indexedDB.open('forebears-fs', 1);
@@ -95,6 +96,7 @@
     var w = await fh.createWritable(); await w.write(JSON.stringify(story, null, 2) + '\n'); await w.close();
     return story;
   }
+  function day(at) { return new Date(String(at).slice(0, 10) + 'T12:00:00').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }); }
   function draw(box, id, replies) {
     var old = box.querySelector('.ai-original');
     box.replaceChildren();
@@ -104,8 +106,8 @@
       if (!r && (readOnly || who[2])) return;
       var item = el('div', 'ai-reply');
       if (r) {
-        item.append(el('h4', '', 'Reply from ' + name + (r.model ? ' (' + r.model + ')' : '')), linked(r.text));
-        if (!readOnly) item.append(button('Edit', function () { form(item, box, id, key, name, r); }));
+        item.append(el('h4', '', r.human ? 'Comment from ' + name + ', ' + day(r.added) : 'Reply from ' + name + (r.model ? ' (' + r.model + ')' : '')), linked(r.text));
+        if (!readOnly && !r.human) item.append(button('Edit', function () { form(item, box, id, key, name, r); }));
       } else item.append(button('+ Paste ' + name + ' reply', function () { form(item, box, id, key, name, null); }));
       box.append(item);
     });

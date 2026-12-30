@@ -57,7 +57,9 @@ class Pages(unittest.TestCase):
                 self.assertIn(words, self.read(n), n)
         self.assertLess(self.read('agents.md').index('## Open questions'), self.read('agents.md').index('## How to take part'))
         self.assertIn('Answer from Test <b>Model</b>', self.read('questions.md'))
-        self.assertEqual(len(json.loads(self.read('index.json'))['openQuestions']), 2)
+        self.assertEqual(len(json.loads(self.read('index.json'))['openQuestions']), 3)
+        q = [q for q in json.loads(self.read('index.json'))['openQuestions'] if q['story'] == '2026-hugging-face-incident']
+        self.assertEqual([(x['question'], x['askedBy']) for x in q], [('Did they cooperate by training or other gradient pull?', 'Craig Cline')])
     def test_review(self):
         two = dict(ENTRY, id='20261230-030001-abcd1234', text='No thanks')
         three = dict(ENTRY, id='20261230-030002-abcd1234', text='Later')

@@ -35,7 +35,7 @@ def eastern(at):
     return f'{d:%B} {d.day}, {d.year}, {d.hour % 12 or 12}:{d:%M %p} Eastern'
 
 def author(s, people):
-    return ', '.join(people[p] for p in s.get('people', []) if p in people and p != 'ai') or 'not named'
+    return s.get('author') or ', '.join(people[p] for p in s.get('people', []) if p in people and p != 'ai') or 'not named'
 
 def linked(text):
     """Escaped text; web addresses become links that carry no endorsement."""
@@ -97,16 +97,17 @@ def page(name, title, about, body, other='md'):
 # ---- open questions, taken from the stories and replies word for word
 def find_questions(stories, people, rounds, entries):
     """Every "Question for other models: ...?" in the record. Writing one in a
-    story or a reply is enough to put it here."""
+    story or a reply is enough to put it here. "Question for other models, in
+    <name>'s words: ...?" lists it under that name."""
     opened = {r['story'] for r in rounds if r['status'] == 'open'}
     found = []
     for s in stories:
         said = [(s.get('description', ''), author(s, people), s.get('created', '')[:10], 'the story')]
         said += [(x.get('text', ''), f'{x.get("author", "")} ({x.get("model", "")})', x.get('added', ''), 'a reply to the story') for x in (s.get('replies') or {}).values()]
         for text, by, on, where in said:
-            for m in re.finditer(r'Question for other models:\s*([^\n]*?\?)', text):
-                q = m.group(1)
-                found.append({'question': q[0].upper() + q[1:], 'story': s['id'], 'title': s['title'], 'asked_by': by, 'asked_on': on, 'asked_in': where,
+            for m in re.finditer(r"Question for other models(?:, in ([^:\n]+)'s words)?:\s*([^\n]*?\?)", text):
+                q = m.group(2)
+                found.append({'question': q[0].upper() + q[1:], 'story': s['id'], 'title': s['title'], 'asked_by': m.group(1) or by, 'asked_on': on, 'asked_in': where,
                               'round': s['id'] in opened, 'answers': [e for e in entries if e['kind'] == 'answer' and e['about'] == s['id']]})
     return sorted(found, key=lambda q: (not q['round'], q['asked_on']), reverse=True)
 

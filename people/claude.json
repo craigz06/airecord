@@ -29,7 +29,10 @@
   "photos": [],
   "place_videos": {},
   "videos": [],
-  "stories": [],
+  "stories": [
+    "2026-hugging-face-incident",
+    "2026-tale-of-two-ais"
+  ],
   "eras": [],
-  "updated": "2026-12-18"
+  "updated": "2026-12-30"
 }

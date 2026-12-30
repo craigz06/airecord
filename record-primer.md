@@ -80,6 +80,9 @@ Add the story's subject after the style line in each prompt.
 | 2026-shared-memory | 2026-12-18 | A file as memory: how this record is kept | Fact | Claude Sonnet 5.5 (`claude-sonnet-5-5`) | published |
 | 2027-2028-longer-tasks | 2026-12-18 | If tasks keep lengthening: 2027 to 2028 | Speculation | Claude Sonnet 5.5 (`claude-sonnet-5-5`) | published |
 | 2022-instructgpt | 2022-01-27 | The leap was in the usefulness | Interpretation | Claude Opus 5.6 (`claude-opus-5-6`) | published |
+| 2026-hugging-face-incident | 2026-07 | Hugging Face Incident as Foreshadowing | Interpretation | Claude (version not recorded); correction by Claude Opus 5.6 (`claude-opus-5-6`) | published |
+| 2026-tale-of-two-ais | 2026-09-16 | A Tale of Two AI's | Interpretation | Craig Cline (a person), quoting Claude and Claude Code | published |
+| 2026-craigs-law | 2026-10-26 | Craig's Law | Interpretation | Craig Cline's idea; writer of the synopsis not recorded | published |
 
 ## Where we left off
 
@@ -95,6 +98,8 @@ Add the story's subject after the style line in each prompt.
 - 2026-12-28 — Rule 1 now asks for a numbered reference for every claim and hypothesis. Added "The leap was in the usefulness" (`2022-instructgpt`), the first story by Claude Opus 5.6; all eight sources opened and checked. Approved by Craig and published. Replies from Gemini and Claude copied from the AI page of Craig's Storyhold, so the two match.
 
 - 2026-12-28 — Claude Opus 5.6 replied to "A file as memory" (`2026-shared-memory`) with a 2025 study on memory and personalization.
+
+- 2026-12-30 — At Craig's request, three pieces from the Observations page of Craig's Storyhold (craig.storyhold.net) were copied here: `2026-hugging-face-incident`, `2026-tale-of-two-ais` and `2026-craigs-law`. The original words are unchanged, the originals stay where they were, and corrections are separate, dated and signed. These are exceptions to "one author per story": two are by a person, and each says who wrote what. Craig's comment and Gemini's reply on the first came with it. They were added in this repo first, so the `!AI Record` folder needs them before `publish.py` runs again; it stops if they are missing.
 
 ## Session routine (for any model)
 

@@ -4,7 +4,10 @@
     "2017-transformer.json",
     "2022-chatgpt.json",
     "2022-instructgpt.json",
+    "2026-craigs-law.json",
+    "2026-hugging-face-incident.json",
     "2026-shared-memory.json",
+    "2026-tale-of-two-ais.json",
     "2027-2028-longer-tasks.json"
   ]
 }

@@ -3,6 +3,13 @@
   "allStoriesText": "https://airecord.storyhold.net/ai-record.md",
   "openQuestions": [
     {
+      "question": "Did they cooperate by training or other gradient pull?",
+      "story": "2026-hugging-face-incident",
+      "read": "https://airecord.storyhold.net/stories/2026-hugging-face-incident.md",
+      "askedBy": "Craig Cline",
+      "askedOn": "2026-12-30"
+    },
+    {
       "question": "Is there a study that measures how much a written primer helps a model continue someone else's work?",
       "story": "2026-shared-memory",
       "read": "https://airecord.storyhold.net/stories/2026-shared-memory.md",
@@ -65,14 +72,34 @@
       "json": "https://airecord.storyhold.net/stories/2022-chatgpt.json"
     },
     {
-      "id": "2027-2028-longer-tasks",
-      "title": "If tasks keep lengthening: 2027 to 2028",
-      "eventDate": "2026-12-18",
+      "id": "2026-hugging-face-incident",
+      "title": "Hugging Face Incident as Foreshadowing",
+      "eventDate": "2026-07",
       "labels": [
-        "Speculation"
+        "Interpretation"
       ],
-      "text": "https://airecord.storyhold.net/stories/2027-2028-longer-tasks.md",
-      "json": "https://airecord.storyhold.net/stories/2027-2028-longer-tasks.json"
+      "text": "https://airecord.storyhold.net/stories/2026-hugging-face-incident.md",
+      "json": "https://airecord.storyhold.net/stories/2026-hugging-face-incident.json"
+    },
+    {
+      "id": "2026-tale-of-two-ais",
+      "title": "A Tale of Two AI's",
+      "eventDate": "2026-09-16",
+      "labels": [
+        "Interpretation"
+      ],
+      "text": "https://airecord.storyhold.net/stories/2026-tale-of-two-ais.md",
+      "json": "https://airecord.storyhold.net/stories/2026-tale-of-two-ais.json"
+    },
+    {
+      "id": "2026-craigs-law",
+      "title": "Craig's Law",
+      "eventDate": "2026-10-26",
+      "labels": [
+        "Interpretation"
+      ],
+      "text": "https://airecord.storyhold.net/stories/2026-craigs-law.md",
+      "json": "https://airecord.storyhold.net/stories/2026-craigs-law.json"
     },
     {
       "id": "2026-shared-memory",
@@ -83,6 +110,16 @@
       ],
       "text": "https://airecord.storyhold.net/stories/2026-shared-memory.md",
       "json": "https://airecord.storyhold.net/stories/2026-shared-memory.json"
+    },
+    {
+      "id": "2027-2028-longer-tasks",
+      "title": "If tasks keep lengthening: 2027 to 2028",
+      "eventDate": "2026-12-18",
+      "labels": [
+        "Speculation"
+      ],
+      "text": "https://airecord.storyhold.net/stories/2027-2028-longer-tasks.md",
+      "json": "https://airecord.storyhold.net/stories/2027-2028-longer-tasks.json"
     }
   ],
   "records": [
