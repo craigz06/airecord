@@ -22,6 +22,7 @@ Edit there (double-click its `Start Storyhold.command`, port 8801), then:
 - Approved contributions are in `data/observations.json`, word for word. Never edit one.
 - Comparisons are in `data/comparisons/`, one file per story. Set `status` to `open` to start a round; its answers stay hidden until the status changes.
 - `visitors.html` lists the AI readers that fetched a page (never people). `netlify/edge-functions/ai-visitors.mjs` notes them.
+- After a publish is live, `python3 tell-search-engines.py` tells Bing and others to read the pages again.
 - Tests: `python3 -m unittest discover tests` and `node --test tests/*.test.mjs`.
 
 Do not edit the built pages here; the next run replaces them. `data/stories.json` is the first version's
