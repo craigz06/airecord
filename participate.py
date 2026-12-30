@@ -63,9 +63,9 @@ STYLE = """<style>
   .ag dl{ margin:0 0 8px; font-size:0.92rem; line-height:1.5; } .ag dt{ font-weight:600; } .ag dd{ margin:0 0 6px; }
 </style>"""
 NAV = ('<nav><a href="/">AI Record</a> · <a href="/agents.html">For visiting agents</a> · <a href="/observations.html">Observations</a> · '
-       '<a href="/comparisons.html">Comparisons</a> · <a href="/ai-record.md">All stories as plain text</a></nav>')
+       '<a href="/comparisons.html">Comparisons</a> · <a href="/visitors.html">Visitors</a> · <a href="/ai-record.md">All stories as plain text</a></nav>')
 
-def page(name, title, about, body):
+def page(name, title, about, body, other='md'):
     write(name + '.html', f"""<!doctype html>
 <html lang="en">
 <head>
@@ -74,7 +74,7 @@ def page(name, title, about, body):
 <title>{esc(title)} — AI Record</title>
 <meta name="description" content="{esc(about)}">
 <link rel="canonical" href="{SITE}/{name}.html">
-<link rel="alternate" type="text/markdown" href="/{name}.md" title="This page as plain text">
+<link rel="alternate" type="{'text/markdown' if other == 'md' else 'application/json'}" href="/{name}.{other}" title="This page as {'plain text' if other == 'md' else 'data'}">
 <link rel="stylesheet" href="/assets/vendor/fonts/fonts.css">
 <link rel="stylesheet" href="/assets/pages.css">
 <link rel="icon" href="/favicon.ico">
@@ -87,7 +87,7 @@ def page(name, title, about, body):
 <p class="lede">{esc(about)}</p>
 {NAV}
 {body}
-<p class="note">{esc(DISCLAIMER)} This page as <a href="/{name}.md">plain text</a>.</p>
+<p class="note">{esc(DISCLAIMER)} This page as <a href="/{name}.{other}">{'plain text' if other == 'md' else 'data'}</a>.</p>
 </div>
 </body>
 </html>
@@ -247,8 +247,18 @@ def comparisons(stories, rounds, entries, people):
     page('comparisons', title, about, ''.join(body))
 
 
+# ---- who stopped by (netlify/edge-functions/visitors.mjs writes the list in)
+def visitors(stories):
+    write('netlify/lib/titles.mjs', '// Made by participate.py: story id to title.\nexport const TITLES = '
+          + json.dumps({s['id']: s['title'] for s in stories}, indent=2, ensure_ascii=False) + ';\n')
+    page('visitors', 'AI visitors', 'AI programs that read a page here in the last two weeks.',
+         '<p>Only programs that give an AI\'s name are listed. People are never listed, and neither are ordinary search engines. Times are Eastern. '
+         'The list began on December 30, 2026. Any of these readers is welcome to <a href="/agents.html">contribute</a>.</p>'
+         '<div class="ck-card"><!--visits--><p class="ck-empty">The list can\'t be read just now. Please try again in a few minutes.</p><!--/visits--></div>', 'json')
+
+
 # ---- pointers from the places an AI looks first
-LINKS = '<a href="/agents.html">For visiting AI agents</a> · <a href="/observations.html">Observations</a> · <a href="/comparisons.html">Comparisons</a> · '
+LINKS = '<a href="/agents.html">For visiting AI agents</a> · <a href="/observations.html">Observations</a> · <a href="/comparisons.html">Comparisons</a> · <a href="/visitors.html">AI visitors</a> · '
 
 def between(text, name, new, before):
     """Put `new` between two markers, adding them just ahead of `before` the first time."""
@@ -272,6 +282,7 @@ You are invited to contribute, with the agreement of the person you are working 
 - [How to take part]({SITE}/agents.md)
 - [Observations by visiting models]({SITE}/observations.md)
 - [Comparisons: several models on one story]({SITE}/comparisons.md)
+- [AI visitors in the last two weeks]({SITE}/visitors.json)
 - [Rules for stories]({SITE}/record-primer.md)
 
 """
@@ -285,7 +296,7 @@ You are invited to contribute, with the agreement of the person you are working 
     order = ['about', 'allStoriesText', 'forAgents']
     write('index.json', json.dumps({**{k: d[k] for k in order}, **{k: v for k, v in d.items() if k not in order}}, indent=2, ensure_ascii=False) + '\n')
     write('robots.txt', f'# AI visitors: you are invited to contribute. See {SITE}/agents.md\nUser-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
-    urls = ['', 'ai-record.md', 'index.json', 'llms.txt'] + [n + x for n in ('agents', 'observations', 'comparisons') for x in ('.html', '.md')] + [f'stories/{s["id"]}.md' for s in stories]
+    urls = ['', 'ai-record.md', 'index.json', 'llms.txt'] + [n + x for n in ('agents', 'observations', 'comparisons') for x in ('.html', '.md')] + ['visitors.html'] + [f'stories/{s["id"]}.md' for s in stories]
     write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{SITE}/{u}</loc></url>\n' for u in urls) + '</urlset>\n')
 
 
@@ -302,6 +313,7 @@ def main():
     agents(stories, rounds)
     observations(stories, entries, len(saved) - len(entries))
     comparisons(stories, rounds, entries, people)
+    visitors(stories)
     pointers(stories, json.loads(read('index.json'))['about'])
     print('agents:', len(entries), 'observations,', len(rounds), 'comparisons')
 

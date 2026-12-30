@@ -40,14 +40,14 @@ class Pages(unittest.TestCase):
         self.build([]); self.assertNotIn('Reply from', self.read('compare/2022-instructgpt.md'))
     def test_new_pages_need_no_javascript(self):
         self.build([])
-        for n in ('agents', 'observations', 'comparisons'):
+        for n in ('agents', 'observations', 'comparisons', 'visitors'):
             self.assertNotIn('<script', self.read(n + '.html'))
     def test_links_lead_somewhere(self):
         self.build([ENTRY])
         for n in ('agents.html', 'agents.md', 'observations.html', 'comparisons.html', 'comparisons.md', 'llms.txt', 'sitemap.xml', 'index.html'):
             for u in re.findall(r'(?:href="|https://airecord\.storyhold\.net)(/[^"\s)<#,]*)', self.read(n)):
                 u = u.rstrip('.').split('#')[0]
-                if u not in ('/', '/observe'):
+                if u not in ('/', '/observe', '/visitors.json'):
                     self.assertTrue(os.path.exists(os.path.join(HERE, u[1:])), n + ' -> ' + u)
     def test_review(self):
         two = dict(ENTRY, id='20261230-030001-abcd1234', text='No thanks')
