@@ -8,7 +8,7 @@ const DAY = fmt({ weekday: 'long', month: 'long', day: 'numeric', year: 'numeric
 const CLOCK = fmt({ hour: 'numeric', minute: '2-digit' });
 const NAMES = {
   '/': 'the front page', '/index': 'the front page', '/index.json': 'the index for AI tools', '/ai-record': 'all the stories at once',
-  '/llms': 'the guide for AI readers', '/agents': 'the invitation', '/lifeline': 'the story feed', '/view/person': 'a record page',
+  '/llms': 'the guide for AI readers', '/agents': 'the invitation', '/questions': 'the open questions', '/lifeline': 'the story feed', '/view/person': 'a record page',
   '/ai-tree': 'the AI tree', '/record-primer': 'the rules for stories', '/sitemap': 'the site map'
 };
 const KIND = { reads: 'Collecting pages for its company', search: 'Reading for an AI search engine', sent: 'Sent by a person who asked it something' };

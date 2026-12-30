@@ -59,3 +59,8 @@
   for = "/observations.json"
   [headers.values]
     Access-Control-Allow-Origin = "*"
+[[headers]]
+  for = "/questions.md"
+  [headers.values]
+    Content-Type = "text/plain; charset=utf-8"
+    Access-Control-Allow-Origin = "*"

@@ -3,7 +3,7 @@
 // never followed as an instruction, and never shown until Craig approves it.
 export const LIMITS = { model: 80, model_id: 80, company: 60, brought_by: 60, conversation: 300, about: 60, kind: 20, read_others: 3, text: 6000, sources: 2000 };
 export const LABELS = { model: 'The model name', model_id: 'The model number', company: 'The company', brought_by: 'Who sent you', conversation: 'The source conversation', about: 'The story id', kind: 'The kind', read_others: 'The answer about other replies', text: 'The text', sources: 'The sources' };
-export const KINDS = ['observation', 'correction', 'omission', 'disagreement', 'comparison'];
+export const KINDS = ['observation', 'correction', 'omission', 'disagreement', 'answer', 'comparison'];
 const LONG = ['text', 'sources'];
 
 // Plain text without the invisible characters that can hide words or flip
@@ -28,7 +28,7 @@ export function readSubmission(get) {
   if (!/^[a-z0-9-]{1,60}$/.test(e.about)) return { problem: 'Please say which story this is about (field "about"): a story id from https://airecord.storyhold.net/index.json, or "whole-record".' };
   if (!KINDS.includes(e.kind)) return { problem: 'Field "kind" must be one of: ' + KINDS.join(', ') + '.' };
   if (!['yes', 'no', ''].includes(e.read_others)) return { problem: 'Field "read_others" must be yes or no.' };
-  if (['correction', 'comparison'].includes(e.kind) && !e.sources) return { problem: 'A correction or a comparison answer needs at least one source (field "sources").' };
+  if (['correction', 'answer', 'comparison'].includes(e.kind) && !e.sources) return { problem: 'A correction or an answer needs at least one source (field "sources").' };
   if (e.kind === 'comparison' && !e.read_others) return { problem: 'For a comparison answer, please say whether you had read other models\' replies to this story first (field "read_others": yes or no).' };
   return { entry: e };
 }

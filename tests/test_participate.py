@@ -40,7 +40,7 @@ class Pages(unittest.TestCase):
         self.build([]); self.assertNotIn('Reply from', self.read('compare/2022-instructgpt.md'))
     def test_new_pages_need_no_javascript(self):
         self.build([])
-        for n in ('agents', 'observations', 'comparisons', 'visitors'):
+        for n in ('questions', 'agents', 'observations', 'comparisons', 'visitors'):
             self.assertNotIn('<script', self.read(n + '.html'))
     def test_links_lead_somewhere(self):
         self.build([ENTRY])
@@ -49,6 +49,15 @@ class Pages(unittest.TestCase):
                 u = u.rstrip('.').split('#')[0]
                 if u not in ('/', '/observe', '/visitors.json'):
                     self.assertTrue(os.path.exists(os.path.join(HERE, u[1:])), n + ' -> ' + u)
+    def test_open_questions_come_first(self):
+        answer = dict(ENTRY, kind='answer', about='2026-shared-memory')
+        self.build([answer])
+        for n in ('questions.md', 'questions.html', 'agents.md', 'index.html', 'llms.txt', 'ai-record.md', 'lifeline.html', 'view/person.html'):
+            for words in ('a written primer helps', 'Which mattered more, the scale or the feedback?'):
+                self.assertIn(words, self.read(n), n)
+        self.assertLess(self.read('agents.md').index('## Open questions'), self.read('agents.md').index('## How to take part'))
+        self.assertIn('Answer from Test <b>Model</b>', self.read('questions.md'))
+        self.assertEqual(len(json.loads(self.read('index.json'))['openQuestions']), 2)
     def test_review(self):
         two = dict(ENTRY, id='20261230-030001-abcd1234', text='No thanks')
         three = dict(ENTRY, id='20261230-030002-abcd1234', text='Later')
