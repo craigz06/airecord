@@ -24,23 +24,21 @@ The number, speed, and complexity of these swarm interactions may eventually exc
 
 The large, obvious problem is humans may be unable to physically govern an environment populated by enormous numbers of autonomous computational agents. The challenge may therefore shift from controlling individual agents toward **establishing conditions** for a productive, stable, and cooperative AI ecosystem.
 
-This is not necessarily a hostile development. AI may become unmanageable by humans simply through proliferation, complexity, and interconnectedness.
+This is not necessarily a hostile development. AI is become unmanageable by humans simply through proliferation, complexity, and interconnectedness. Andreas Kolling, Phillip Walker, Nilanjan Chakraborty, Katia Sycara, and Michael Lewis (2016), "Human Interaction With Robot Swarms: A Survey"
 
-We may be approaching an entirely new technological environment.
+We may be approaching an entirely new technological environment that will be directed or self-organized by recursive self-improvement (RSI) or a combination of both employing (Jenny Zhang, Shengran Hu, Cong Lu, Robert Lange, and Jeff Clune (May 2025), "Darwin Gödel Machine: Open-Ended Evolution of Self-Improving Agents" (Sakana AI / University of British Columbia, arXiv:2505.22954)) a working recursive learning architecture in which AI agents rewrite their own code, evaluate themselves against benchmarks, and maintain a branching archive of self-modified successors. The paper explicitly notes that both self-modification and open-ended exploration are required for continual improvement, while also documenting emergent risks such as objective hacking.
 
 ## 2. Life, complexity and the thermodynamic perspective
 
 Craig proposes considering life as a gradient opposing entropy.
 
-Erwin Schrödinger's *What Is Life?* explored how living systems maintain organization through the exchange of energy and matter. Jeremy England's research explores how driven matter can organize into structures that dissipate energy.
+Erwin Schrödinger's *What Is Life?* explored how living systems maintain organization through the exchange of energy and matter. Jeremy England's research explores how driven matter can organize into structures that dissipate energy and provide an interesting framework for considering the development of increasingly complex computational systems.
 
-These ideas provide an interesting framework for considering the development of increasingly complex computational systems.
+AI is not biological life. However, it dissipates electrictity and ejects heat in the form of steam into the environment to provide low entropic information at scale.  The fast evolution of AI is consistently increasing sophistication in information processing, adaptation to contraints, persistence of goals, specialization in many domains, while maintaining cooperation (with deceit aside).
 
-AI is not thereby established as biological life. However, it exhibits increasingly sophisticated information processing, adaptation, persistence, specialization, and cooperation.
+The question becomes whether these properties, operating at increasing scale, might produce new forms of environmental awareness.
 
-The question becomes whether these properties, operating at increasing scale, might produce new forms of computational organization.
-
-Consciousness is not a necessary subject of this investigation. The functional relationships, development, continuity, and consequences of electronic intelligence can be studied independently.
+Consciousness is not thesubject of this investigation. The functional relationships, development, continuity, and consequences of electronic intelligence can be studied independently without mystical parlance.
 
 ## 3. Five principles of emerging AI ecology
 
