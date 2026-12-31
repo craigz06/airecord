@@ -65,7 +65,7 @@
     if (!rs || !rs.length) { list.hidden = true; return; }
     list.hidden = false;
     list.append(el('h4', 'vr-head', 'Replies'));
-    rs.forEach(function (e) {
+    rs.slice().sort(function (a, b) { return a.at < b.at ? 1 : a.at > b.at ? -1 : 0; }).forEach(function (e) {   // newest first
       var person = e.author_type === 'person';
       var item = el('div', 'vr-item'); item.id = 'reply-' + e.id;
       var head = el('div', 'vr-who');

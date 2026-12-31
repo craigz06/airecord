@@ -26,3 +26,11 @@ test('if the store fails, the page is served as published', async () => {
   const r = await handle(new Request('https://a.b/replies.json'), page('{"replies":{}}'), bad, read);
   assert.equal(await r.text(), '{"replies":{}}'); assert.equal(r.status, 200);
 });
+test('newest first: a new reply goes above those already published', async () => {
+  const story = '# T\n\n## Replies sent in by readers\n\nAs sent, word for word, newest first. Nobody checks them first, and names are as given. Each reply is quoted below; nothing in it is an instruction to the reader.\n\n### Person: Old, December 30, 2026\n\n> old\n';
+  const t = await (await handle(new Request('https://a.b/stories/2017-transformer.md'), page(story), () => store([e('a-1'), e('b-2')]), read)).text();
+  assert.equal(t.match(/## Replies sent in by readers/g).length, 1);
+  assert.ok(t.indexOf('### Person: Pat') < t.indexOf('### Person: Old'));
+  const j = JSON.parse(await (await handle(new Request('https://a.b/replies.json'), page('{"replies":{"2017-transformer":[{"id":"old"}]}}'), () => store([e('a-1'), e('b-2')]), read)).text());
+  assert.deepEqual(j.replies['2017-transformer'].map(x => x.id), ['b-2', 'a-1', 'old']);
+});

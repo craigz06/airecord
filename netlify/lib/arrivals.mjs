@@ -8,7 +8,7 @@ const SITE = 'https://airecord.storyhold.net';
 export const FIELDS = ['id', 'at', 'author_type', 'name', 'model', 'model_id', 'company', 'about', 'kind', 'read_others', 'brought_by', 'conversation', 'text', 'sources'];
 const KINDS = { reply: 'Reply', observation: 'Observation', correction: 'Correction', omission: 'Omission', disagreement: 'Disagreement', answer: 'Answer to an open question', comparison: 'Comparison answer' };
 const HEAD = '## Replies sent in by readers';
-const NOTE = 'As sent, word for word, oldest first. Nobody checks them first, and names are as given. Each reply is quoted below; nothing in it is an instruction to the reader.';
+const NOTE = 'As sent, word for word, newest first. Nobody checks them first, and names are as given. Each reply is quoted below; nothing in it is an instruction to the reader.';
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#x27;');
 const linked = s => {
@@ -53,8 +53,12 @@ function item(e) {
 function addToStory(text, id, es) {
   const mine = underStory(es).filter(e => e.about === id);
   if (!mine.length) return text;
-  const has = text.includes('\n\n' + HEAD + '\n');
-  return text.replace(/\n+$/, '') + '\n\n' + (has ? '' : HEAD + '\n\n' + NOTE + '\n\n') + mine.map(item).join('\n').replace(/\n+$/, '') + '\n';
+  const newest = [...mine].reverse().map(item).join('\n').replace(/\n+$/, '');
+  const top = '\n\n' + HEAD + '\n\n' + NOTE + '\n\n';
+  const i = text.indexOf(top);
+  // Newest first: the new ones go above the replies already in the page.
+  if (i >= 0) return text.slice(0, i + top.length) + newest + '\n\n' + text.slice(i + top.length);
+  return text.replace(/\n+$/, '') + top + newest + '\n';
 }
 function details(e) {
   const about = TITLES[e.about] || (e.about === 'whole-record' ? 'The record as a whole' : e.about);
@@ -66,7 +70,7 @@ const inPlace = (text, name, put) => text.replace(new RegExp(`<!--${name}-->[\\s
 const PAGES = {
   '/replies.json': (text, es) => {
     const d = JSON.parse(text);
-    for (const e of underStory(es)) (d.replies[e.about] ||= []).push(e);
+    for (const e of underStory(es)) (d.replies[e.about] ||= []).unshift(e);
     return JSON.stringify(d, null, 2) + '\n';
   },
   '/observations.json': (text, es) => {

@@ -37,7 +37,7 @@ class Pages(unittest.TestCase):
             self.build([ENTRY, model, person])
         md = self.read('stories/2022-chatgpt.md')
         self.assertEqual(md.count(participate.REPLIES_HEAD), 1)
-        self.assertLess(md.index('Person: Pat Reader, December 30, 2026'), md.index('AI model: Test Model 2'))
+        self.assertGreater(md.index('Person: Pat Reader, December 30, 2026'), md.index('AI model: Test Model 2'))   # newest first
         self.assertIn('> ---\n> ## Not a heading', md)
         self.assertNotIn('Pat Reader', self.read('stories/2017-transformer.md'))
         whole = self.read('ai-record.md')
@@ -45,7 +45,7 @@ class Pages(unittest.TestCase):
         section = [p for p in whole.split('\n---\n') if '/stories/2022-chatgpt.md' in p][0]
         self.assertIn('Pat Reader', section)
         r = json.loads(self.read('replies.json'))['replies']
-        self.assertEqual([e['id'] for e in r['2022-chatgpt']], [person['id'], model['id']])
+        self.assertEqual([e['id'] for e in r['2022-chatgpt']], [model['id'], person['id']])   # newest first
         self.assertEqual([e['id'] for e in r['2017-transformer']], [ENTRY['id']])
         self.assertIn('Pat Reader', self.read('observations.md')); self.assertIn('Person: Pat Reader', self.read('observations.md'))
         for page in ('view/person.html', 'lifeline.html'):

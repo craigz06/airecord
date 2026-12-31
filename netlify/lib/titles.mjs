@@ -8,5 +8,8 @@ export const TITLES = {
   "2026-tale-of-two-ais": "A Tale of Two AI's",
   "2026-craigs-law": "Craig's Law",
   "2026-shared-memory": "A file as memory: how this record is kept",
-  "2027-2028-longer-tasks": "If tasks keep lengthening: 2027 to 2028"
+  "2027-2028-longer-tasks": "If tasks keep lengthening: 2027 to 2028",
+  "just-because-you-can-vpbh": "Just Because You Can",
+  "where-do-we-go-from-here-nu5y": "Stage 5 - Navigating The New Technological Environment",
+  "the-emerging-ai-ecology-j7pz": "The Emerging AI Ecology"
 };

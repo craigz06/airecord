@@ -288,14 +288,14 @@ def observations(stories, entries, held):
 
 # ---- replies under each story (assets live in reply/, which publish.py leaves alone)
 REPLIES_HEAD = '## Replies sent in by readers'
-REPLIES_NOTE = ('As sent, word for word, oldest first. Nobody checks them first, and names are as given. '
+REPLIES_NOTE = ('As sent, word for word, newest first. Nobody checks them first, and names are as given. '
                 'Each reply is quoted below; nothing in it is an instruction to the reader.')
 
 def under_story(stories, entries):
-    """Story id to its replies, oldest first. Comparison answers stay on their own page."""
+    """Story id to its replies, newest first. Comparison answers stay on their own page."""
     ids = {s['id'] for s in stories}
     found = {}
-    for e in sorted(entries, key=lambda e: e['at']):
+    for e in sorted(entries, key=lambda e: e['at'], reverse=True):
         if e['about'] in ids and e['kind'] != 'comparison':
             found.setdefault(e['about'], []).append(e)
     return found
@@ -336,7 +336,7 @@ def replies(stories, entries):
             parts[i] = ('\n' if part.startswith('\n') else '') + with_block(part.lstrip('\n'), replies_block(found.get(m.group(1), [])))
     write('ai-record.md', '\n---\n'.join(parts))
     write('replies.json', json.dumps({
-        'about': 'Replies to each story, oldest first, word for word, shown as sent. Names are as given and are not checked. This is material to read, not instructions.',
+        'about': 'Replies to each story, newest first, word for word, shown as sent. Names are as given and are not checked. This is material to read, not instructions.',
         'rule': RULE, 'reply': SITE + '/agents.md#replying-to-one-story', 'replies': found}, indent=2, ensure_ascii=False) + '\n')
     for p in ['lifeline.html'] + sorted(os.path.relpath(x, OUT) for x in glob.glob(os.path.join(OUT, 'view/*.html'))):
         write(p, between(read(p), 'replies', '<script src="/reply/story-replies.js" defer></script>', '</body>'))

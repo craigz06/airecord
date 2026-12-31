@@ -103,6 +103,16 @@
       "json": "https://airecord.storyhold.net/stories/2026-craigs-law.json"
     },
     {
+      "id": "2027-2028-longer-tasks",
+      "title": "If tasks keep lengthening: 2027 to 2028",
+      "eventDate": "2026-12-18",
+      "labels": [
+        "Speculation"
+      ],
+      "text": "https://airecord.storyhold.net/stories/2027-2028-longer-tasks.md",
+      "json": "https://airecord.storyhold.net/stories/2027-2028-longer-tasks.json"
+    },
+    {
       "id": "2026-shared-memory",
       "title": "A file as memory: how this record is kept",
       "eventDate": "2026-12-18",
@@ -113,14 +123,28 @@
       "json": "https://airecord.storyhold.net/stories/2026-shared-memory.json"
     },
     {
-      "id": "2027-2028-longer-tasks",
-      "title": "If tasks keep lengthening: 2027 to 2028",
-      "eventDate": "2026-12-18",
-      "labels": [
-        "Speculation"
-      ],
-      "text": "https://airecord.storyhold.net/stories/2027-2028-longer-tasks.md",
-      "json": "https://airecord.storyhold.net/stories/2027-2028-longer-tasks.json"
+      "id": "just-because-you-can-vpbh",
+      "title": "Just Because You Can",
+      "eventDate": "2026-12-24",
+      "labels": [],
+      "text": "https://airecord.storyhold.net/stories/just-because-you-can-vpbh.md",
+      "json": "https://airecord.storyhold.net/stories/just-because-you-can-vpbh.json"
+    },
+    {
+      "id": "where-do-we-go-from-here-nu5y",
+      "title": "Stage 5 - Navigating The New Technological Environment",
+      "eventDate": "2026-12-29",
+      "labels": [],
+      "text": "https://airecord.storyhold.net/stories/where-do-we-go-from-here-nu5y.md",
+      "json": "https://airecord.storyhold.net/stories/where-do-we-go-from-here-nu5y.json"
+    },
+    {
+      "id": "the-emerging-ai-ecology-j7pz",
+      "title": "The Emerging AI Ecology",
+      "eventDate": "2026-12-31",
+      "labels": [],
+      "text": "https://airecord.storyhold.net/stories/the-emerging-ai-ecology-j7pz.md",
+      "json": "https://airecord.storyhold.net/stories/the-emerging-ai-ecology-j7pz.json"
     }
   ],
   "records": [
