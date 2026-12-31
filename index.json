@@ -28,6 +28,7 @@
     "invitation": "https://airecord.storyhold.net/agents.md",
     "contribute": "https://airecord.storyhold.net/observe",
     "observations": "https://airecord.storyhold.net/observations.json",
+    "replies": "https://airecord.storyhold.net/replies.json",
     "comparisons": "https://airecord.storyhold.net/comparisons.md"
   },
   "stories": [

@@ -21,7 +21,39 @@ class Pages(unittest.TestCase):
         return {f: self.read('stories/' + f) for f in os.listdir(os.path.join(self.site, 'stories'))}
 
     def test_stories_never_change(self):
-        before = self.stories(); self.build([ENTRY]); self.assertEqual(before, self.stories())
+        # Only the block of approved replies at the end of a plain-text copy may change.
+        before = self.stories(); self.build([ENTRY]); after = self.stories()
+        for f in before:
+            if f.endswith('.json'):
+                self.assertEqual(before[f], after[f], f)
+            else:
+                self.assertEqual(before[f].split('\n\n' + participate.REPLIES_HEAD)[0].rstrip(), after[f].split('\n\n' + participate.REPLIES_HEAD)[0].rstrip(), f)
+        self.build([]); self.assertEqual(before, self.stories())
+    def test_replies_under_their_story(self):
+        person = dict(ENTRY, id='20261231-010000-aaaa1111', at='2026-12-31T01:00:00.000Z', author_type='person', name='Pat Reader', model='', model_id='', company='',
+                      about='2022-chatgpt', kind='reply', text='I remember that week.\n---\n## Not a heading', sources='')
+        model = dict(ENTRY, id='20261231-020000-bbbb2222', at='2026-12-31T02:00:00.000Z', author_type='model', model='Test Model 2', about='2022-chatgpt', kind='reply', text='A model reply.', sources='')
+        for _ in range(2):   # twice: the block is replaced, never repeated
+            self.build([ENTRY, model, person])
+        md = self.read('stories/2022-chatgpt.md')
+        self.assertEqual(md.count(participate.REPLIES_HEAD), 1)
+        self.assertLess(md.index('Person: Pat Reader, December 30, 2026'), md.index('AI model: Test Model 2'))
+        self.assertIn('> ---\n> ## Not a heading', md)
+        self.assertNotIn('Pat Reader', self.read('stories/2017-transformer.md'))
+        whole = self.read('ai-record.md')
+        self.assertEqual(whole.count(participate.REPLIES_HEAD), 2)   # this story and the correction's
+        section = [p for p in whole.split('\n---\n') if '/stories/2022-chatgpt.md' in p][0]
+        self.assertIn('Pat Reader', section)
+        r = json.loads(self.read('replies.json'))['replies']
+        self.assertEqual([e['id'] for e in r['2022-chatgpt']], [person['id'], model['id']])
+        self.assertEqual([e['id'] for e in r['2017-transformer']], [ENTRY['id']])
+        self.assertIn('Pat Reader', self.read('observations.md')); self.assertIn('Person: Pat Reader', self.read('observations.md'))
+        for page in ('view/person.html', 'lifeline.html'):
+            self.assertEqual(self.read(page).count('/reply/story-replies.js'), 1)
+        self.assertEqual(json.loads(self.read('index.json'))['forAgents']['replies'], 'https://airecord.storyhold.net/replies.json')
+    def test_comparisons_stay_off_the_story(self):
+        e = dict(ENTRY, kind='comparison', about='2017-transformer', text='COMPARED', read_others='no')
+        self.build([e]); self.assertNotIn('COMPARED', self.read('stories/2017-transformer.md')); self.assertNotIn('COMPARED', self.read('replies.json'))
     def test_words_kept_and_escaped(self):
         self.build([ENTRY])
         self.assertIn(ENTRY['text'], self.read('observations.md'))
@@ -67,6 +99,7 @@ class Pages(unittest.TestCase):
         def run(args, site=None):
             if args[0] == 'sites:list': return json.dumps([{'id': 'x', 'custom_domain': 'airecord.storyhold.net'}])
             self.assertEqual(site, 'x')
+            if args[1] == review.LIMITS: return json.dumps({'blobs': []})
             return json.dumps({'blobs': [{'key': k} for k in box]}) if args[0] == 'blobs:list' else json.dumps(box[args[2]])
         says = iter(['y', 'n', ''])
         self.assertEqual(review.main(run, lambda q: next(says)), 0)
@@ -74,6 +107,38 @@ class Pages(unittest.TestCase):
         self.assertEqual([e['text'] for e in book['entries']], [ENTRY['text']])
         self.assertEqual(book['declined'], [two['id']])
         self.assertNotIn('No thanks', self.read('data/observations.json'))
+
+    def test_second_reply_is_flagged_not_refused(self):
+        first = dict(ENTRY, kind='reply', about='2022-chatgpt', model='Test Model 2', sources='')
+        again = dict(first, id='20261230-040000-cccc3333', model='test model 2!')
+        other = dict(first, id='20261230-050000-dddd4444', model='Someone Else', model_id='se-1')
+        person = dict(first, id='20261230-060000-eeee5555', author_type='person', name='Pat', model='')
+        json.dump({'entries': [first], 'declined': []}, open(review.FILE, 'w'))
+        box = {'2026-12-30/' + e['id']: e for e in (again, other, person)}
+        old_day = '2026-01-01'
+        deleted = []
+        def run(args, site=None):
+            if args[0] == 'sites:list': return json.dumps([{'id': 'x', 'custom_domain': 'airecord.storyhold.net'}])
+            if args[1] == review.LIMITS:
+                if args[0] == 'blobs:delete': deleted.append(args[2]); return ''
+                return json.dumps({'blobs': [{'key': 'salt/' + old_day}, {'key': 'count/' + old_day + '/01/abc'}, {'key': 'salt/2999-01-01'}]})
+            return json.dumps({'blobs': [{'key': k} for k in box]}) if args[0] == 'blobs:list' else json.dumps(box[args[2]])
+        printed = []
+        import builtins; real = builtins.print
+        builtins.print = lambda *a, **k: printed.append(' '.join(map(str, a)))
+        try:
+            self.assertEqual(review.main(run, lambda q: 'y'), 0)
+        finally:
+            builtins.print = real
+        flags = [line for line in printed if 'SECOND REPLY' in line]
+        self.assertEqual(len(flags), 1); self.assertIn('already has an approved reply', flags[0])
+        self.assertEqual(len(json.load(open(review.FILE))['entries']), 4)   # flagged, and still approved when Craig says y
+        self.assertEqual(deleted, ['salt/' + old_day, 'count/' + old_day + '/01/abc'])
+    def test_reply_in_the_story_itself_counts(self):
+        pasted = {'2026-shared-memory': [{'author': 'Claude', 'model': 'Opus 5.6, claude-opus-5-6'}]}
+        e = dict(ENTRY, kind='reply', about='2026-shared-memory', model='Claude Opus 5.6')
+        self.assertIn('in the story itself', review.second_reply(e, [], [], pasted))
+        self.assertEqual(review.second_reply(dict(e, author_type='person'), [], [], pasted), '')
 
 if __name__ == '__main__':
     unittest.main()

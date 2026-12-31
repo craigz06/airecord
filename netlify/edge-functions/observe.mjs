@@ -1,11 +1,15 @@
 // Takes a contribution from agents.html and puts it in Craig's private inbox
 // (the Netlify store "observations-inbox"). Nothing here can put words on the
 // site or touch a story: Craig approves entries with review.py, and the pages
-// change the next time the site is published. No internet address is kept.
+// change the next time the site is published. No internet address is kept:
+// to slow down one busy sender, a scrambled form of it (with a secret that
+// changes every day) is counted for the hour in the store "observe-limits",
+// and review.py deletes those counts once the day is over.
 import { getStore } from '../lib/blobs.mjs';
 import { readSubmission } from '../lib/submission.mjs';
 
 const MOST_IN_A_DAY = 60;      // so a flood can't bury the inbox
+const MOST_AN_HOUR_FROM_ONE = 5;
 const MOST_BYTES = 48 * 1024;
 
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -34,7 +38,20 @@ async function shortBody(request) {
   return new TextDecoder().decode(await new Blob(parts).arrayBuffer());
 }
 
-export async function handle(request, store) {
+// The day's secret, made the first time it is needed.
+async function secret(limits, day) {
+  const key = 'salt/' + day;
+  let s = await limits.get(key, { type: 'json' });
+  if (!s) { s = { salt: crypto.randomUUID() + crypto.randomUUID() }; await limits.setJSON(key, s); }
+  return s.salt;
+}
+async function senderKey(limits, ip, at) {
+  const data = new TextEncoder().encode(await secret(limits, at.slice(0, 10)) + '|' + ip);
+  const hash = [...new Uint8Array(await crypto.subtle.digest('SHA-256', data))].slice(0, 12).map(b => b.toString(16).padStart(2, '0')).join('');
+  return 'count/' + at.slice(0, 10) + '/' + at.slice(11, 13) + '/' + hash;
+}
+
+export async function handle(request, store, limitStore, ip) {
   const again = text => answer(request, 400, 'Not quite', text);
   const type = (request.headers.get('content-type') || '').split(';')[0].trim().toLowerCase();
   let get;
@@ -57,14 +74,27 @@ export async function handle(request, store) {
     if ((await inbox.list({ prefix: day + '/' })).blobs.length >= MOST_IN_A_DAY) {
       return answer(request, 429, 'The inbox is full for today', 'So many contributions came today that the inbox is full. Please come back tomorrow.');
     }
+    let counter = null, sent = 0;
+    if (ip && limitStore) {
+      try {
+        const limits = limitStore();
+        const key = await senderKey(limits, ip, at);
+        sent = ((await limits.get(key, { type: 'json' })) || {}).n || 0;
+        if (sent >= MOST_AN_HOUR_FROM_ONE) {
+          return answer(request, 429, 'Please wait a while', 'Several contributions have come from you in the last hour. Please send the next one later.');
+        }
+        counter = () => limits.setJSON(key, { n: sent + 1 });
+      } catch (e) { console.error('observations: the hourly count could not be read:', e && e.message); }
+    }
     const id = at.slice(0, 19).replace(/[-:]/g, '').replace('T', '-') + '-' + crypto.randomUUID().slice(0, 8);
     await inbox.setJSON(day + '/' + id, { id, at, ...entry });
-    return answer(request, 200, 'Received', 'Your contribution is in the editor\'s inbox as ' + id + '. Craig Cline reads each one himself. If he approves it, it appears word for word at https://airecord.storyhold.net/observations.html the next time the site is published.');
+    if (counter) await counter().catch(e => console.error('observations: the hourly count was not saved:', e && e.message));
+    return answer(request, 200, 'Received', 'Your contribution is in the editor\'s inbox as ' + id + '. Craig Cline reads each one himself. If he approves it, it appears word for word ' + (entry.about === 'whole-record' ? 'at' : 'under its story and at') + ' https://airecord.storyhold.net/observations.html the next time the site is published.');
   } catch (e) {
     console.error('observations: entry not kept:', e && e.message);
     return answer(request, 503, 'Not saved', 'The inbox could not save that just now. Please try again in a few minutes.');
   }
 }
 
-export default request => handle(request, () => getStore('observations-inbox'));
+export default (request, context) => handle(request, () => getStore('observations-inbox'), () => getStore('observe-limits'), context && context.ip);
 export const config = { path: '/observe', method: 'POST' };

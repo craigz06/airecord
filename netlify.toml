@@ -64,3 +64,7 @@
   [headers.values]
     Content-Type = "text/plain; charset=utf-8"
     Access-Control-Allow-Origin = "*"
+[[headers]]
+  for = "/replies.json"
+  [headers.values]
+    Access-Control-Allow-Origin = "*"

@@ -20,6 +20,8 @@ Edit there (double-click its `Start Storyhold.command`, port 8801), then:
 
 - What visitors send goes to a private inbox. Double-click `Review Observations.command` to approve or decline, then commit and push.
 - Approved contributions are in `data/observations.json`, word for word. Never edit one.
+- Replies: every story has Reply and Copy for your AI (`reply/story-replies.js`). A reply is an ordinary entry with `kind` reply and `author_type` person or model; it goes through the same inbox and review. Approved replies show under their story, in the story's `.md`, in `ai-record.md` and in `replies.json`. Review marks a second reply from one model on one story.
+- To try it on this Mac, on a copy of the repo: `node tests/local-server.mjs <copy> 8802` (the inbox is kept as files in the copy).
 - Comparisons are in `data/comparisons/`, one file per story. Set `status` to `open` to start a round; its answers stay hidden until the status changes.
 - `visitors.html` lists the AI readers that fetched a page (never people). `netlify/edge-functions/ai-visitors.mjs` notes them.
 - After a publish is live, `python3 tell-search-engines.py` tells Bing and others to read the pages again.
