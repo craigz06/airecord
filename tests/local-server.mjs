@@ -6,6 +6,8 @@ import http from 'node:http';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { handle } from '../netlify/edge-functions/observe.mjs';
+import { handle as show, config } from '../netlify/edge-functions/arrivals.mjs';
+import { arrivals } from '../netlify/lib/arrivals.mjs';
 
 const root = path.resolve(process.argv[2] || '.');
 const port = Number(process.argv[3]) || 8802;
@@ -42,6 +44,11 @@ http.createServer(async (req, res) => {
   let file = path.join(root, decodeURIComponent(url.pathname));
   if (!file.startsWith(root)) { res.writeHead(403); res.end(); return; }
   try { if ((await fs.stat(file)).isDirectory()) file = path.join(file, 'index.html'); const body = await fs.readFile(file);
-    res.writeHead(200, { 'content-type': TYPES[path.extname(file).toLowerCase()] || 'application/octet-stream', 'cache-control': 'no-store' }); res.end(body);
+    const type = TYPES[path.extname(file).toLowerCase()] || 'application/octet-stream';
+    if (config.path.includes(url.pathname) || /^\/stories\/.*\.md$/.test(url.pathname)) {   // new replies written in, as on the live site
+      const r = await show(new Request(url), async () => new Response(body, { headers: { 'content-type': type } }), inbox, open => arrivals(open()));
+      res.writeHead(200, { 'content-type': type, 'cache-control': 'no-store' }); res.end(Buffer.from(await r.arrayBuffer())); return;
+    }
+    res.writeHead(200, { 'content-type': type, 'cache-control': 'no-store' }); res.end(body);
   } catch { res.writeHead(404, { 'content-type': 'text/plain' }); res.end('Not found'); }
 }).listen(port, () => console.log('AI Record copy at http://localhost:' + port + '/ from ' + root));

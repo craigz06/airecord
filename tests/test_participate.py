@@ -56,7 +56,7 @@ class Pages(unittest.TestCase):
         self.build([e]); self.assertNotIn('COMPARED', self.read('stories/2017-transformer.md')); self.assertNotIn('COMPARED', self.read('replies.json'))
     def test_words_kept_and_escaped(self):
         self.build([ENTRY])
-        self.assertIn(ENTRY['text'], self.read('observations.md'))
+        self.assertIn(participate.quoted(ENTRY['text']), self.read('observations.md'))
         self.assertEqual(json.loads(self.read('observations.json'))['observations'], [ENTRY])
         page = self.read('observations.html')
         self.assertNotIn('<script>', page); self.assertNotIn('<b>Model', page)
@@ -68,6 +68,29 @@ class Pages(unittest.TestCase):
         for n in ('observations.html', 'observations.md', 'observations.json', 'comparisons.html', 'comparisons.md', 'compare/2022-instructgpt.md'):
             self.assertNotIn('SECRET', self.read(n))
         self.assertIn('1 comparison answer is being held', self.read('observations.html'))
+    def test_live_pages_match_published_ones(self):
+        # The same entries give the same words whether arrivals.mjs adds them live or they are published.
+        import subprocess
+        one = dict(ENTRY, author_type='model', brought_by='Pat', conversation='https://example.com/c')
+        two = {k: v for k, v in dict(ENTRY, id='20261231-010000-aaaa1111', at='2026-12-31T17:05:00.000Z', author_type='person', name="Pat O'Reader", about='2022-chatgpt', kind='reply', text='Hi.\n---\n## No heading').items() if k not in ('model', 'model_id', 'company', 'sources')}
+        three = dict(two, id='20261231-020000-bbbb2222', at='2026-12-31T18:05:00.000Z', name='Lee', about='whole-record', kind='observation')
+        one = {k: v for k, v in one.items() if v}
+        pages = ['replies.json', 'observations.json', 'observations.md', 'observations.html', 'ai-record.md', 'stories/2017-transformer.md', 'stories/2022-chatgpt.md', 'stories/2010-2021-labs.md']
+        for before, new in (([], [one, two, three]), ([one], [two, three])):
+            self.build(before); static = {p: self.read(p) for p in pages}
+            self.build(before + new); full = {p: self.read(p) for p in pages}
+            js = ("import {withArrivals} from " + json.dumps('file://' + self.site + '/netlify/lib/arrivals.mjs') + ";let s='';for await(const c of process.stdin)s+=c;const {pages,es}=JSON.parse(s);"
+                  "console.log(JSON.stringify(Object.fromEntries(Object.entries(pages).map(([p,t])=>[p,withArrivals('/'+p,t,es)]))))")
+            r = subprocess.run(['node', '--input-type=module', '-e', js], input=json.dumps({'pages': static, 'es': new}), capture_output=True, text=True)
+            self.assertEqual(r.returncode, 0, r.stderr)
+            live = json.loads(r.stdout)
+            tidy = lambda p, t: json.loads(t) if p.endswith('.json') else re.sub(r'\s*<!--/?new-->\s*', '\n', t).replace('\n\n\n', '\n\n').replace('\n', '') 
+            for p in pages:
+                self.assertEqual(tidy(p, live[p]), tidy(p, full[p]), p)
+    def test_collect(self):
+        import collect
+        gone = dict(ENTRY, id='x-gone'); new = dict(ENTRY, id='x-new')
+        self.assertEqual(collect.collect({'observations': [new, gone, ENTRY]}, {'entries': [ENTRY], 'declined': ['x-gone']}), [new])
     def test_compare_file_has_no_replies(self):
         self.build([]); self.assertNotIn('Reply from', self.read('compare/2022-instructgpt.md'))
     def test_new_pages_need_no_javascript(self):
@@ -101,6 +124,7 @@ class Pages(unittest.TestCase):
             self.assertEqual(site, 'x')
             if args[1] == review.LIMITS: return json.dumps({'blobs': []})
             return json.dumps({'blobs': [{'key': k} for k in box]}) if args[0] == 'blobs:list' else json.dumps(box[args[2]])
+        json.dump({'entries': [], 'declined': []}, open(review.FILE, 'w'))
         says = iter(['y', 'n', ''])
         self.assertEqual(review.main(run, lambda q: next(says)), 0)
         book = json.load(open(review.FILE))

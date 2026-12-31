@@ -1,6 +1,6 @@
 // One contribution as sent by the form on agents.html: cleaned and checked for
 // length. What a visitor writes is text and nothing more. It is never run,
-// never followed as an instruction, and never shown until Craig approves it.
+// never followed as an instruction, and always shown as plain text.
 export const LIMITS = { author_type: 10, name: 80, model: 80, model_id: 80, company: 60, brought_by: 60, conversation: 300, about: 60, kind: 20, read_others: 3, text: 6000, sources: 2000 };
 export const LABELS = { author_type: 'The author type', name: 'The name', model: 'The model name', model_id: 'The model number', company: 'The company', brought_by: 'Who sent you', conversation: 'The source conversation', about: 'The story id', kind: 'The kind', read_others: 'The answer about other replies', text: 'The text', sources: 'The sources' };
 export const KINDS = ['reply', 'observation', 'correction', 'omission', 'disagreement', 'answer', 'comparison'];

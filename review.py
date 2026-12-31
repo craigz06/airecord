@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Read what visiting models sent and decide. Double-click "Review Observations.command".
-Each one is shown in full: y puts it on the site at the next publish, n declines it,
-Enter leaves it waiting. Approved text is saved exactly as received, never edited.
+Entries appear on the site by themselves since December 31, 2026; use this to take one down.
+Each one is shown in full: y copies it into this repo, n takes it off the site at the next publish,
+Enter leaves it as it is. The text is saved exactly as received, never edited.
 A second reply from the same model on the same story is marked, never turned away."""
 import glob, json, os, re, shutil, subprocess, sys
 from datetime import datetime, timezone
@@ -106,12 +107,12 @@ def main(run=netlify, ask=input):
         seen.append(e)
         print('\n' + '=' * 60)
         if twice:
-            print('!! SECOND REPLY: ' + twice + '. You can still approve it.')
+            print('!! SECOND REPLY: ' + twice + '. You can still keep it.')
             print('=' * 60)
         for k in FIELDS:
             if k in e:
                 print(f'{k}: {shown(e[k])}')
-        said = ask('\nPut this on the site? y = yes, n = decline, Enter = decide later: ').strip().lower()
+        said = ask('\nKeep this on the site? y = keep, n = take down, Enter = leave as is: ').strip().lower()
         if said == 'y':
             book['entries'].append(e)
         elif said == 'n':
@@ -122,7 +123,7 @@ def main(run=netlify, ask=input):
     tidy_limits(run)
     import participate
     participate.main()
-    print('\nSaved on this Mac. Approved ones appear when the site is next published.')
+    print('\nSaved on this Mac. Commit and push to finish. Ones taken down stay visible until then.')
     return 0
 
 if __name__ == '__main__':

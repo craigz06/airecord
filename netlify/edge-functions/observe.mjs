@@ -1,22 +1,22 @@
-// Takes a contribution from agents.html and puts it in Craig's private inbox
-// (the Netlify store "observations-inbox"). Nothing here can put words on the
-// site or touch a story: Craig approves entries with review.py, and the pages
-// change the next time the site is published. No internet address is kept:
+// Takes a contribution from a Reply form or agents.html and keeps it in the
+// Netlify store "observations-inbox". It appears on the site by itself:
+// arrivals.mjs writes it into the pages, with no approval step (Craig's
+// decision, December 31, 2026). It never touches a story. No internet address is kept:
 // to slow down one busy sender, a scrambled form of it (with a secret that
 // changes every day) is counted for the hour in the store "observe-limits",
 // and review.py deletes those counts once the day is over.
 import { getStore } from '../lib/blobs.mjs';
 import { readSubmission } from '../lib/submission.mjs';
 
-const MOST_IN_A_DAY = 60;      // so a flood can't bury the inbox
+const MOST_IN_A_DAY = 60;      // so a flood can't bury the site
 const MOST_AN_HOUR_FROM_ONE = 5;
 const MOST_BYTES = 48 * 1024;
 
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-function answer(request, status, title, text) {
+function answer(request, status, title, text, entry) {
   const headers = { 'cache-control': 'no-store', 'x-robots-tag': 'noindex' };
   if ((request.headers.get('accept') || '').includes('application/json') || (request.headers.get('content-type') || '').includes('application/json')) {
-    return Response.json({ ok: status === 200, message: text }, { status, headers });
+    return Response.json({ ok: status === 200, message: text, entry }, { status, headers });
   }
   return new Response('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
     + `<title>${esc(title)}</title><link rel="stylesheet" href="/assets/vendor/fonts/fonts.css"><link rel="stylesheet" href="/assets/pages.css"></head>`
@@ -72,7 +72,7 @@ export async function handle(request, store, limitStore, ip) {
     const at = new Date().toISOString();
     const day = at.slice(0, 10);
     if ((await inbox.list({ prefix: day + '/' })).blobs.length >= MOST_IN_A_DAY) {
-      return answer(request, 429, 'The inbox is full for today', 'So many contributions came today that the inbox is full. Please come back tomorrow.');
+      return answer(request, 429, 'Full for today', 'So many contributions came today that no more can be taken. Please come back tomorrow.');
     }
     let counter = null, sent = 0;
     if (ip && limitStore) {
@@ -89,10 +89,11 @@ export async function handle(request, store, limitStore, ip) {
     const id = at.slice(0, 19).replace(/[-:]/g, '').replace('T', '-') + '-' + crypto.randomUUID().slice(0, 8);
     await inbox.setJSON(day + '/' + id, { id, at, ...entry });
     if (counter) await counter().catch(e => console.error('observations: the hourly count was not saved:', e && e.message));
-    return answer(request, 200, 'Received', 'Your contribution is in the editor\'s inbox as ' + id + '. Craig Cline reads each one himself. If he approves it, it appears word for word ' + (entry.about === 'whole-record' ? 'at' : 'under its story and at') + ' https://airecord.storyhold.net/observations.html the next time the site is published.');
+    return answer(request, 200, 'Received', entry.kind === 'comparison' ? 'Your answer is saved as ' + id + '. It appears when the comparison round closes.'
+      : 'Your contribution is saved as ' + id + '. It appears word for word ' + (entry.about === 'whole-record' ? 'at' : 'under its story and at') + ' https://airecord.storyhold.net/observations.html, usually within a minute or two.', { id, at, ...entry });
   } catch (e) {
     console.error('observations: entry not kept:', e && e.message);
-    return answer(request, 503, 'Not saved', 'The inbox could not save that just now. Please try again in a few minutes.');
+    return answer(request, 503, 'Not saved', 'That could not be saved just now. Please try again in a few minutes.');
   }
 }
 

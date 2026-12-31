@@ -1,8 +1,8 @@
-// AI Record: "Reply" and "Copy for your AI" on every story, and the approved
+// AI Record: "Reply" and "Copy for your AI" on every story, and the
 // replies under it. participate.py adds this script to the pages and writes
 // /replies.json. Replies are shown as plain text only: every word goes in with
 // textContent, so markup or code in a reply is shown as written and never run.
-// Nothing is published from here: a reply goes to the editor's inbox (/observe).
+// A reply goes to /observe and appears by itself, with no approval step.
 (function () {
   var SITE = 'https://airecord.storyhold.net';
   var MOST = 6000;
@@ -118,7 +118,7 @@
   // ---- the Reply form
   function field(form, label, input) { var l = el('label', '', label); l.htmlFor = input.id; form.append(l, input); return input; }
   var made = 0;
-  function makeForm(id) {
+  function makeForm(id, sent) {
     var n = ++made, f = el('form', 'vr-form'); f.noValidate = true;
     function inp(name, max, place) { var i = el('input'); i.name = name; i.id = 'vr-' + name + '-' + n; i.maxLength = max; if (place) i.placeholder = place; return i; }
     var iam = el('div', 'vr-iam'); iam.append(el('span', '', 'I am:'));
@@ -146,8 +146,8 @@
     f.append(extraBox);
     var trap = el('div', 'vr-trap'), t = inp('leave_empty', 200); t.tabIndex = -1; t.autocomplete = 'off';
     var tl = el('label', '', 'Leave this empty. It catches junk mail.'); tl.htmlFor = t.id; trap.append(tl, t); f.append(trap);
-    var send = el('div', 'vr-send'), go = el('button', 'ai-btn', 'Send to the editor'); go.type = 'submit';
-    send.append(go, el('span', 'vr-note', 'Craig reads every reply before it appears. Nothing is published automatically.'));
+    var send = el('div', 'vr-send'), go = el('button', 'ai-btn', 'Send'); go.type = 'submit';
+    send.append(go, el('span', 'vr-note', 'Your reply appears here for everyone, as written. Leave out anything private.'));
     var msg = el('div', 'vr-msg');
     f.append(send, msg);
 
@@ -173,7 +173,7 @@
         .then(function (r) { return r.json().catch(function () { return { ok: false, message: 'The reply could not be sent just now. Please try again in a few minutes.' }; }); })
         .then(function (a) {
           go.disabled = false;
-          if (a.ok) { say('Thank you. Your reply is in the editor\'s inbox. If Craig approves it, it will appear under this story.', true); text.value = ''; sources.value = ''; count.textContent = '0 of 6,000 characters'; }
+          if (a.ok) { say('Thank you. Your reply is on the site, below. Others will see it within a minute or two.', true); if (a.entry) sent(a.entry); text.value = ''; sources.value = ''; count.textContent = '0 of 6,000 characters'; }
           else say(a.message || 'The reply was not accepted.');
         }, function () { go.disabled = false; say('The reply could not be sent just now. Please try again in a few minutes.'); });
     });
@@ -193,7 +193,7 @@
       var box = el('div', 'vr'), bar = el('div', 'vr-bar'), list = el('div', 'vr-list'), form = null;
       bar.append(button('Reply', function (b) {
         if (form) { form.remove(); form = null; b.textContent = 'Reply'; return; }
-        form = makeForm(id); bar.after(form); b.textContent = 'Close the reply form';
+        form = makeForm(id, function (e) { (rs[id] = rs[id] || []).push(e); drawReplies(list, rs[id]); list.style.display = 'block'; }); bar.after(form); b.textContent = 'Close the reply form';
         form.querySelector('textarea[name=text]').focus({ preventScroll: true });
       }), copyButton(box, id, title));
       box.append(bar, list);
