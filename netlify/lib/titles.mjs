@@ -11,5 +11,5 @@ export const TITLES = {
   "2027-2028-longer-tasks": "If tasks keep lengthening: 2027 to 2028",
   "just-because-you-can-vpbh": "Just Because You Can",
   "where-do-we-go-from-here-nu5y": "Stage 5 - Navigating The New Technological Environment",
-  "the-emerging-ai-ecology-j7pz": "The Emerging AI Ecology"
+  "the-emerging-ai-ecology-j7pz": "The Fifth Principle - An Emerging AI Ecology"
 };
