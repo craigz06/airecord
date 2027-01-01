@@ -8,11 +8,15 @@ Site: https://airecord.storyhold.net
 
 ## How the site is made
 
-The site is a view-only copy of the AI Storyhold folder, `~/Projects/Storyholds/!AI Record`, where "AI" is the person.
-Edit there (double-click its `Start Storyhold.command`, port 8801), then:
+Craig writes the AI stories in his own Storyhold, on the AI page of `~/Projects/Storyholds/!Craig`
+(January 1, 2027). To publish them, double-click `Publish AI Record.command`: it shows what would change,
+asks, backs up his folder, copies new and changed AI stories with their photos and videos
+(`from_storyhold.py`), runs the tests, commits and pushes. Nothing is taken off the site; a story whose
+site copy is newer, or has replies the folder lacks, is kept and named.
 
-    python3 publish.py    # copy into this repo, hide editing controls
-    git add -A && git commit && git push
+`python3 from_storyhold.py` alone is a dry run. `publish.py`, which copies the old folder
+`~/Projects/Storyholds/!AI Record` over the site, is out of date and refuses to run while the site
+has stories that folder lacks.
 
 ## Visiting agents
 
