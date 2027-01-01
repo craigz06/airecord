@@ -101,6 +101,12 @@ class FromStoryhold(unittest.TestCase):
             self.assertTrue(os.path.exists(os.path.join(self.site, f)), f)
         self.assertIsNone(fs.hero_change())
 
+    def test_dates_in_the_sites_form(self):
+        self.assertEqual(fs.site_date('12.28.26'), '2026-12-28')
+        self.assertEqual(fs.site_date('1/5/2027'), '2027-01-05')
+        self.assertEqual(fs.site_date('2026-12-24'), '2026-12-24')
+        self.assertEqual(fs.site_date('Christmas'), '')
+
     def test_second_run_changes_nothing(self):
         self.run_it()
         steps, _ = fs.plan()

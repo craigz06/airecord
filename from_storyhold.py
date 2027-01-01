@@ -47,6 +47,20 @@ def when(value):
     return value + ' 00:00' if len(value) == 10 else value
 
 
+def site_date(value):
+    """The site's dates are 2026-12-28; the folder may say 12.28.26 or 12/28/2026. Anything else: ''."""
+    import re
+    value = (value or '').strip()
+    if re.fullmatch(r'\d{4}-\d{2}-\d{2}', value):
+        return value
+    m = re.fullmatch(r'(\d{1,2})[./-](\d{1,2})[./-](\d{2}|\d{4})', value)
+    if not m:
+        return ''
+    month, day, year = int(m[1]), int(m[2]), int(m[3])
+    year += 2000 if year < 100 else 0
+    return f'{year:04d}-{month:02d}-{day:02d}' if 1 <= month <= 12 and 1 <= day <= 31 else ''
+
+
 def clean(story):
     """The folder's story without the fields the site never shows."""
     s = {k: v for k, v in story.items() if k not in DROP}
@@ -76,6 +90,9 @@ def plan():
     eras = {os.path.basename(p)[:-5] for p in glob.glob(os.path.join(OUT, 'eras', '*.json'))}
     here = {os.path.basename(p)[:-5] for p in glob.glob(os.path.join(OUT, 'stories', '*.json'))} - {'index'}
     steps, notes = [], []
+    # data/story-eras.json picks a new story's era here: {"story-id": "era-id"}.
+    chosen_path = os.path.join(OUT, 'data', 'story-eras.json')
+    chosen = read(chosen_path) if os.path.exists(chosen_path) else {}
     for sid in wanted:
         src = os.path.join(FOLDER, 'stories', sid + '.json')
         if not os.path.exists(src):
@@ -84,9 +101,9 @@ def plan():
         new = clean(read(src))
         old = read(os.path.join(OUT, 'stories', sid + '.json')) if sid in here else None
         if old is None:
-            era = new.get('era_id') if new.get('era_id') in eras else DEFAULT_ERA
+            era = chosen.get(sid) or (new.get('era_id') if new.get('era_id') in eras else DEFAULT_ERA)
             new['era_id'] = era
-            new['event_date'] = new.get('event_date') or (new.get('created') or '')[:10]
+            new['event_date'] = site_date(new.get('event_date')) or (new.get('created') or '')[:10]
             new['people'] = ['ai', 'craig-cline']
             new['author'] = author_line('Craig Cline', new.get('replies'))
             steps.append(('add', sid, new, f'era "{era}"'))
