@@ -55,7 +55,10 @@ class FromStoryhold(unittest.TestCase):
         order, stories = fs.renumber(steps)
         moved = [sid for sid, i in order.items() if stories[sid].get('sort_order') != i]
         files = [(sid, m) for _, sid, new, _ in steps for m in fs.media(new)]
-        fs.write_changes(steps, order, stories, moved, files)
+        hero = fs.hero_change()
+        if hero:
+            files += [('ai', m) for m in fs.media({'hero_video': hero[1]})]
+        fs.write_changes(steps, order, stories, moved, files, hero)
         return steps, notes
 
     def story(self, sid):
@@ -87,6 +90,16 @@ class FromStoryhold(unittest.TestCase):
         self.assertTrue(any('Only here' in n for n in notes))
         # newest first
         self.assertEqual([self.story(s)['sort_order'] for s in ['new', 'old', 'site-only']], [0, 1, 2])
+
+    def test_ai_page_hero_follows_the_folder(self):
+        put(os.path.join(self.folder, 'people', 'ai.json'), {'id': 'ai', 'stories': ['old', 'new'], 'hero_video': 'welcome.mp4'})
+        put(os.path.join(self.folder, 'videos', 'welcome.mp4'), b'welcome')
+        put(os.path.join(self.folder, 'videos', 'welcome.poster.jpg'), b'still')
+        self.run_it()
+        self.assertEqual(fs.read(os.path.join(self.site, 'people', 'ai.json'))['hero_video'], 'welcome.mp4')
+        for f in ['videos/welcome.mp4', 'videos/welcome.poster.jpg']:
+            self.assertTrue(os.path.exists(os.path.join(self.site, f)), f)
+        self.assertIsNone(fs.hero_change())
 
     def test_second_run_changes_nothing(self):
         self.run_it()

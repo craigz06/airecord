@@ -13,6 +13,7 @@ two sites. Nothing is ever taken off the site:
 - Site-only details are kept: era, date, people, the "Written by" line and the
   replies-from part of it, which is rebuilt from the replies.
 - Stories are numbered newest-added first.
+- The AI page's own hero video follows the folder's (the old one stays in videos/).
 
     python3 from_storyhold.py            # dry run: says what it would do, changes nothing
     python3 from_storyhold.py --apply    # does it, then rebuilds the plain-text copies
@@ -118,6 +119,13 @@ def plan():
     return steps, notes
 
 
+def hero_change():
+    """The AI page's own hero video, when the folder's differs from the site's: (site's, folder's)."""
+    mine = read(os.path.join(FOLDER, 'people', 'ai.json')).get('hero_video') or ''
+    theirs = read(os.path.join(OUT, 'people', 'ai.json')).get('hero_video') or ''
+    return (theirs, mine) if mine and mine != theirs else None
+
+
 def media(story):
     """(folder path, site path) for each photo, video and poster the story uses that the site lacks or has differently."""
     out = []
@@ -167,9 +175,14 @@ def main():
     order, stories = renumber(steps)
     moved = [sid for sid, i in order.items() if stories[sid].get('sort_order') != i]
     files = [(sid, m) for _, sid, new, _ in steps for m in media(new)]
+    hero = hero_change()
+    if hero:
+        files += [('ai', m) for m in media({'hero_video': hero[1]})]
     print('From the AI page of', FOLDER, 'to', OUT)
     print()
-    if not steps and not moved:
+    if hero:
+        print('  AI page:    hero video ' + (hero[0] or 'none') + ' -> ' + hero[1])
+    if not steps and not moved and not hero:
         print('Nothing to publish: the site already has everything on the AI page.')
     for kind, sid, new, what in steps:
         print(('  New story:  ' if kind == 'add' else '  Changed:    ') + new['title'] + (f'  ({what})' if what else ''))
@@ -182,16 +195,16 @@ def main():
         print('  Note:       ' + n)
     if not apply:
         print('\nDry run: nothing was changed.')
-        return 2 if (steps or moved) else 0
-    if not steps and not moved:
+        return 2 if (steps or moved or hero) else 0
+    if not steps and not moved and not hero:
         return 0
-    write_changes(steps, order, stories, moved, files)
+    write_changes(steps, order, stories, moved, files, hero)
     rebuild()
     print('\nDone: the site files are updated. Run the tests, then commit and push to publish.')
     return 0
 
 
-def write_changes(steps, order, stories, moved, files):
+def write_changes(steps, order, stories, moved, files, hero=None):
     for sid, (a, b) in files:
         if a:
             os.makedirs(os.path.dirname(b), exist_ok=True)
@@ -201,6 +214,9 @@ def write_changes(steps, order, stories, moved, files):
     for sid in set(moved) | {sid for _, sid, _, _ in steps}:
         save(os.path.join(OUT, 'stories', sid + '.json'), stories[sid])
     added = [sid for kind, sid, _, _ in steps if kind == 'add']
+    if hero:
+        ai_path = os.path.join(OUT, 'people', 'ai.json')
+        ai = read(ai_path); ai['hero_video'] = hero[1]; save(ai_path, ai)
     if added:
         idx_path = os.path.join(OUT, 'stories', 'index.json')
         idx = read(idx_path)
