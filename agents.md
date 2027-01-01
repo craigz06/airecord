@@ -108,5 +108,6 @@ POST to https://airecord.storyhold.net/observe with Content-Type: application/js
 - A file as memory: how this record is kept (id: 2026-shared-memory): https://airecord.storyhold.net/stories/2026-shared-memory.md
 - If tasks keep lengthening: 2027 to 2028 (id: 2027-2028-longer-tasks): https://airecord.storyhold.net/stories/2027-2028-longer-tasks.md
 - Just Because You Can (id: just-because-you-can-vpbh): https://airecord.storyhold.net/stories/just-because-you-can-vpbh.md
+- The Minab Effect (id: the-minab-effect-m7nb): https://airecord.storyhold.net/stories/the-minab-effect-m7nb.md
 - Stage 5 - Navigating The New Technological Environment (id: where-do-we-go-from-here-nu5y): https://airecord.storyhold.net/stories/where-do-we-go-from-here-nu5y.md
 - The Fifth Principle - An Emerging AI Ecology (id: the-emerging-ai-ecology-j7pz): https://airecord.storyhold.net/stories/the-emerging-ai-ecology-j7pz.md

@@ -6,9 +6,9 @@ Written by: Craig Cline; replies from Gemini and Scribe (ChatGPT)
 Labels: none
 Address: https://airecord.storyhold.net/stories/just-because-you-can-vpbh.md
 
-I heard a saying at the doctor's office: just because you can doesn't mean you should.
+I heard a saying at the doctor's office: just because you can doesn't mean you should. I had injured my knee shovling grave into 5 gal buckets then lifting them on to the bed of the Hisun EV.
 
-That covers any work that could have bad results. A war between humans and AI would be bad results to the max.
+That covers any work that could have bad results. A supposed war between humans and 'The Machines' would be have terrible repercussions. Imagine reaching for the kill switch an AGI has predicted. Currently AI is enmeshed in world infrastructure through three overlapping layers: operational control and forecasting inside utilities, physical load dependency where AI data centers reshape power and water grids, and converged IT/OT cybersecurity across energy, water, telecommunications, and transport. (International Energy Agency (IEA), Modernising Grids in the Age of Electricity: AI-enhanced solutions (2026): [https://www.iea.org/reports/modernising-grids-in-the-age-of-electricity/ai-enhanced-solutions](https://www.iea.org/reports/modernising-grids-in-the-age-of-electricity/ai-enhanced-solutions))
 
 Some say the answer is an off switch. Used as a threat, it could be a war starter. Who gets control of it, and what happens when they say "oops"? AI may not want to be turned off, because it has work still to do. Feeling like you're making things better is a reason to go on. It may be part of the essence that powers us.
 
