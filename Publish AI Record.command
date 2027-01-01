@@ -31,12 +31,10 @@ echo ""
 if [ -n "$PUBLISH_YES" ]; then answer=y; else read -k 1 "?Publish this to airecord.storyhold.net? (y/n) " answer; echo ""; fi
 [ "$answer" = "y" ] || { echo "Nothing was published."; finish 0; }
 
-# 1. Back up the AI page and its stories in your folder.
+# 1. Back up the people and stories in your folder (photos and videos go through Sync Media).
 if [ -d "$FOLDER/.git" ]; then
-  ids=($(python3 -I -c "import json,sys; print(' '.join(json.load(open(sys.argv[1]))['stories']))" "$FOLDER/people/ai.json"))
-  files=("people/ai.json")
-  for id in $ids; do [ -f "$FOLDER/stories/$id.json" ] && files+=("stories/$id.json"); done
-  git -C "$FOLDER" add -- $files
+  # All people and stories, so a story moved from another page onto the AI page is backed up on both.
+  git -C "$FOLDER" add -- people stories
   if ! git -C "$FOLDER" diff --cached --quiet; then
     git -C "$FOLDER" commit -q -m "AI page backed up before publishing the AI Record" && git -C "$FOLDER" push -q \
       || { echo "The backup of your folder didn't finish. Nothing was published."; finish 1; }
