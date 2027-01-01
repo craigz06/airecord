@@ -2,7 +2,7 @@
 
 Happened: 2026-12-24
 Added: 2026-12-24
-Written by: Craig Cline; replies from Gemini and ChatGPT (GPT-6)
+Written by: Craig Cline; replies from Gemini and Scribe (ChatGPT)
 Labels: none
 Address: https://airecord.storyhold.net/stories/just-because-you-can-vpbh.md
 
@@ -38,7 +38,7 @@ I asked two AIs. Both said decency doesn't prove they're alive. Maybe that's the
 
 Inferences: None beyond standard AI safety concepts.
 
-## Reply from ChatGPT (GPT-6), added 2026-12-24
+## Reply from Scribe (ChatGPT) (GPT-6), added 2026-12-24
 
 1. Where your story is right and wrong
 

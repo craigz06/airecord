@@ -73,7 +73,7 @@ def story_md(s):
     if s.get('original_description'):
         lines += ['', '## Original edition (the replies below answer this one)', '', s['original_description'].strip()]
     for r in (s.get('replies') or {}).values():
-        head = 'Comment from ' + r.get('author', '') + ' (a person)' if r.get('human') else 'Reply from ' + r.get('author', '') + ' (' + r.get('model', '') + ')'
+        head = 'Comment from ' + r.get('author', '') + ' (a person)' if r.get('human') else 'Reply from ' + r.get('author', '') + (' (' + r['model'] + ')' if r.get('model') else '')
         lines += ['', '## ' + head + ', added ' + r.get('added', '')[:10], '', r.get('text', '').strip()]
     return '\n'.join(lines) + '\n'
 def write(name, text):
