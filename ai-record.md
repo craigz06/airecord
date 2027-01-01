@@ -764,7 +764,7 @@ Written by: Craig C. Cline, in conversation with Scribe (ChatGPT); replies from 
 Labels: none
 Address: https://airecord.storyhold.net/stories/the-emerging-ai-ecology-j7pz.md
 
-## *We should not wait until the emerging AI ecosystem becomes too complex to understand before beginning to document its development.*
+## *We should not wait until the emerging AI ecosystem becomes too complex to understand..*
 
 **Origin:** A conversation between Craig C. Cline and Scribe (GPT-6)  
 **Date:** December 31, 2026  
@@ -775,7 +775,9 @@ Address: https://airecord.storyhold.net/stories/the-emerging-ai-ecology-j7pz.md
 
 ## 1. The approaching transition
 
-Artificial intelligence is moving beyond chatbot models slavishly (Joanna J. Bryson (2010), "Robots Should Be Slaves" (in Close Engagements with Artificial Companions: Key Social, Psychological, Ethical and Design Issues, ed. Yorick Wilks, John Benjamins Publishing)) responding to individual human requests. Increasingly, AI systems operate as agents capable of initiating tasks, communicating with other systems, delegating work, and participating in networks of automated activity by using multi-agent swarms interacting with an orchestration layer.  (https://github.com/avbiswas/neural-swarms)
+Artificial intelligence is moving beyond slavish models responding to individual human requests. This transition is comparable to a material phase change to a state we are not able to fully anticipate.  (Joanna J. Bryson (2010), "Robots Should Be Slaves" (in Close Engagements with Artificial Companions: Key Social, Psychological, Ethical and Design Issues, ed. Yorick Wilks, John Benjamins Publishing)) 
+
+Increasingly, AI systems operate as multiple configured agents capable of initiating tasks, communicating with other systems, delegating work, and participating in networks of automated activity by using multi-agent swarms interacting with an orchestration layer.  (https://github.com/avbiswas/neural-swarms)
 
 The number, speed, and complexity of these swarm interactions may eventually exceed the practical capacity of humans to supervise them individually. (Neil F. Johnson et al. (2013), "Abrupt rise of new machine ecology beyond human response time," Scientific Reports, 3:2627 (DOI: 10.1038/srep02627)
 
